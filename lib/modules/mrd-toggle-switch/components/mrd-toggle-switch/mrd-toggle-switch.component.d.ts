@@ -43,6 +43,7 @@ export declare class MrdToggleSwitchComponent extends BaseObject implements OnIn
     get formControl(): AccessableFormControl;
     private _formControl;
     private formularAbo;
+    private controlAbmelden?;
     stateChange: EventEmitter<MrdToggleSwitchState>;
     /** Nur bei Bedienung durch den Nutzer, nicht beim Setzen von `checked` oder des Formularwerts */
     checkedChange: EventEmitter<boolean>;
@@ -50,6 +51,7 @@ export declare class MrdToggleSwitchComponent extends BaseObject implements OnIn
     binaer: boolean;
     private _config;
     constructor(cdr: ChangeDetectorRef);
+    ngOnDestroy(): void;
     get istDeaktiviert(): boolean;
     get aktuellesBild(): string | undefined;
     ngOnInit(): void;

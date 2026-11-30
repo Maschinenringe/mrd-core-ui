@@ -17,7 +17,8 @@ export declare class MrdSelectOptionComponent implements AfterViewInit {
     multiple: boolean;
     constructor(elementRef: ElementRef, select: MrdSelectComponent, cdr: ChangeDetectorRef);
     ngAfterViewInit(): void;
-    optionClick(): void;
+    /** @param durchNutzer `false`, wenn das Select eine Option nur zum Anzeigen eines vorhandenen Werts auswaehlt */
+    optionClick(durchNutzer?: boolean): void;
     /** Als Input nur fuer das virtuelle Scrolling im mrd-select; sonst setzt das Select den Zustand selbst */
     set selected(value: boolean);
     get selected(): boolean;
@@ -35,4 +36,6 @@ export interface MrdSelectOptionChange {
     value: string;
     option: MrdSelectOptionComponent;
     checked?: boolean;
+    /** Auswahl durch den Benutzer (Klick, Enter) statt Anzeige eines vorhandenen Werts; nur dann wird das Control dirty */
+    durchNutzer?: boolean;
 }

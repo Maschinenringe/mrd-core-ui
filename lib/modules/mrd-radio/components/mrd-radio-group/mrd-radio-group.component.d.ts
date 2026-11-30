@@ -22,6 +22,7 @@ export declare class MrdRadioGroupComponent extends BaseObject implements MrdRad
     get formControl(): AccessableFormControl;
     private _formControl;
     private formularAbo;
+    private controlAbmelden?;
     set value(value: unknown);
     get value(): unknown;
     private _value;
@@ -35,6 +36,7 @@ export declare class MrdRadioGroupComponent extends BaseObject implements MrdRad
     private readonly geaendert$;
     readonly geaendert: Observable<void>;
     constructor(cdr: ChangeDetectorRef);
+    ngOnDestroy(): void;
     auswaehlen(value: unknown): void;
     weiter(von: unknown, richtung: 1 | -1): void;
     private wertSetzen;

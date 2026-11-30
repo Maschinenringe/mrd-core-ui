@@ -10,6 +10,7 @@ export declare class MrdCheckboxComponent extends BaseObject implements AfterVie
     get formControl(): AccessableFormControl;
     private _formControl;
     private formularAbo;
+    private controlAbmelden?;
     rounded: boolean;
     color: string;
     colorHover: string;
@@ -63,6 +64,7 @@ export declare class MrdCheckboxComponent extends BaseObject implements AfterVie
     indeterminateChange: EventEmitter<boolean>;
     private config;
     constructor(cdr: ChangeDetectorRef);
+    ngOnDestroy(): void;
     ngAfterViewInit(): void;
     ngAfterViewChecked(): void;
     get ariaChecked(): 'true' | 'false' | 'mixed';

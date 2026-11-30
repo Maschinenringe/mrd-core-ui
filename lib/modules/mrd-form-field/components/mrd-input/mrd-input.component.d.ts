@@ -19,7 +19,10 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     get formControl(): AccessableFormControl | undefined;
     private _formControl?;
     placeholder: string;
-    value: string | null;
+    /** Meldet `mrd-form-field` jede Aenderung, damit das Label auch einem spaeter gesetzten `[value]` folgt */
+    set value(wert: string | null);
+    get value(): string | null;
+    private _value;
     /** Gilt fuer Eingabefeld und Textarea */
     maxLength?: number;
     minRows: number;
@@ -56,6 +59,8 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     inputChange: EventEmitter<string | null>;
     /** Meldet `mrd-form-field`, dass `mrdFormControl` nach dem Aufbau gewechselt hat */
     readonly formControlGewechselt: Subject<void>;
+    /** Meldet `mrd-form-field`, dass sich der angezeigte Wert geaendert hat (Eingabe, `[value]` oder Control) */
+    readonly wertGeaendert: Subject<void>;
     disabledColor: string;
     set labelPresent(value: boolean);
     get labelPresent(): boolean;
@@ -74,6 +79,7 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     private selectTimeout;
     private ansichtInitialisiert;
     private formControlAbo?;
+    private controlAbmelden?;
     /** Nur aus dem ValidatorFloat des Controls uebernommene Nachkommastellen werden beim Control-Wechsel neu ermittelt */
     private maxDigitsAusValidator;
     _positions: ConnectedPosition[];
@@ -83,6 +89,11 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     /** Uebernimmt Wert, Validatoren und Konvertierung des aktuellen Controls und abonniert dessen Aenderungen. */
     private formControlBinden;
     private formControlChanged;
+    /**
+     * Zeigt den aktuellen Wert des Controls an. Laeuft bei jeder Wertaenderung von selbst, auch ohne Event;
+     * von aussen nur noetig, wenn der Wert am Control vorbei geaendert wurde (z. B. `emitModelToViewChange: false`).
+     */
+    anzeigeAktualisieren(): void;
     /**
      * Ein Control ohne `showAs` (z. B. `AccessableControlFactory.dateControl`) haelt einen Moment-Wert;
      * im Eingabefeld erscheint er wie bei `momentDateControl` als Datum bzw. Uhrzeit statt als `moment.toString()`.

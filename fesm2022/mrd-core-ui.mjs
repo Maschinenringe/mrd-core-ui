@@ -14,6 +14,7 @@ import { ComponentPortal, TemplatePortal } from '@angular/cdk/portal';
 import * as i1$2 from '@angular/cdk/overlay';
 import { OverlayModule } from '@angular/cdk/overlay';
 import * as i1$3 from '@angular/router';
+import { FormControl } from '@angular/forms';
 import * as i1$4 from '@angular/cdk/table';
 import { CdkTable, CDK_TABLE, _COALESCED_STYLE_SCHEDULER, _CoalescedStyleScheduler, STICKY_POSITIONING_LISTENER, CdkHeaderRow, CdkFooterRow, CdkRow, CdkCellDef, CdkHeaderCellDef, CdkFooterCellDef, CdkColumnDef, CdkHeaderCell, CdkCell, CdkFooterCell, CdkHeaderRowDef, CdkFooterRowDef, CdkRowDef, CdkNoDataRow, CdkTableModule } from '@angular/cdk/table';
 import { _VIEW_REPEATER_STRATEGY, _DisposeViewRepeaterStrategy, DataSource } from '@angular/cdk/collections';
@@ -6026,6 +6027,35 @@ class MrdButtonToggleModule {
 (function () { (typeof ngJitMode === "undefined" || ngJitMode) && i0.ɵɵsetNgModuleScope(MrdButtonToggleModule, { declarations: [MrdButtonToggleGroupComponent], imports: [CommonModule,
         MrdButtonModule], exports: [MrdButtonToggleGroupComponent] }); })();
 
+/**
+ * Meldet Wert- und Sperraenderungen eines FormControls auch dann, wenn sie ohne Event passieren
+ * (`setValue(x, {emitEvent: false})`, `reset(x, {emitEvent: false})`, `disable({emitEvent: false})`) -
+ * auf demselben Weg wie die Formular-Direktiven von Angular und damit auch Material.
+ *
+ * - `beiWert` laeuft innerhalb von `setValue`, nachdem der Wert gesetzt ist, aber bevor die Validatoren laufen.
+ * - `beiSperre` laeuft nach `disable()`/`enable()`, wenn der Status schon feststeht.
+ *
+ * Gibt eine Funktion zum Abmelden zurueck; sie muss beim Control-Wechsel und beim Zerstoeren aufgerufen werden.
+ * Nur `FormControl` bietet diese Rueckrufe; fuer andere Controls (z. B. `FormArray`) passiert nichts.
+ */
+function controlBeobachten(control, beiWert, beiSperre) {
+    if (!(control instanceof FormControl)) {
+        return () => { };
+    }
+    // Ueber den Halter statt direkt: Fehlt die interne Abmeldung, bleibt am Control nur ein leerer Rueckruf haengen, nicht die Komponente
+    let halter = { beiWert, beiSperre };
+    const wertGeaendert = () => halter?.beiWert();
+    const sperreGeaendert = () => halter?.beiSperre();
+    control.registerOnChange(wertGeaendert);
+    control.registerOnDisabledChange(sperreGeaendert);
+    return () => {
+        halter = null;
+        const intern = control;
+        intern._unregisterOnChange?.(wertGeaendert);
+        intern._unregisterOnDisabledChange?.(sperreGeaendert);
+    };
+}
+
 const _c0$y = ["checkboxlabel"];
 function MrdCheckboxComponent_span_1_span_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "span", 9);
@@ -6102,16 +6132,21 @@ class MrdCheckboxComponent extends BaseObject {
     /** Wert und Deaktivierung des Controls werden laufend uebernommen, auch nach setValue(), reset(), disable() und enable() */
     set formControl(control) {
         this.formularAbo?.unsubscribe();
+        this.controlAbmelden?.();
+        this.controlAbmelden = undefined;
         this._formControl = control;
         if (Util.isDefined(control)) {
             if (Util.isDefined(control.value)) {
                 this.checked = !!control.value;
             }
-            // statusChanges, damit disable()/enable() auch bei OnPush sofort sichtbar werden
-            this.formularAbo = this.watch(merge(control.valueChanges, control.control.statusChanges), new SubscriptionHandler(() => {
+            const uebernehmen = () => {
                 this.checked = !!control.value;
                 this.cdr.markForCheck();
-            }));
+            };
+            // statusChanges, damit disable()/enable() auch bei OnPush sofort sichtbar werden
+            this.formularAbo = this.watch(merge(control.valueChanges, control.control.statusChanges), new SubscriptionHandler(uebernehmen));
+            // Auch Aenderungen ohne Event (emitEvent: false)
+            this.controlAbmelden = controlBeobachten(control.control, uebernehmen, uebernehmen);
         }
     }
     get formControl() {
@@ -6119,6 +6154,7 @@ class MrdCheckboxComponent extends BaseObject {
     }
     _formControl;
     formularAbo;
+    controlAbmelden;
     // @Input({transform: booleanAttribute}) public fill: boolean = false;
     // @Input({transform: booleanAttribute}) public outline: boolean = false;
     rounded = false;
@@ -6190,6 +6226,10 @@ class MrdCheckboxComponent extends BaseObject {
         super();
         this.cdr = cdr;
     }
+    ngOnDestroy() {
+        this.controlAbmelden?.();
+        super.ngOnDestroy();
+    }
     ngAfterViewInit() {
         if (Util.isDefined(this.formControl) && Util.isDefined(this.formControl.value)) {
             this.checked = !!this.formControl.value;
@@ -6258,8 +6298,9 @@ class MrdCheckboxComponent extends BaseObject {
         }
         this.checked = !this.checked;
         if (Util.isDefined(this.formControl)) {
-            this.formControl.setValue(this.checked);
+            // dirty vor setValue, damit valueChanges-Abonnenten das Control schon als geaendert sehen
             this.formControl.markAsDirty();
+            this.formControl.setValue(this.checked);
             this.formControl.markAsTouched();
         }
         this.checkedChange.emit(this.checked);
@@ -6867,12 +6908,15 @@ class MrdRadioGroupComponent extends BaseObject {
     /** Wert und Deaktivierung des Controls werden laufend uebernommen, auch nach setValue(), reset(), disable() und enable() */
     set formControl(control) {
         this.formularAbo?.unsubscribe();
+        this.controlAbmelden?.();
+        this.controlAbmelden = undefined;
         this._formControl = control;
         if (Util.isDefined(control)) {
             this.wertSetzen(control.value);
-            this.formularAbo = this.watch(merge(control.valueChanges, control.control.statusChanges), new SubscriptionHandler(() => {
-                this.wertSetzen(control.value);
-            }));
+            const uebernehmen = () => this.wertSetzen(control.value);
+            this.formularAbo = this.watch(merge(control.valueChanges, control.control.statusChanges), new SubscriptionHandler(uebernehmen));
+            // Auch Aenderungen ohne Event (emitEvent: false)
+            this.controlAbmelden = controlBeobachten(control.control, uebernehmen, uebernehmen);
         }
     }
     get formControl() {
@@ -6880,6 +6924,7 @@ class MrdRadioGroupComponent extends BaseObject {
     }
     _formControl;
     formularAbo;
+    controlAbmelden;
     set value(value) {
         this.wertSetzen(value);
     }
@@ -6905,14 +6950,19 @@ class MrdRadioGroupComponent extends BaseObject {
         super();
         this.cdr = cdr;
     }
+    ngOnDestroy() {
+        this.controlAbmelden?.();
+        super.ngOnDestroy();
+    }
     auswaehlen(value) {
         if (this.disabled || value === this._value) {
             return;
         }
         this.wertSetzen(value);
         if (Util.isDefined(this.formControl)) {
-            this.formControl.setValue(value);
+            // dirty vor setValue, damit valueChanges-Abonnenten das Control schon als geaendert sehen
             this.formControl.markAsDirty();
+            this.formControl.setValue(value);
             this.formControl.markAsTouched();
         }
         this.valueChange.emit(value);
@@ -7668,7 +7718,17 @@ class MrdInputComponent extends BaseObject {
     }
     _formControl;
     placeholder = ' ';
-    value = '';
+    /** Meldet `mrd-form-field` jede Aenderung, damit das Label auch einem spaeter gesetzten `[value]` folgt */
+    set value(wert) {
+        this._value = wert;
+        if (this.ansichtInitialisiert) {
+            this.wertGeaendert.next();
+        }
+    }
+    get value() {
+        return this._value;
+    }
+    _value = '';
     /** Gilt fuer Eingabefeld und Textarea */
     maxLength;
     minRows = MrdInputComponent.DEFAULT_MIN_ROWS;
@@ -7720,6 +7780,8 @@ class MrdInputComponent extends BaseObject {
     inputChange = new EventEmitter();
     /** Meldet `mrd-form-field`, dass `mrdFormControl` nach dem Aufbau gewechselt hat */
     formControlGewechselt = new Subject();
+    /** Meldet `mrd-form-field`, dass sich der angezeigte Wert geaendert hat (Eingabe, `[value]` oder Control) */
+    wertGeaendert = new Subject();
     disabledColor = _.isObject(ConfigUtil.getConfig().baseColors.disabled) ? ConfigUtil.getConfig().baseColors.disabled.text : ConfigUtil.getConfig().baseColors.disabled || '#afa6a6';
     set labelPresent(value) {
         if (this._labelPresent === value) {
@@ -7754,6 +7816,7 @@ class MrdInputComponent extends BaseObject {
     selectTimeout;
     ansichtInitialisiert = false;
     formControlAbo;
+    controlAbmelden;
     /** Nur aus dem ValidatorFloat des Controls uebernommene Nachkommastellen werden beim Control-Wechsel neu ermittelt */
     maxDigitsAusValidator = false;
     _positions = [
@@ -7788,6 +7851,7 @@ class MrdInputComponent extends BaseObject {
     }
     ngOnDestroy() {
         clearTimeout(this.selectTimeout);
+        this.controlAbmelden?.();
         super.ngOnDestroy();
     }
     ngAfterViewInit() {
@@ -7853,6 +7917,8 @@ class MrdInputComponent extends BaseObject {
     formControlBinden() {
         this.formControlAbo?.unsubscribe();
         this.formControlAbo = undefined;
+        this.controlAbmelden?.();
+        this.controlAbmelden = undefined;
         if (this.maxDigitsAusValidator) {
             this.maxDigits = undefined;
             this.maxDigitsAusValidator = false;
@@ -7884,6 +7950,8 @@ class MrdInputComponent extends BaseObject {
             this.value = null;
         }
         this.formControlAbo = this.watch(this.formControl.valueChanges, new SubscriptionHandler(() => this.formControlChanged()));
+        // Auch Aenderungen ohne Event (emitEvent: false) anzeigen; valueChange meldet weiterhin nur valueChanges
+        this.controlAbmelden = controlBeobachten(this.formControl.control, () => this.anzeigeAktualisieren(), () => this.cdr.markForCheck());
         if (!Util.isDefined(this.maxDigits)) {
             let floatValidator = this.formControl.validators.find((validator) => validator instanceof ValidatorFloat);
             if (Util.isDefined(floatValidator) && Util.isDefined(floatValidator.digitsAfter)) {
@@ -7894,18 +7962,21 @@ class MrdInputComponent extends BaseObject {
         this.cdr.markForCheck();
     }
     formControlChanged() {
-        if (this.textarea) {
-            if (Util.isDefined(this.textAreaElement)) {
-                this.calculateTextAreaHeight();
-            }
-        }
-        if (Util.isDefined(this.formControl.control.value)) {
-            this.value = this.anzeigeWert(this.formControl.control.value);
-        }
-        else {
-            this.value = null;
-        }
+        this.anzeigeAktualisieren();
         this.valueChange.emit(this.value);
+    }
+    /**
+     * Zeigt den aktuellen Wert des Controls an. Laeuft bei jeder Wertaenderung von selbst, auch ohne Event;
+     * von aussen nur noetig, wenn der Wert am Control vorbei geaendert wurde (z. B. `emitModelToViewChange: false`).
+     */
+    anzeigeAktualisieren() {
+        if (!Util.isDefined(this.formControl)) {
+            return;
+        }
+        if (this.textarea && Util.isDefined(this.textAreaElement)) {
+            this.calculateTextAreaHeight();
+        }
+        this.value = Util.isDefined(this.formControl.control.value) ? this.anzeigeWert(this.formControl.control.value) : null;
         this.cdr.detectChanges();
     }
     /**
@@ -7931,6 +8002,8 @@ class MrdInputComponent extends BaseObject {
         if (Util.isDefined(this.formControl)) {
             let dateInputMatch = MrdInputComponent.DATE_REGEX_INPUT.test(targetValue);
             if (!this.formControlChangeOnBlur) {
+                // Vor setValue, damit valueChanges-Abonnenten das Control schon als geaendert sehen (wie bei Angular selbst)
+                this.formControl.markAsDirty();
                 this.formControl.setValue(targetValue);
             }
             else {
@@ -7950,6 +8023,7 @@ class MrdInputComponent extends BaseObject {
     dateChanged(event) {
         if (Util.isDefined(this.formControl)) {
             if (!this.formControlChangeOnBlur) {
+                this.formControl.markAsDirty();
                 this.formControl.setValue(event);
                 this.baseInputElement.nativeElement.focus();
                 this.inputChange.emit(event.format('DD.MM.YYYY'));
@@ -7972,6 +8046,7 @@ class MrdInputComponent extends BaseObject {
     timeChanged(event) {
         if (Util.isDefined(this.formControl)) {
             if (!this.formControlChangeOnBlur) {
+                this.formControl.markAsDirty();
                 this.formControl.setValue(event);
                 this.baseInputElement.nativeElement.focus();
                 this.inputChange.emit(event.format('HH:mm'));
@@ -8017,6 +8092,7 @@ class MrdInputComponent extends BaseObject {
     }
     blur(event) {
         if (this.formControlChangeOnBlur && Util.isDefined(this.formControlChangeValue)) {
+            this.formControl.markAsDirty();
             this.formControl.setValue(this.formControlChangeValue);
             let emitValue = this.formControlChangeValue;
             if (this.date && moment.isMoment(emitValue)) {
@@ -8375,8 +8451,9 @@ class MrdSelectOptionComponent {
         }
         this.cdr.detectChanges();
     }
-    optionClick() {
-        this.optionClicked.emit({ key: this.value, value: this.optionValue?.nativeElement.innerText || '', option: this, checked: !this.selected });
+    /** @param durchNutzer `false`, wenn das Select eine Option nur zum Anzeigen eines vorhandenen Werts auswaehlt */
+    optionClick(durchNutzer = true) {
+        this.optionClicked.emit({ key: this.value, value: this.optionValue?.nativeElement.innerText || '', option: this, checked: !this.selected, durchNutzer });
         this.cdr.markForCheck();
     }
     /** Als Input nur fuer das virtuelle Scrolling im mrd-select; sonst setzt das Select den Zustand selbst */
@@ -9194,8 +9271,11 @@ class MrdSelectComponent extends BasePushStrategyObject {
     valueChange = new EventEmitter();
     /** Meldet `mrd-form-field`, dass `mrdFormControl` bzw. `mrdFormArray` nach dem Aufbau gewechselt hat */
     formControlGewechselt = new Subject();
+    /** Meldet `mrd-form-field`, dass `anzeigeAktualisieren()` die Anzeige neu abgeglichen hat */
+    anzeigeGeaendert = new Subject();
     ansichtInitialisiert = false;
     formControlAbo;
+    controlAbmelden;
     optionsVisible = false;
     _showNoOptionsOnSearch = false;
     standalone = false;
@@ -9296,26 +9376,26 @@ class MrdSelectComponent extends BasePushStrategyObject {
         }
         if (Util.isDefined(this.formControl) && Util.isDefined(this.formControl.value)) {
             if (!this.multiple) {
-                this.options.find(option => option.value === this.formControl.value)?.optionClick();
+                this.options.find(option => option.value === this.formControl.value)?.optionClick(false);
             }
             else {
                 let selectedValues = this.formControl.value;
                 this.options.forEach(option => {
                     if (selectedValues.includes(option.value) && !option.selected) {
-                        option.optionClick();
+                        option.optionClick(false);
                     }
                 });
             }
         }
         if (Util.isDefined(this.value)) {
             if (!this.multiple) {
-                this.options.find(option => option.value === this.value)?.optionClick();
+                this.options.find(option => option.value === this.value)?.optionClick(false);
             }
             else {
                 let selectedValues = this.value;
                 this.options.forEach(option => {
                     if (selectedValues.includes(option.value) && !option.selected) {
-                        option.optionClick();
+                        option.optionClick(false);
                     }
                 });
             }
@@ -9333,11 +9413,38 @@ class MrdSelectComponent extends BasePushStrategyObject {
         }
         this.ansichtInitialisiert = true;
     }
+    ngOnDestroy() {
+        this.controlAbmelden?.();
+        super.ngOnDestroy();
+    }
+    /**
+     * Zeigt den aktuellen Wert von Control, FormArray bzw. `[value]` an. Bei einem FormControl laeuft das bei jeder
+     * Aenderung von selbst, auch ohne Event; noetig ist es fuer ein FormArray, das ohne Event geaendert wurde.
+     */
+    anzeigeAktualisieren() {
+        if (!this.ansichtInitialisiert) {
+            return;
+        }
+        if (Util.isDefined(this.formControl)) {
+            this.formControlChanged();
+        }
+        else if (Util.isDefined(this.formArrayControl)) {
+            this.formArrayControlChanged();
+        }
+        else if (this.standalone) {
+            this.modelChanged();
+        }
+        this.anzeigeGeaendert.next();
+    }
     formControlAbonnieren() {
         this.formControlAbo?.unsubscribe();
         this.formControlAbo = undefined;
+        this.controlAbmelden?.();
+        this.controlAbmelden = undefined;
         if (Util.isDefined(this.formControl)) {
             this.formControlAbo = this.watch(this.formControl.valueChanges, new SubscriptionHandler(() => this.formControlChanged()));
+            // Auch Aenderungen ohne Event (emitEvent: false) anzeigen
+            this.controlAbmelden = controlBeobachten(this.formControl.control, () => this.formControlChanged(), () => this.cdr.markForCheck());
         }
         else if (Util.isDefined(this.formArrayControl)) {
             this.formControlAbo = this.watch(this.formArrayControl.valueChanges, new SubscriptionHandler(() => this.formArrayControlChanged()));
@@ -9524,8 +9631,12 @@ class MrdSelectComponent extends BasePushStrategyObject {
                     this.cdr.markForCheck();
                     this.cdr.detectChanges();
                 }
+                const durchNutzer = event.durchNutzer !== false;
                 if (!this.multiple) {
                     if (Util.isDefined(this.formControl) && this.formControl.value !== event.key) {
+                        if (durchNutzer) {
+                            this.alsGeaendertMarkieren();
+                        }
                         this.formControl.setValue(event.key);
                     }
                     else if (this.standalone && this.value !== event.key) {
@@ -9540,6 +9651,9 @@ class MrdSelectComponent extends BasePushStrategyObject {
                 }
                 else {
                     let selectedOptions = this.options.filter(option => option.selected);
+                    if (durchNutzer) {
+                        this.alsGeaendertMarkieren();
+                    }
                     if (Util.isDefined(this.formControl)) {
                         this.formControl.setValue(selectedOptions.length === 0 ? null : selectedOptions.map(option => option.value));
                     }
@@ -9575,8 +9689,14 @@ class MrdSelectComponent extends BasePushStrategyObject {
         itemIndizesToRemove.reverse().forEach(index => this.formArrayControl.removeAt(index, false, { onlySelf: true }));
         itemsToAdd.forEach(item => this.formArrayControl.push(item));
     }
+    /** Nur bei Aenderungen durch den Benutzer; vor dem Schreiben, damit valueChanges-Abonnenten das Control schon als geaendert sehen */
+    alsGeaendertMarkieren() {
+        this.formControl?.markAsDirty();
+        this.formArrayControl?.markAsDirty();
+    }
     removeSelected() {
         // this.options.forEach(option => option.selected = false);
+        this.alsGeaendertMarkieren();
         if (Util.isDefined(this.formControl)) {
             this.formControl.setValue(null);
         }
@@ -9595,6 +9715,7 @@ class MrdSelectComponent extends BasePushStrategyObject {
     chipClosed(option) {
         option.selected = false;
         let selectedOptions = this.options.filter(option => option.selected);
+        this.alsGeaendertMarkieren();
         if (Util.isDefined(this.formControl)) {
             this.formControl.setValue(selectedOptions.length === 0 ? null : selectedOptions.map(option => option.value));
         }
@@ -9612,6 +9733,7 @@ class MrdSelectComponent extends BasePushStrategyObject {
     }
     autoCompleteInput(event) {
         if (Util.isDefined(this.formControl)) {
+            this.formControl.markAsDirty();
             this.formControl.setValue(event.target.value);
         }
         if (this.standalone) {
@@ -9812,6 +9934,7 @@ class MrdSelectComponent extends BasePushStrategyObject {
         this.virtuellFiltern('');
         if (!this.multiple) {
             if (Util.isDefined(this.formControl) && this.formControl.value !== wert) {
+                this.formControl.markAsDirty();
                 this.formControl.setValue(wert);
             }
             else if (this.standalone && this.value !== wert) {
@@ -9840,9 +9963,10 @@ class MrdSelectComponent extends BasePushStrategyObject {
         this.chipCloseClicked(wert);
         this.cdr.detectChanges();
     }
-    /** Nur fuer `multiple` */
+    /** Nur fuer `multiple` und nur bei Auswahl durch den Benutzer */
     virtuelleWerteSetzen(werte) {
         const neuerWert = werte.length === 0 ? null : werte;
+        this.alsGeaendertMarkieren();
         if (Util.isDefined(this.formControl)) {
             this.formControl.setValue(neuerWert);
         }
@@ -10185,6 +10309,11 @@ class MrdFormFieldComponent extends BaseObject {
     errorColorOutline = this.config.formField?.errorColorOutline ?? ColorUtil.changeColorOpacity(this.config.baseColors.warn, 40);
     timeouts = [];
     controlAbos = [];
+    controlAbmelden;
+    gebundenesControl;
+    /** Gesetzt, wenn eine Wertaenderung angekommen ist, auf die (noch) kein valueChanges folgte */
+    stilleAenderungOffen = false;
+    zerstoert = false;
     constructor(cdr) {
         super();
         this.cdr = cdr;
@@ -10194,6 +10323,8 @@ class MrdFormFieldComponent extends BaseObject {
         this.input?.textAreaElement?.nativeElement?.focus();
     };
     ngOnDestroy() {
+        this.zerstoert = true;
+        this.controlAbmelden?.();
         super.ngOnDestroy();
         this.timeouts.forEach((timeout) => clearTimeout(timeout));
         this.focusArea?.nativeElement.removeEventListener('click', this.focusAreaClickListener);
@@ -10225,6 +10356,11 @@ class MrdFormFieldComponent extends BaseObject {
             if (Util.isDefined(this.input.formControl)) {
                 this.cdr.detectChanges();
             }
+            // Auch ein spaeter gesetztes [value] ohne Control (z. B. BIC nach der IBAN-Pruefung) hebt das Label an
+            this.watch(this.input.wertGeaendert, new SubscriptionHandler(() => {
+                this.inputLabelAbgleichen();
+                this.cdr.markForCheck();
+            }));
             this.watch(this.input.formControlGewechselt, new SubscriptionHandler(() => {
                 this.inputControlBinden();
                 if (Util.isDefined(this.label)) {
@@ -10394,19 +10530,13 @@ class MrdFormFieldComponent extends BaseObject {
             this.cdr.markForCheck();
             return;
         }
+        // dirty setzt nur noch mrd-input bei einer Eingabe des Benutzers, nicht jede programmatische Aenderung
         this.controlAbos.push(this.watch(formControl.valueChanges, new SubscriptionHandler(() => {
+            this.stilleAenderungOffen = false;
             if (!this.input.validateOnBlur) {
                 this.fehlerUebernehmen(formControl);
             }
-            if (Util.isDefined(this.label)) {
-                if ((Util.isDefined(formControl.value) && formControl.value !== '') || this.inputHasRawValue()) {
-                    this.label.floating.value = true;
-                }
-                else if (!this.input.isFocused && !this.weitererInputAktiv()) {
-                    this.label.floating.value = false;
-                }
-            }
-            formControl.markAsDirty();
+            this.inputLabelAbgleichen();
             this.cdr.markForCheck();
         })));
         this.controlAbos.push(this.watch(formControl.control.statusChanges, new SubscriptionHandler(() => {
@@ -10414,6 +10544,7 @@ class MrdFormFieldComponent extends BaseObject {
             this.disabled = formControl.disabled || this.input.disabled;
             this.cdr.markForCheck();
         })));
+        this.controlBeobachtenOhneEvent(formControl, () => this.inputLabelAbgleichen(), () => formControl.disabled || this.input.disabled);
         if (formControl.touched || Util.isDefined(formControl.value)) {
             if (Util.isDefined(formControl.value)) {
                 formControl.control.updateValueAndValidity({ emitEvent: false });
@@ -10435,12 +10566,16 @@ class MrdFormFieldComponent extends BaseObject {
         const hatWert = () => formControl instanceof AccessableFormArray ?
             Util.isDefined(formControl.control.value) && formControl.control.value.length > 0 :
             Util.isDefined(formControl.value) && formControl.value !== '';
-        this.controlAbos.push(this.watch(formControl.valueChanges, new SubscriptionHandler(() => {
-            this.fehlerUebernehmen(formControl);
+        const labelAbgleichen = () => {
             if (Util.isDefined(this.label)) {
                 this.label.floating.value = hatWert();
             }
-            formControl.markAsDirty();
+        };
+        // dirty setzt nur noch mrd-select bei einer Auswahl des Benutzers, nicht jede programmatische Aenderung
+        this.controlAbos.push(this.watch(formControl.valueChanges, new SubscriptionHandler(() => {
+            this.stilleAenderungOffen = false;
+            this.fehlerUebernehmen(formControl);
+            labelAbgleichen();
             this.cdr.markForCheck();
         })));
         this.controlAbos.push(this.watch(formControl.control.statusChanges, new SubscriptionHandler(() => {
@@ -10448,6 +10583,12 @@ class MrdFormFieldComponent extends BaseObject {
             this.disabled = formControl.control.disabled || this.select.disabled;
             this.cdr.markForCheck();
         })));
+        // Ein FormArray meldet nichts ohne Event; dafuer gibt es mrd-select.anzeigeAktualisieren()
+        this.controlAbos.push(this.watch(this.select.anzeigeGeaendert, new SubscriptionHandler(() => {
+            labelAbgleichen();
+            this.cdr.markForCheck();
+        })));
+        this.controlBeobachtenOhneEvent(formControl, labelAbgleichen, () => formControl.control.disabled || this.select.disabled);
         if (formControl.touched || hatWert()) {
             if (hatWert()) {
                 formControl.control.updateValueAndValidity({ emitEvent: false });
@@ -10461,11 +10602,57 @@ class MrdFormFieldComponent extends BaseObject {
     controlAbosBeenden() {
         this.controlAbos.forEach((abo) => abo.unsubscribe());
         this.controlAbos = [];
+        this.controlAbmelden?.();
+        this.controlAbmelden = undefined;
+        this.gebundenesControl = undefined;
+        this.stilleAenderungOffen = false;
+        this.fehlerLeeren();
+    }
+    fehlerLeeren() {
         this.hasError = false;
         this.iconError = undefined;
         if (Util.isDefined(this.error)) {
             this.error.error = '';
         }
+    }
+    /**
+     * Gleicht Label und Sperre auch bei Aenderungen ohne Event ab (`setValue`/`reset`/`disable` mit `emitEvent: false`).
+     * Die Fehler erst danach: Der Rueckruf kommt vor der Validierung. Ohne Event wird ein unberuehrtes Feld
+     * (z. B. nach `reset()`) ohne Fehler angezeigt, ein beruehrtes oder geaendertes mit den aktuellen Fehlern.
+     */
+    controlBeobachtenOhneEvent(formControl, labelAbgleichen, gesperrt) {
+        this.gebundenesControl = formControl;
+        this.controlAbmelden = controlBeobachten(formControl.control, () => {
+            labelAbgleichen();
+            this.stilleAenderungOffen = true;
+            Promise.resolve().then(() => this.stilleAenderungAbschliessen(formControl));
+            this.cdr.markForCheck();
+        }, () => {
+            this.disabled = gesperrt();
+            this.cdr.markForCheck();
+        });
+    }
+    stilleAenderungAbschliessen(formControl) {
+        if (!this.stilleAenderungOffen || this.zerstoert || this.gebundenesControl !== formControl) {
+            return;
+        }
+        this.stilleAenderungOffen = false;
+        if (!formControl.dirty && !formControl.touched) {
+            this.fehlerLeeren();
+        }
+        else if (!this.input?.validateOnBlur) {
+            this.fehlerUebernehmen(formControl);
+        }
+        this.cdr.markForCheck();
+    }
+    /** Label oben, solange das Feld (oder bei `mrd-date-range-picker` eines der Felder) einen Wert oder den Fokus hat */
+    inputLabelAbgleichen() {
+        if (!Util.isDefined(this.label) || !Util.isDefined(this.input)) {
+            return;
+        }
+        const formControl = this.input.formControl;
+        const controlWert = Util.isDefined(formControl) && Util.isDefined(formControl.value) && formControl.value !== '';
+        this.label.floating.value = controlWert || MrdFormFieldComponent.inputHatWert(this.input) || this.input.isFocused || this.weitererInputAktiv();
     }
     fehlerUebernehmen(formControl) {
         if (Util.isDefined(this.error)) {
@@ -10761,10 +10948,13 @@ class MrdDateRangePickerComponent {
     rangeChanged(value) {
         this.startValue = value.start;
         this.endValue = value.end;
+        // Auswahl im Kalender durch den Benutzer: dirty vor setValue, wie bei einer Eingabe in mrd-input
         if (this.startInput) {
+            this.startInput.formControl.markAsDirty();
             this.startInput.formControl.setValue(this.startValue);
         }
         if (this.endInput) {
+            this.endInput.formControl.markAsDirty();
             this.endInput.formControl.setValue(this.endValue);
         }
         if (Util.isDefined(this.startValue) && Util.isDefined(this.endValue)) {
@@ -11269,12 +11459,16 @@ class MrdToggleSwitchComponent extends BaseObject {
     /** Schaltet in die An/Aus-Betriebsart und uebernimmt Wert und Deaktivierung des Controls */
     set formControl(control) {
         this.formularAbo?.unsubscribe();
+        this.controlAbmelden?.();
+        this.controlAbmelden = undefined;
         this._formControl = control;
         if (Util.isDefined(control)) {
             this.binaer = true;
             this.formularWertUebernehmen();
             // statusChanges, damit disable()/enable() auch bei OnPush sichtbar werden
             this.formularAbo = this.watch(merge(control.valueChanges, control.control.statusChanges), new SubscriptionHandler(() => this.formularWertUebernehmen()));
+            // Auch Aenderungen ohne Event (emitEvent: false)
+            this.controlAbmelden = controlBeobachten(control.control, () => this.formularWertUebernehmen(), () => this.formularWertUebernehmen());
         }
     }
     get formControl() {
@@ -11282,6 +11476,7 @@ class MrdToggleSwitchComponent extends BaseObject {
     }
     _formControl;
     formularAbo;
+    controlAbmelden;
     stateChange = new EventEmitter();
     /** Nur bei Bedienung durch den Nutzer, nicht beim Setzen von `checked` oder des Formularwerts */
     checkedChange = new EventEmitter();
@@ -11291,6 +11486,10 @@ class MrdToggleSwitchComponent extends BaseObject {
     constructor(cdr) {
         super();
         this.cdr = cdr;
+    }
+    ngOnDestroy() {
+        this.controlAbmelden?.();
+        super.ngOnDestroy();
     }
     get istDeaktiviert() {
         return this.disabled || !!this._formControl?.disabled;
@@ -11349,6 +11548,7 @@ class MrdToggleSwitchComponent extends BaseObject {
             }
             if (this.binaer) {
                 if (Util.isDefined(this._formControl)) {
+                    this._formControl.markAsDirty();
                     this._formControl.setValue(this.checked);
                     this._formControl.markAsTouched();
                 }

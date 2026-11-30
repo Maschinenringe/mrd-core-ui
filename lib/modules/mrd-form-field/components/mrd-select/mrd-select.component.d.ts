@@ -74,8 +74,11 @@ export declare class MrdSelectComponent extends BasePushStrategyObject implement
     valueChange: EventEmitter<any>;
     /** Meldet `mrd-form-field`, dass `mrdFormControl` bzw. `mrdFormArray` nach dem Aufbau gewechselt hat */
     readonly formControlGewechselt: Subject<void>;
+    /** Meldet `mrd-form-field`, dass `anzeigeAktualisieren()` die Anzeige neu abgeglichen hat */
+    readonly anzeigeGeaendert: Subject<void>;
     private ansichtInitialisiert;
     private formControlAbo?;
+    private controlAbmelden?;
     optionsVisible: boolean;
     _showNoOptionsOnSearch: boolean;
     standalone: boolean;
@@ -95,6 +98,12 @@ export declare class MrdSelectComponent extends BasePushStrategyObject implement
     ngOnInit(): void;
     ngAfterContentInit(): void;
     ngAfterViewInit(): void;
+    ngOnDestroy(): void;
+    /**
+     * Zeigt den aktuellen Wert von Control, FormArray bzw. `[value]` an. Bei einem FormControl laeuft das bei jeder
+     * Aenderung von selbst, auch ohne Event; noetig ist es fuer ein FormArray, das ohne Event geaendert wurde.
+     */
+    anzeigeAktualisieren(): void;
     private formControlAbonnieren;
     /** Vor dem Aufbau uebernimmt ngAfterViewInit das Binden; danach Anzeige und Abo auf das neue Control umstellen. */
     private nachControlWechselNeuBinden;
@@ -103,6 +112,8 @@ export declare class MrdSelectComponent extends BasePushStrategyObject implement
     private modelChanged;
     private _resetOptions;
     private formArrayAbgleichen;
+    /** Nur bei Aenderungen durch den Benutzer; vor dem Schreiben, damit valueChanges-Abonnenten das Control schon als geaendert sehen */
+    private alsGeaendertMarkieren;
     removeSelected(): void;
     chipClosed(option: MrdSelectOptionComponent): void;
     autoCompleteInput(event: InputEvent): void;
@@ -126,7 +137,7 @@ export declare class MrdSelectComponent extends BasePushStrategyObject implement
     istVirtuellAusgewaehlt(item: any): boolean;
     virtuelleOptionGeklickt(item: any): void;
     virtuellenChipSchliessen(item: any): void;
-    /** Nur fuer `multiple` */
+    /** Nur fuer `multiple` und nur bei Auswahl durch den Benutzer */
     private virtuelleWerteSetzen;
     private ausgewaehlteWerteLesen;
     /** @param rendern Sofort rendern; im Input-Setter nicht noetig, weil die Change Detection ohnehin folgt */

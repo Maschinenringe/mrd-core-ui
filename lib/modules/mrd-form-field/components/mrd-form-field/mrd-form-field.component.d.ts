@@ -50,6 +50,11 @@ export declare class MrdFormFieldComponent extends BaseObject implements AfterVi
     errorColorOutline: string;
     private timeouts;
     private controlAbos;
+    private controlAbmelden?;
+    private gebundenesControl?;
+    /** Gesetzt, wenn eine Wertaenderung angekommen ist, auf die (noch) kein valueChanges folgte */
+    private stilleAenderungOffen;
+    private zerstoert;
     constructor(cdr: ChangeDetectorRef);
     private focusAreaClickListener;
     ngOnDestroy(): void;
@@ -62,6 +67,16 @@ export declare class MrdFormFieldComponent extends BaseObject implements AfterVi
     /** Wie `inputControlBinden` fuer `mrd-select` mit `mrdFormControl` oder `mrdFormArray`. */
     private selectControlBinden;
     private controlAbosBeenden;
+    private fehlerLeeren;
+    /**
+     * Gleicht Label und Sperre auch bei Aenderungen ohne Event ab (`setValue`/`reset`/`disable` mit `emitEvent: false`).
+     * Die Fehler erst danach: Der Rueckruf kommt vor der Validierung. Ohne Event wird ein unberuehrtes Feld
+     * (z. B. nach `reset()`) ohne Fehler angezeigt, ein beruehrtes oder geaendertes mit den aktuellen Fehlern.
+     */
+    private controlBeobachtenOhneEvent;
+    private stilleAenderungAbschliessen;
+    /** Label oben, solange das Feld (oder bei `mrd-date-range-picker` eines der Felder) einen Wert oder den Fokus hat */
+    private inputLabelAbgleichen;
     private fehlerUebernehmen;
     /** Verzoegert, weil sich der Pflichtfeld-Status waehrend der Change Detection aendern kann. */
     private pflichtfeldAnzeigen;
