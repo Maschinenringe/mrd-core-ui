@@ -18,6 +18,11 @@ export declare class MrdDatumUtil {
     private static readonly ZIFFERNBLOECKE;
     /** Liefert das erkannte Datum oder null, wenn die Eingabe kein gueltiges Datum ergibt. */
     static parse(wert: any): moment.Moment | null;
+    /**
+     * Liest eine Datumsgrenze (`min`/`max`) als Tagesbeginn in UTC: Moment, Date oder Text wie bei `parse`
+     * (z. B. "01.01.2000" oder "2000-01-01"). Ein uebergebenes Moment bleibt unveraendert. Leer oder ungueltig: null.
+     */
+    static grenze(wert: moment.Moment | Date | string | null | undefined): moment.Moment | null;
     /** True, wenn der Wert leer ist oder ein gueltiges Datum ergibt. */
     static istGueltig(wert: any): boolean;
     private static bauen;

@@ -2,6 +2,7 @@ import { AfterViewInit, ChangeDetectorRef, ElementRef, EventEmitter, OnDestroy }
 import { Moment } from 'moment';
 import { AccessableFormControl, BaseObject, ObservableValue } from 'mrd-core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
+import { MrdDatepickerAnsicht, MrdDatumsgrenze } from '../mrd-datepicker/mrd-datepicker.component';
 import { Subject } from 'rxjs';
 import * as i0 from "@angular/core";
 export declare class MrdInputComponent extends BaseObject implements AfterViewInit, OnDestroy {
@@ -28,7 +29,13 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     minRows: number;
     maxRows: number;
     lineHeight: number;
-    disabled: boolean;
+    /**
+     * Sperrt nur die Bedienung. Auch zusammen mit `mrdFormControl` erlaubt: Das Control bleibt dann aktiv
+     * (Wert im Formular, Validierung); fuer ein komplett gesperrtes Feld `control.disable()` verwenden.
+     */
+    set disabled(wert: boolean);
+    get disabled(): boolean;
+    private _disabled;
     readonly: boolean;
     required: boolean;
     textarea: boolean;
@@ -49,6 +56,16 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     set textEnd(value: boolean);
     get textEnd(): boolean;
     private _textEnd;
+    /** Nur mit `date`: fruehestes Datum im Kalender und fuer die Pruefung am Control (Moment, Date, "01.01.2000" oder "2000-01-01") */
+    set min(wert: MrdDatumsgrenze);
+    get min(): MrdDatumsgrenze;
+    private _min;
+    /** Nur mit `date`: spaetestes Datum im Kalender und fuer die Pruefung am Control */
+    set max(wert: MrdDatumsgrenze);
+    get max(): MrdDatumsgrenze;
+    private _max;
+    /** Nur mit `date`: Ansicht beim Oeffnen des Kalenders, z. B. `multi-year` fuer ein Geburtsdatum */
+    startView: MrdDatepickerAnsicht;
     datePickerToggle?: HTMLElement;
     maxDigits?: number;
     autofocus: boolean;
@@ -61,6 +78,8 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     readonly formControlGewechselt: Subject<void>;
     /** Meldet `mrd-form-field`, dass sich der angezeigte Wert geaendert hat (Eingabe, `[value]` oder Control) */
     readonly wertGeaendert: Subject<void>;
+    /** Meldet `mrd-form-field` eine Aenderung von `[disabled]` */
+    readonly sperreGeaendert: Subject<void>;
     disabledColor: string;
     set labelPresent(value: boolean);
     get labelPresent(): boolean;
@@ -99,6 +118,8 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
      * im Eingabefeld erscheint er wie bei `momentDateControl` als Datum bzw. Uhrzeit statt als `moment.toString()`.
      */
     private anzeigeWert;
+    /** Gibt `min`/`max` an den ValidatorDatum des Controls weiter und prueft den Wert neu (ohne Event) */
+    private datumsgrenzenAnwenden;
     input(event: InputEvent): void;
     dateChanged(event: Moment): void;
     timeChanged(event: Moment): void;
@@ -109,7 +130,7 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     blur(event: FocusEvent | null): void;
     toggleClicked(): void;
     static ɵfac: i0.ɵɵFactoryDeclaration<MrdInputComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<MrdInputComponent, "mrd-input", never, { "formControl": { "alias": "mrdFormControl"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; "value": { "alias": "value"; "required": false; }; "maxLength": { "alias": "maxLength"; "required": false; }; "minRows": { "alias": "minRows"; "required": false; }; "maxRows": { "alias": "maxRows"; "required": false; }; "lineHeight": { "alias": "lineHeight"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "readonly": { "alias": "readonly"; "required": false; }; "required": { "alias": "required"; "required": false; }; "textarea": { "alias": "textarea"; "required": false; }; "date": { "alias": "date"; "required": false; }; "rangeStart": { "alias": "rangeStart"; "required": false; }; "rangeEnd": { "alias": "rangeEnd"; "required": false; }; "time": { "alias": "time"; "required": false; }; "number": { "alias": "number"; "required": false; }; "customDateTimeToggle": { "alias": "customDateTimeToggle"; "required": false; }; "validateOnBlur": { "alias": "validateOnBlur"; "required": false; }; "formControlChangeOnBlur": { "alias": "formControlChangeOnBlur"; "required": false; }; "color": { "alias": "color"; "required": false; }; "centered": { "alias": "text-centered"; "required": false; }; "textEnd": { "alias": "text-end"; "required": false; }; "datePickerToggle": { "alias": "datePickerToggle"; "required": false; }; "maxDigits": { "alias": "maxDigits"; "required": false; }; "autofocus": { "alias": "autofocus"; "required": false; }; }, { "touched": "touched"; "focused": "focused"; "blurred": "blurred"; "valueChange": "valueChange"; "inputChange": "inputChange"; }, never, ["[unfocusedOverlay]"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<MrdInputComponent, "mrd-input", never, { "formControl": { "alias": "mrdFormControl"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; "value": { "alias": "value"; "required": false; }; "maxLength": { "alias": "maxLength"; "required": false; }; "minRows": { "alias": "minRows"; "required": false; }; "maxRows": { "alias": "maxRows"; "required": false; }; "lineHeight": { "alias": "lineHeight"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "readonly": { "alias": "readonly"; "required": false; }; "required": { "alias": "required"; "required": false; }; "textarea": { "alias": "textarea"; "required": false; }; "date": { "alias": "date"; "required": false; }; "rangeStart": { "alias": "rangeStart"; "required": false; }; "rangeEnd": { "alias": "rangeEnd"; "required": false; }; "time": { "alias": "time"; "required": false; }; "number": { "alias": "number"; "required": false; }; "customDateTimeToggle": { "alias": "customDateTimeToggle"; "required": false; }; "validateOnBlur": { "alias": "validateOnBlur"; "required": false; }; "formControlChangeOnBlur": { "alias": "formControlChangeOnBlur"; "required": false; }; "color": { "alias": "color"; "required": false; }; "centered": { "alias": "text-centered"; "required": false; }; "textEnd": { "alias": "text-end"; "required": false; }; "min": { "alias": "min"; "required": false; }; "max": { "alias": "max"; "required": false; }; "startView": { "alias": "startView"; "required": false; }; "datePickerToggle": { "alias": "datePickerToggle"; "required": false; }; "maxDigits": { "alias": "maxDigits"; "required": false; }; "autofocus": { "alias": "autofocus"; "required": false; }; }, { "touched": "touched"; "focused": "focused"; "blurred": "blurred"; "valueChange": "valueChange"; "inputChange": "inputChange"; }, never, ["[unfocusedOverlay]"], false, never>;
     static ngAcceptInputType_maxLength: unknown;
     static ngAcceptInputType_minRows: unknown;
     static ngAcceptInputType_maxRows: unknown;

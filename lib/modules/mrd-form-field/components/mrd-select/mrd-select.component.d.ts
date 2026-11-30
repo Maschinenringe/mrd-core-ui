@@ -55,7 +55,14 @@ export declare class MrdSelectComponent extends BasePushStrategyObject implement
     get multiple(): boolean;
     private _multiple;
     closeOnSelect: boolean;
-    disabled: boolean;
+    /**
+     * Sperrt nur die Bedienung. Auch zusammen mit `mrdFormControl`/`mrdFormArray` erlaubt, z. B. "Tarif", solange
+     * kein Versorger gewaehlt ist: Das Control bleibt aktiv (Wert im Formular, Validierung); fuer ein komplett
+     * gesperrtes Feld `control.disable()` verwenden.
+     */
+    set disabled(wert: boolean);
+    get disabled(): boolean;
+    private _disabled;
     chipPrefixIcon?: string;
     chipSuffixIcon?: string;
     showOptions: ObservableValue<boolean>;
@@ -76,6 +83,8 @@ export declare class MrdSelectComponent extends BasePushStrategyObject implement
     readonly formControlGewechselt: Subject<void>;
     /** Meldet `mrd-form-field`, dass `anzeigeAktualisieren()` die Anzeige neu abgeglichen hat */
     readonly anzeigeGeaendert: Subject<void>;
+    /** Meldet `mrd-form-field` eine Aenderung von `[disabled]` */
+    readonly sperreGeaendert: Subject<void>;
     private ansichtInitialisiert;
     private formControlAbo?;
     private controlAbmelden?;

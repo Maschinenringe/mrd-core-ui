@@ -839,6 +839,14 @@ class MrdDatumUtil {
                 return null;
         }
     }
+    /**
+     * Liest eine Datumsgrenze (`min`/`max`) als Tagesbeginn in UTC: Moment, Date oder Text wie bei `parse`
+     * (z. B. "01.01.2000" oder "2000-01-01"). Ein uebergebenes Moment bleibt unveraendert. Leer oder ungueltig: null.
+     */
+    static grenze(wert) {
+        const datum = MrdDatumUtil.parse(moment.isMoment(wert) ? wert.clone() : wert);
+        return datum === null ? null : datum.startOf('day');
+    }
     /** True, wenn der Wert leer ist oder ein gueltiges Datum ergibt. */
     static istGueltig(wert) {
         if (!_.isString(wert)) {
@@ -872,16 +880,28 @@ class MrdDatumUtil {
     }
 }
 
-/** Meldet Eingaben, aus denen sich kein gueltiges Datum lesen laesst. Ein leeres Feld gilt als gueltig. */
+/**
+ * Meldet Eingaben, aus denen sich kein gueltiges Datum lesen laesst, und - wenn gesetzt - Daten vor `min` bzw.
+ * nach `max`. Ein leeres Feld gilt als gueltig. `mrd-input date` setzt `min` und `max` aus seinen gleichnamigen Inputs.
+ */
 class ValidatorDatum {
     static STANDARD_FEHLER = 'Bitte geben Sie ein gültiges Datum ein';
+    /** `{datum}` wird durch die Grenze im Format TT.MM.JJJJ ersetzt */
+    static STANDARD_FEHLER_VOR_MIN = 'Das Datum darf nicht vor dem {datum} liegen';
+    static STANDARD_FEHLER_NACH_MAX = 'Das Datum darf nicht nach dem {datum} liegen';
     hasError = false;
     error = ValidatorDatum.STANDARD_FEHLER;
+    /** Fruehestes erlaubtes Datum (Tagesbeginn), null = keine Grenze */
+    min = null;
+    /** Spaetestes erlaubtes Datum (Tagesbeginn), null = keine Grenze */
+    max = null;
+    fehlerVorMin = ValidatorDatum.STANDARD_FEHLER_VOR_MIN;
+    fehlerNachMax = ValidatorDatum.STANDARD_FEHLER_NACH_MAX;
+    fehlerUngueltig;
     value;
     constructor(error) {
-        if (Util.isDefined(error)) {
-            this.error = error;
-        }
+        this.fehlerUngueltig = Util.isDefined(error) ? error : ValidatorDatum.STANDARD_FEHLER;
+        this.error = this.fehlerUngueltig;
     }
     validator() {
         return (input) => {
@@ -891,11 +911,27 @@ class ValidatorDatum {
     }
     validate() {
         this.hasError = false;
-        if (MrdDatumUtil.istGueltig(this.value)) {
+        this.error = this.fehlerUngueltig;
+        if (!MrdDatumUtil.istGueltig(this.value)) {
+            this.hasError = true;
+            return { invalidDate: true };
+        }
+        // Klon, weil parse ein Moment auf UTC umstellt und den Wert im Control sonst veraendern wuerde
+        const datum = MrdDatumUtil.parse(moment.isMoment(this.value) ? this.value.clone() : this.value);
+        if (datum === null) {
             return null;
         }
-        this.hasError = true;
-        return { invalidDate: true };
+        if (Util.isDefined(this.min) && datum.isBefore(this.min, 'day')) {
+            this.hasError = true;
+            this.error = this.fehlerVorMin.replace('{datum}', this.min.format(MrdDatumUtil.ANZEIGE_FORMAT));
+            return { datumVorMin: true };
+        }
+        if (Util.isDefined(this.max) && datum.isAfter(this.max, 'day')) {
+            this.hasError = true;
+            this.error = this.fehlerNachMax.replace('{datum}', this.max.format(MrdDatumUtil.ANZEIGE_FORMAT));
+            return { datumNachMax: true };
+        }
+        return null;
     }
 }
 
@@ -7054,13 +7090,14 @@ function MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Tem
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const d_r8 = ctx.$implicit;
-    i0.ɵɵclassMap(i0.ɵɵpureFunction2(3, _c0$u, d_r8.isToday && !d_r8.isSelected.value, d_r8.isSelected.value));
+    i0.ɵɵclassMap(i0.ɵɵpureFunction2(4, _c0$u, d_r8.isToday && !d_r8.isSelected.value, d_r8.isSelected.value));
+    i0.ɵɵproperty("disabled", d_r8.isDisabled.value);
     i0.ɵɵadvance(1);
     i0.ɵɵtextInterpolate1(" ", d_r8.day, " ");
 } }
 function MrdDatepickerComponent_ng_container_10_ng_container_18_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Template, 2, 6, "mrd-button", 11);
+    i0.ɵɵtemplate(1, MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Template, 2, 7, "mrd-button", 11);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
     const ctx_r4 = i0.ɵɵnextContext(2);
@@ -7077,13 +7114,13 @@ function MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Tem
     const d_r12 = ctx.$implicit;
     const ctx_r11 = i0.ɵɵnextContext(3);
     i0.ɵɵclassProp("today", d_r12.isToday && !d_r12.isSelected.value)("selected", d_r12.isSelected.value)("rangeSelected", d_r12.rangeSelected.value)("betweenRange", d_r12.betweenRange.value)("rangeHover", d_r12.rangeHover.value)("rangeHoverBetween", d_r12.rangeHoverBetween.value);
-    i0.ɵɵproperty("mrdDateRangeIndicator", d_r12)("startDate", ctx_r11.startDate)("endDate", ctx_r11.endDate)("hoverEndDate", ctx_r11.endHoverDate);
+    i0.ɵɵproperty("disabled", d_r12.isDisabled.value)("mrdDateRangeIndicator", d_r12)("startDate", ctx_r11.startDate)("endDate", ctx_r11.endDate)("hoverEndDate", ctx_r11.endHoverDate);
     i0.ɵɵadvance(1);
     i0.ɵɵtextInterpolate1(" ", d_r12.day, " ");
 } }
 function MrdDatepickerComponent_ng_container_10_ng_container_19_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template, 2, 17, "mrd-button", 13);
+    i0.ɵɵtemplate(1, MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template, 2, 18, "mrd-button", 13);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
     const ctx_r5 = i0.ɵɵnextContext(2);
@@ -7138,14 +7175,15 @@ function MrdDatepickerComponent_ng_container_11_mrd_button_2_Template(rf, ctx) {
 } if (rf & 2) {
     const y_r17 = ctx.$implicit;
     const ctx_r16 = i0.ɵɵnextContext(2);
-    i0.ɵɵclassMap(i0.ɵɵpureFunction1(3, _c1$h, y_r17 === ctx_r16.year));
+    i0.ɵɵclassMap(i0.ɵɵpureFunction1(4, _c1$h, y_r17 === ctx_r16.year));
+    i0.ɵɵproperty("disabled", ctx_r16.jahrGesperrt(y_r17));
     i0.ɵɵadvance(1);
     i0.ɵɵtextInterpolate1(" ", y_r17, " ");
 } }
 function MrdDatepickerComponent_ng_container_11_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵelementStart(1, "div", 15);
-    i0.ɵɵtemplate(2, MrdDatepickerComponent_ng_container_11_mrd_button_2_Template, 2, 5, "mrd-button", 16);
+    i0.ɵɵtemplate(2, MrdDatepickerComponent_ng_container_11_mrd_button_2_Template, 2, 6, "mrd-button", 16);
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
@@ -7163,14 +7201,15 @@ function MrdDatepickerComponent_ng_container_12_mrd_button_2_Template(rf, ctx) {
     const m_r21 = ctx.$implicit;
     const i_r22 = ctx.index;
     const ctx_r20 = i0.ɵɵnextContext(2);
-    i0.ɵɵclassMap(i0.ɵɵpureFunction1(3, _c1$h, i_r22 === ctx_r20.monthIndex));
+    i0.ɵɵclassMap(i0.ɵɵpureFunction1(4, _c1$h, i_r22 === ctx_r20.monthIndex));
+    i0.ɵɵproperty("disabled", ctx_r20.monatGesperrt(i_r22));
     i0.ɵɵadvance(1);
     i0.ɵɵtextInterpolate1(" ", m_r21, " ");
 } }
 function MrdDatepickerComponent_ng_container_12_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵelementStart(1, "div", 18);
-    i0.ɵɵtemplate(2, MrdDatepickerComponent_ng_container_12_mrd_button_2_Template, 2, 5, "mrd-button", 16);
+    i0.ɵɵtemplate(2, MrdDatepickerComponent_ng_container_12_mrd_button_2_Template, 2, 6, "mrd-button", 16);
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
@@ -7184,6 +7223,26 @@ class MrdDatepickerComponent {
     range = false;
     startDate = null;
     endDate = null;
+    /** Fruehestes waehlbares Datum: Moment, Date oder Text ("01.01.2000", "2000-01-01") */
+    set min(wert) {
+        this._min = MrdDatumUtil.grenze(wert);
+        this.sperrenAktualisieren();
+    }
+    get min() {
+        return this._min;
+    }
+    _min = null;
+    /** Spaetestes waehlbares Datum: Moment, Date oder Text ("31.12.2030", "2030-12-31") */
+    set max(wert) {
+        this._max = MrdDatumUtil.grenze(wert);
+        this.sperrenAktualisieren();
+    }
+    get max() {
+        return this._max;
+    }
+    _max = null;
+    /** Ansicht beim Oeffnen: Tage (`month`), Monate eines Jahres (`year`) oder Jahre (`multi-year`, z. B. fuers Geburtsdatum) */
+    startView = 'month';
     dateChanged = new EventEmitter();
     dateRangeChanged = new EventEmitter();
     placeholder = [];
@@ -7220,8 +7279,21 @@ class MrdDatepickerComponent {
                 this.calendarDate = this.endDate.clone().utc(true);
             }
         }
+        // Ohne Datum oeffnet der Kalender bei heute; liegt heute ausserhalb der Grenzen, an der naechsten Grenze
+        const ohneDatum = this.range ? !Util.isDefined(this.startDate) && !Util.isDefined(this.endDate) : !Util.isDefined(this.date);
+        if (ohneDatum) {
+            if (Util.isDefined(this._min) && this.calendarDate.isBefore(this._min, 'day')) {
+                this.calendarDate = this._min.clone();
+            }
+            else if (Util.isDefined(this._max) && this.calendarDate.isAfter(this._max, 'day')) {
+                this.calendarDate = this._max.clone();
+            }
+        }
         this.initCalendar(this.calendarDate.startOf('month'));
         this.initYearRange();
+        this.showDays = this.startView === 'month';
+        this.showMonths = this.startView === 'year';
+        this.showYears = this.startView === 'multi-year';
         this.cdr.markForCheck();
     }
     checkDate(dateValue) {
@@ -7236,18 +7308,53 @@ class MrdDatepickerComponent {
         }
         return dateValue;
     }
+    /** Jahresseite mit dem Jahr, bei dem der Kalender steht (Datum, sonst heute bzw. die naechste Grenze) */
     initYearRange() {
         let todayYear = this.today.year();
         this.yearRange = Array.from({ length: 15 }, (_, i) => todayYear - 7 + i);
-        let dateYear = moment(this.date, 'DD.MM.YYYY').year();
-        if (!this.yearRange.includes(dateYear)) {
-            while (dateYear < this.yearRange[0]) {
-                this.yearRange = this.yearRange.map(y => y - 15);
-            }
-            while (dateYear > this.yearRange[this.yearRange.length - 1]) {
-                this.yearRange = this.yearRange.map(y => y + 15);
-            }
+        let calendarYear = this.calendarDate.year();
+        while (calendarYear < this.yearRange[0]) {
+            this.yearRange = this.yearRange.map(y => y - 15);
         }
+        while (calendarYear > this.yearRange[this.yearRange.length - 1]) {
+            this.yearRange = this.yearRange.map(y => y + 15);
+        }
+        this.cdr.markForCheck();
+    }
+    tagGesperrt(tag) {
+        return (Util.isDefined(this._min) && tag.isBefore(this._min, 'day')) || (Util.isDefined(this._max) && tag.isAfter(this._max, 'day'));
+    }
+    /** Monat im angezeigten Jahr, der keinen waehlbaren Tag enthaelt */
+    monatGesperrt(monat) {
+        const beginn = moment.utc([this.year, monat, 1]);
+        const ende = beginn.clone().endOf('month');
+        return (Util.isDefined(this._min) && ende.isBefore(this._min, 'day')) || (Util.isDefined(this._max) && beginn.isAfter(this._max, 'day'));
+    }
+    jahrGesperrt(jahr) {
+        return (Util.isDefined(this._min) && jahr < this._min.year()) || (Util.isDefined(this._max) && jahr > this._max.year());
+    }
+    /** Zurueck fuehrt nur dorthin, wo noch etwas waehlbar ist */
+    get zurueckGesperrt() {
+        if (this.showYears) {
+            return this.jahrGesperrt(this.yearRange[0] - 1);
+        }
+        if (this.showMonths) {
+            return this.jahrGesperrt(this.year - 1);
+        }
+        return Util.isDefined(this._min) && this.calendarDate.clone().startOf('month').isSameOrBefore(this._min, 'day');
+    }
+    get weiterGesperrt() {
+        if (this.showYears) {
+            return this.jahrGesperrt(this.yearRange[this.yearRange.length - 1] + 1);
+        }
+        if (this.showMonths) {
+            return this.jahrGesperrt(this.year + 1);
+        }
+        return Util.isDefined(this._max) && this.calendarDate.clone().endOf('month').isSameOrAfter(this._max, 'day');
+    }
+    /** Grenzen koennen sich nach dem Oeffnen aendern; die angezeigten Tage folgen ihnen */
+    sperrenAktualisieren() {
+        this.days.forEach((tag) => tag.isDisabled.value = this.tagGesperrt(tag.date));
         this.cdr.markForCheck();
     }
     initCalendar(startOfMonth) {
@@ -7267,13 +7374,12 @@ class MrdDatepickerComponent {
                 isToday: dayMoment.isSame(this.today, 'day'),
                 isSelected: new ObservableValue(this.date && dayMoment.isSame(this.date, 'day')),
                 isWeekend: dayMoment.day() === 0 || dayMoment.day() === 6,
-                isDisabled: new ObservableValue(false),
+                isDisabled: new ObservableValue(this.tagGesperrt(dayMoment)),
                 betweenRange: new ObservableValue(false),
                 rangeSelected: new ObservableValue(false),
                 rangeHover: new ObservableValue(false),
                 rangeHoverBetween: new ObservableValue(false),
                 changed: () => {
-                    console.log(this.days);
                     // let tempArray = this.days.slice();
                     // this.days = [];
                     // this.cdr.detectChanges();
@@ -7293,6 +7399,7 @@ class MrdDatepickerComponent {
             day.betweenRange.changed.subscribe(() => { this.cdr.markForCheck(); });
             day.rangeHover.changed.subscribe(() => { this.cdr.markForCheck(); });
             day.rangeHoverBetween.changed.subscribe(() => { this.cdr.markForCheck(); });
+            day.isDisabled.changed.subscribe(() => { this.cdr.markForCheck(); });
             return day;
         });
         this.cdr.markForCheck();
@@ -7306,7 +7413,7 @@ class MrdDatepickerComponent {
     dateSelected(day) {
         if (!this.range) {
             if (!day.isDisabled.value) {
-                let selected = this.days.find(d => d.isSelected);
+                let selected = this.days.find(d => d.isSelected.value);
                 if (selected) {
                     selected.isSelected.value = false;
                 }
@@ -7359,6 +7466,9 @@ class MrdDatepickerComponent {
         }
     }
     yearSelected(year) {
+        if (this.jahrGesperrt(year)) {
+            return;
+        }
         this.year = year;
         this.showYears = false;
         this.showMonths = true;
@@ -7367,6 +7477,9 @@ class MrdDatepickerComponent {
         this.initCalendar(this.calendarDate.startOf('month'));
     }
     monthSelected(month) {
+        if (this.monatGesperrt(month)) {
+            return;
+        }
         this.monthIndex = month;
         this.showYears = false;
         this.showMonths = false;
@@ -7393,6 +7506,9 @@ class MrdDatepickerComponent {
         this.cdr.markForCheck();
     }
     previous() {
+        if (this.zurueckGesperrt) {
+            return;
+        }
         if (this.showDays) {
             this.calendarDate = this.calendarDate.subtract(1, 'month');
             this.initCalendar(this.calendarDate.startOf('month'));
@@ -7407,6 +7523,9 @@ class MrdDatepickerComponent {
         }
     }
     next() {
+        if (this.weiterGesperrt) {
+            return;
+        }
         if (this.showDays) {
             this.calendarDate = this.calendarDate.add(1, 'month');
             this.initCalendar(this.calendarDate.startOf('month'));
@@ -7421,7 +7540,7 @@ class MrdDatepickerComponent {
         }
     }
     /** @nocollapse */ static ɵfac = function MrdDatepickerComponent_Factory(t) { return new (t || MrdDatepickerComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatepickerComponent, selectors: [["mrd-datepicker"]], inputs: { date: "date", range: ["range-picker", "range", booleanAttribute], startDate: "startDate", endDate: "endDate" }, outputs: { dateChanged: "dateChanged", dateRangeChanged: "dateRangeChanged" }, features: [i0.ɵɵInputTransformsFeature], decls: 13, vars: 5, consts: [[1, "mrd-datepicker-container"], [1, "mrd-datepicker-header"], [3, "click"], [1, "mrd-datepicker-header-navigation"], ["icon-button", "", 3, "click"], [1, "mrd-datepicker-content"], [4, "ngIf"], [1, "mrd-datepicker-weekdays"], [1, "mrd-datepicker-weekday"], [1, "mrd-datepicker-weekdays", "wrap"], ["class", "mrd-datepicker-weekday", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "class", "click", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "click"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "today", "selected", "rangeSelected", "betweenRange", "rangeHover", "rangeHoverBetween", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering", 4, "ngFor", "ngForOf", "ngForTrackBy"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering"], [1, "mrd-datepicker-years"], ["outline-button", "", "diameter", "2em", 3, "class", "click", 4, "ngFor", "ngForOf"], ["outline-button", "", "diameter", "2em", 3, "click"], [1, "mrd-datepicker-months"]], template: function MrdDatepickerComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatepickerComponent, selectors: [["mrd-datepicker"]], inputs: { date: "date", range: ["range-picker", "range", booleanAttribute], startDate: "startDate", endDate: "endDate", min: "min", max: "max", startView: "startView" }, outputs: { dateChanged: "dateChanged", dateRangeChanged: "dateRangeChanged" }, features: [i0.ɵɵInputTransformsFeature], decls: 13, vars: 7, consts: [[1, "mrd-datepicker-container"], [1, "mrd-datepicker-header"], [3, "click"], [1, "mrd-datepicker-header-navigation"], ["icon-button", "", 3, "disabled", "click"], [1, "mrd-datepicker-content"], [4, "ngIf"], [1, "mrd-datepicker-weekdays"], [1, "mrd-datepicker-weekday"], [1, "mrd-datepicker-weekdays", "wrap"], ["class", "mrd-datepicker-weekday", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "class", "disabled", "click", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "disabled", "click"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "today", "selected", "rangeSelected", "betweenRange", "rangeHover", "rangeHoverBetween", "disabled", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering", 4, "ngFor", "ngForOf", "ngForTrackBy"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "disabled", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering"], [1, "mrd-datepicker-years"], ["outline-button", "", "diameter", "2em", 3, "class", "disabled", "click", 4, "ngFor", "ngForOf"], ["outline-button", "", "diameter", "2em", 3, "disabled", "click"], [1, "mrd-datepicker-months"]], template: function MrdDatepickerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "div", 0)(1, "div", 1)(2, "mrd-button", 2);
             i0.ɵɵlistener("click", function MrdDatepickerComponent_Template_mrd_button_click_2_listener() { return ctx.changeView(); });
             i0.ɵɵtext(3);
@@ -7442,7 +7561,11 @@ class MrdDatepickerComponent {
         } if (rf & 2) {
             i0.ɵɵadvance(3);
             i0.ɵɵtextInterpolate2("", ctx.months[ctx.monthIndex], " ", ctx.year, "");
-            i0.ɵɵadvance(7);
+            i0.ɵɵadvance(2);
+            i0.ɵɵproperty("disabled", ctx.zurueckGesperrt);
+            i0.ɵɵadvance(2);
+            i0.ɵɵproperty("disabled", ctx.weiterGesperrt);
+            i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", ctx.showDays);
             i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.showYears);
@@ -7452,7 +7575,7 @@ class MrdDatepickerComponent {
 }
 (function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatepickerComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-datepicker', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-datepicker-container\">\n    <div class=\"mrd-datepicker-header\">\n        <mrd-button (click)=\"changeView()\">{{months[monthIndex]}} {{year}}</mrd-button>\n        <div class=\"mrd-datepicker-header-navigation\">\n            <mrd-button icon-button (click)=\"previous()\"><</mrd-button>\n            <mrd-button icon-button (click)=\"next()\">></mrd-button>\n        </div>\n    </div>\n    <div class=\"mrd-datepicker-content\">\n        <ng-container *ngIf=\"showDays\">\n            <div class=\"mrd-datepicker-weekdays\">\n                <div class=\"mrd-datepicker-weekday\">Mo</div>\n                <div class=\"mrd-datepicker-weekday\">Di</div>\n                <div class=\"mrd-datepicker-weekday\">Mi</div>\n                <div class=\"mrd-datepicker-weekday\">Do</div>\n                <div class=\"mrd-datepicker-weekday\">Fr</div>\n                <div class=\"mrd-datepicker-weekday\">Sa</div>\n                <div class=\"mrd-datepicker-weekday\">So</div>\n            </div>\n            <div class=\"mrd-datepicker-weekdays wrap\">\n                <div class=\"mrd-datepicker-weekday\" *ngFor=\"let p of placeholder\"></div>\n                <ng-container *ngIf=\"!range\">\n                    <mrd-button icon-button fullIcon diameter=\"2em\" [class]=\"{'today': d.isToday && !d.isSelected.value, 'selected': d.isSelected.value}\"\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days\" (click)=\"dateSelected(d)\">\n                        {{d.day}}\n                    </mrd-button>\n                </ng-container>\n                <ng-container *ngIf=\"range\">\n                    <mrd-button icon-button fullIcon diameter=\"2em\" \n                    [class.today]=\"d.isToday && !d.isSelected.value\" \n                    [class.selected]=\"d.isSelected.value\" \n                    [class.rangeSelected]=\"d.rangeSelected.value\"\n                    [class.betweenRange]=\"d.betweenRange.value\"\n                    [class.rangeHover]=\"d.rangeHover.value\"\n                    [class.rangeHoverBetween]=\"d.rangeHoverBetween.value\"\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days; trackBy: trackById\" (click)=\"dateSelected(d)\"\n                        [mrdDateRangeIndicator]=\"d\" [startDate]=\"startDate\" [endDate]=\"endDate\" [hoverEndDate]=\"endHoverDate\" (isHovering)=\"endHoverDate = $event\">\n                        {{d.day}}\n                    </mrd-button>\n                </ng-container>\n            </div>\n        </ng-container>\n        <ng-container *ngIf=\"showYears\">\n            <div class=\"mrd-datepicker-years\">\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': y === year}\" *ngFor=\"let y of yearRange;\"\n                    (click)=\"yearSelected(y)\">\n                    {{y}}\n                </mrd-button>\n            </div>\n        </ng-container>\n        <ng-container *ngIf=\"showMonths\">\n            <div class=\"mrd-datepicker-months\">\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': i === monthIndex}\" *ngFor=\"let m of fullMonths; let i = index\"\n                    (click)=\"monthSelected(i)\">\n                    {{m}}\n                </mrd-button>\n            </div>\n        </ng-container>\n    </div>\n</div>", styles: [":host{height:300px}.mrd-datepicker-container{width:275px;min-height:272px;max-height:312px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-datepicker-container .mrd-datepicker-header{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-datepicker-container .mrd-datepicker-header .mrd-datepicker-header-navigation{display:flex;flex-direction:row;align-items:center}.mrd-datepicker-container .mrd-datepicker-content{padding:12px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays{display:flex;flex-direction:row;gap:4px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays.wrap{flex-wrap:wrap}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday{width:30px;height:30px;text-align:center;font-weight:700;color:#666;border-radius:50%}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.today{border:1px solid #000}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.betweenRange{background:#69b02288}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover{border:1px dotted #666}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover.rangeHoverBetween{border-radius:0}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.selected,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeSelected{background:#68b022}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.selected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.rangeSelected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.betweenRange .mrd-button-text-content{color:#fff}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-years,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months mrd-button{width:105px}.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-years .selected .mrd-button-container,.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-months .selected .mrd-button-container{border-color:#68b022;border-width:2px}\n"] }]
+        args: [{ selector: 'mrd-datepicker', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-datepicker-container\">\n    <div class=\"mrd-datepicker-header\">\n        <mrd-button (click)=\"changeView()\">{{months[monthIndex]}} {{year}}</mrd-button>\n        <div class=\"mrd-datepicker-header-navigation\">\n            <mrd-button icon-button [disabled]=\"zurueckGesperrt\" (click)=\"previous()\"><</mrd-button>\n            <mrd-button icon-button [disabled]=\"weiterGesperrt\" (click)=\"next()\">></mrd-button>\n        </div>\n    </div>\n    <div class=\"mrd-datepicker-content\">\n        <ng-container *ngIf=\"showDays\">\n            <div class=\"mrd-datepicker-weekdays\">\n                <div class=\"mrd-datepicker-weekday\">Mo</div>\n                <div class=\"mrd-datepicker-weekday\">Di</div>\n                <div class=\"mrd-datepicker-weekday\">Mi</div>\n                <div class=\"mrd-datepicker-weekday\">Do</div>\n                <div class=\"mrd-datepicker-weekday\">Fr</div>\n                <div class=\"mrd-datepicker-weekday\">Sa</div>\n                <div class=\"mrd-datepicker-weekday\">So</div>\n            </div>\n            <div class=\"mrd-datepicker-weekdays wrap\">\n                <div class=\"mrd-datepicker-weekday\" *ngFor=\"let p of placeholder\"></div>\n                <ng-container *ngIf=\"!range\">\n                    <mrd-button icon-button fullIcon diameter=\"2em\" [class]=\"{'today': d.isToday && !d.isSelected.value, 'selected': d.isSelected.value}\"\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days\" [disabled]=\"d.isDisabled.value\" (click)=\"dateSelected(d)\">\n                        {{d.day}}\n                    </mrd-button>\n                </ng-container>\n                <ng-container *ngIf=\"range\">\n                    <mrd-button icon-button fullIcon diameter=\"2em\" \n                    [class.today]=\"d.isToday && !d.isSelected.value\" \n                    [class.selected]=\"d.isSelected.value\" \n                    [class.rangeSelected]=\"d.rangeSelected.value\"\n                    [class.betweenRange]=\"d.betweenRange.value\"\n                    [class.rangeHover]=\"d.rangeHover.value\"\n                    [class.rangeHoverBetween]=\"d.rangeHoverBetween.value\"\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days; trackBy: trackById\" [disabled]=\"d.isDisabled.value\" (click)=\"dateSelected(d)\"\n                        [mrdDateRangeIndicator]=\"d\" [startDate]=\"startDate\" [endDate]=\"endDate\" [hoverEndDate]=\"endHoverDate\" (isHovering)=\"endHoverDate = $event\">\n                        {{d.day}}\n                    </mrd-button>\n                </ng-container>\n            </div>\n        </ng-container>\n        <ng-container *ngIf=\"showYears\">\n            <div class=\"mrd-datepicker-years\">\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': y === year}\" *ngFor=\"let y of yearRange;\" [disabled]=\"jahrGesperrt(y)\"\n                    (click)=\"yearSelected(y)\">\n                    {{y}}\n                </mrd-button>\n            </div>\n        </ng-container>\n        <ng-container *ngIf=\"showMonths\">\n            <div class=\"mrd-datepicker-months\">\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': i === monthIndex}\" *ngFor=\"let m of fullMonths; let i = index\" [disabled]=\"monatGesperrt(i)\"\n                    (click)=\"monthSelected(i)\">\n                    {{m}}\n                </mrd-button>\n            </div>\n        </ng-container>\n    </div>\n</div>", styles: [":host{height:300px}.mrd-datepicker-container{width:275px;min-height:272px;max-height:312px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-datepicker-container .mrd-datepicker-header{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-datepicker-container .mrd-datepicker-header .mrd-datepicker-header-navigation{display:flex;flex-direction:row;align-items:center}.mrd-datepicker-container .mrd-datepicker-content{padding:12px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays{display:flex;flex-direction:row;gap:4px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays.wrap{flex-wrap:wrap}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday{width:30px;height:30px;text-align:center;font-weight:700;color:#666;border-radius:50%}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.today{border:1px solid #000}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.betweenRange{background:#69b02288}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover{border:1px dotted #666}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover.rangeHoverBetween{border-radius:0}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.selected,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeSelected{background:#68b022}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.selected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.rangeSelected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.betweenRange .mrd-button-text-content{color:#fff}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-years,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months mrd-button{width:105px}.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-years .selected .mrd-button-container,.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-months .selected .mrd-button-container{border-color:#68b022;border-width:2px}\n"] }]
     }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { date: [{
             type: Input
         }], range: [{
@@ -7461,6 +7584,12 @@ class MrdDatepickerComponent {
         }], startDate: [{
             type: Input
         }], endDate: [{
+            type: Input
+        }], min: [{
+            type: Input
+        }], max: [{
+            type: Input
+        }], startView: [{
             type: Input
         }], dateChanged: [{
             type: Output
@@ -7673,7 +7802,7 @@ function MrdInputComponent_ng_template_7_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r7 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("date", ctx_r7.value);
+    i0.ɵɵproperty("date", ctx_r7.value)("min", ctx_r7.min)("max", ctx_r7.max)("startView", ctx_r7.startView);
 } }
 function MrdInputComponent_ng_template_8_Template(rf, ctx) { if (rf & 1) {
     const _r30 = i0.ɵɵgetCurrentView();
@@ -7734,7 +7863,21 @@ class MrdInputComponent extends BaseObject {
     minRows = MrdInputComponent.DEFAULT_MIN_ROWS;
     maxRows = MrdInputComponent.DEFAULT_MAX_ROWS;
     lineHeight = MrdInputComponent.DEFAULT_LINE_HEIGHT;
-    disabled = false;
+    /**
+     * Sperrt nur die Bedienung. Auch zusammen mit `mrdFormControl` erlaubt: Das Control bleibt dann aktiv
+     * (Wert im Formular, Validierung); fuer ein komplett gesperrtes Feld `control.disable()` verwenden.
+     */
+    set disabled(wert) {
+        this._disabled = wert;
+        this.cdr.markForCheck();
+        if (this.ansichtInitialisiert) {
+            this.sperreGeaendert.next();
+        }
+    }
+    get disabled() {
+        return this._disabled;
+    }
+    _disabled = false;
     readonly = false;
     required = false;
     textarea = false;
@@ -7770,6 +7913,26 @@ class MrdInputComponent extends BaseObject {
         return this._textEnd;
     }
     _textEnd = false;
+    /** Nur mit `date`: fruehestes Datum im Kalender und fuer die Pruefung am Control (Moment, Date, "01.01.2000" oder "2000-01-01") */
+    set min(wert) {
+        this._min = wert;
+        this.datumsgrenzenAnwenden();
+    }
+    get min() {
+        return this._min;
+    }
+    _min = null;
+    /** Nur mit `date`: spaetestes Datum im Kalender und fuer die Pruefung am Control */
+    set max(wert) {
+        this._max = wert;
+        this.datumsgrenzenAnwenden();
+    }
+    get max() {
+        return this._max;
+    }
+    _max = null;
+    /** Nur mit `date`: Ansicht beim Oeffnen des Kalenders, z. B. `multi-year` fuer ein Geburtsdatum */
+    startView = 'month';
     datePickerToggle;
     maxDigits;
     autofocus = false;
@@ -7782,6 +7945,8 @@ class MrdInputComponent extends BaseObject {
     formControlGewechselt = new Subject();
     /** Meldet `mrd-form-field`, dass sich der angezeigte Wert geaendert hat (Eingabe, `[value]` oder Control) */
     wertGeaendert = new Subject();
+    /** Meldet `mrd-form-field` eine Aenderung von `[disabled]` */
+    sperreGeaendert = new Subject();
     disabledColor = _.isObject(ConfigUtil.getConfig().baseColors.disabled) ? ConfigUtil.getConfig().baseColors.disabled.text : ConfigUtil.getConfig().baseColors.disabled || '#afa6a6';
     set labelPresent(value) {
         if (this._labelPresent === value) {
@@ -7855,9 +8020,6 @@ class MrdInputComponent extends BaseObject {
         super.ngOnDestroy();
     }
     ngAfterViewInit() {
-        if (Util.isDefined(this.formControl) && this.disabled) {
-            throw new Error('Ein deaktiviertes Input kann nicht mit einem FormControl verwendet werden.');
-        }
         if (this.minRows !== undefined && Number.isNaN(this.minRows)) {
             this.minRows = MrdInputComponent.DEFAULT_MIN_ROWS;
         }
@@ -7931,6 +8093,7 @@ class MrdInputComponent extends BaseObject {
             if (!Util.isDefined(datumValidator)) {
                 this.formControl.validateWith([...this.formControl.validators, new ValidatorDatum()], { emitEvent: false });
             }
+            this.datumsgrenzenAnwenden();
         }
         if (this.number) {
             if (!Util.isDefined(this.formControl.convertTo)) {
@@ -7991,6 +8154,19 @@ class MrdInputComponent extends BaseObject {
             return '';
         }
         return wert.format(this.date ? 'DD.MM.YYYY' : 'HH:mm');
+    }
+    /** Gibt `min`/`max` an den ValidatorDatum des Controls weiter und prueft den Wert neu (ohne Event) */
+    datumsgrenzenAnwenden() {
+        if (!this.date || !Util.isDefined(this.formControl)) {
+            return;
+        }
+        const validator = this.formControl.validators.find((v) => v instanceof ValidatorDatum);
+        if (!Util.isDefined(validator)) {
+            return;
+        }
+        validator.min = MrdDatumUtil.grenze(this._min);
+        validator.max = MrdDatumUtil.grenze(this._max);
+        this.formControl.control.updateValueAndValidity({ emitEvent: false });
     }
     input(event) {
         let targetValue = event.target.value;
@@ -8154,7 +8330,7 @@ class MrdInputComponent extends BaseObject {
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.textAreaElement = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.dateInputElement = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.timeInputElement = _t.first);
-        } }, inputs: { formControl: ["mrdFormControl", "formControl"], placeholder: "placeholder", value: "value", maxLength: ["maxLength", "maxLength", maxLengthUmwandeln], minRows: ["minRows", "minRows", numberAttribute], maxRows: ["maxRows", "maxRows", numberAttribute], lineHeight: ["lineHeight", "lineHeight", numberAttribute], disabled: ["disabled", "disabled", booleanAttribute], readonly: ["readonly", "readonly", booleanAttribute], required: ["required", "required", booleanAttribute], textarea: ["textarea", "textarea", booleanAttribute], date: ["date", "date", booleanAttribute], rangeStart: ["rangeStart", "rangeStart", booleanAttribute], rangeEnd: ["rangeEnd", "rangeEnd", booleanAttribute], time: ["time", "time", booleanAttribute], number: ["number", "number", booleanAttribute], customDateTimeToggle: ["customDateTimeToggle", "customDateTimeToggle", booleanAttribute], validateOnBlur: ["validateOnBlur", "validateOnBlur", booleanAttribute], formControlChangeOnBlur: ["formControlChangeOnBlur", "formControlChangeOnBlur", booleanAttribute], color: ["color", "color", colorAttribute], centered: ["text-centered", "centered", booleanAttribute], textEnd: ["text-end", "textEnd", booleanAttribute], datePickerToggle: "datePickerToggle", maxDigits: "maxDigits", autofocus: ["autofocus", "autofocus", booleanAttribute] }, outputs: { touched: "touched", focused: "focused", blurred: "blurred", valueChange: "valueChange", inputChange: "inputChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c6$1, decls: 9, vars: 15, consts: [[3, "value", "disabled", "placeholder", "pointer-events", "text-align", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input", 4, "ngIf"], ["rows", "1", 3, "value", "disabled", "placeholder", "pointer-events", "ngStyle", "click", "focus", "blur", "input", 4, "ngIf"], [4, "ngIf"], ["class", "unfocusedOverlay", 4, "ngIf"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "backdropClick"], [3, "value", "disabled", "placeholder", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input"], ["baseInput", ""], ["rows", "1", 3, "value", "disabled", "placeholder", "ngStyle", "click", "focus", "blur", "input"], ["textArea", ""], ["dateInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "disabled", "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["timeInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "18", 3, "disabled", "click"], ["mrd-icon", "", "viewBox", "0 0 24 24", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M12 6V12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M16.24 16.24L12 12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "unfocusedOverlay"], [3, "date", "dateChanged"], [3, "time", "timeChanged"]], template: function MrdInputComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { formControl: ["mrdFormControl", "formControl"], placeholder: "placeholder", value: "value", maxLength: ["maxLength", "maxLength", maxLengthUmwandeln], minRows: ["minRows", "minRows", numberAttribute], maxRows: ["maxRows", "maxRows", numberAttribute], lineHeight: ["lineHeight", "lineHeight", numberAttribute], disabled: ["disabled", "disabled", booleanAttribute], readonly: ["readonly", "readonly", booleanAttribute], required: ["required", "required", booleanAttribute], textarea: ["textarea", "textarea", booleanAttribute], date: ["date", "date", booleanAttribute], rangeStart: ["rangeStart", "rangeStart", booleanAttribute], rangeEnd: ["rangeEnd", "rangeEnd", booleanAttribute], time: ["time", "time", booleanAttribute], number: ["number", "number", booleanAttribute], customDateTimeToggle: ["customDateTimeToggle", "customDateTimeToggle", booleanAttribute], validateOnBlur: ["validateOnBlur", "validateOnBlur", booleanAttribute], formControlChangeOnBlur: ["formControlChangeOnBlur", "formControlChangeOnBlur", booleanAttribute], color: ["color", "color", colorAttribute], centered: ["text-centered", "centered", booleanAttribute], textEnd: ["text-end", "textEnd", booleanAttribute], min: "min", max: "max", startView: "startView", datePickerToggle: "datePickerToggle", maxDigits: "maxDigits", autofocus: ["autofocus", "autofocus", booleanAttribute] }, outputs: { touched: "touched", focused: "focused", blurred: "blurred", valueChange: "valueChange", inputChange: "inputChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c6$1, decls: 9, vars: 15, consts: [[3, "value", "disabled", "placeholder", "pointer-events", "text-align", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input", 4, "ngIf"], ["rows", "1", 3, "value", "disabled", "placeholder", "pointer-events", "ngStyle", "click", "focus", "blur", "input", 4, "ngIf"], [4, "ngIf"], ["class", "unfocusedOverlay", 4, "ngIf"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "backdropClick"], [3, "value", "disabled", "placeholder", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input"], ["baseInput", ""], ["rows", "1", 3, "value", "disabled", "placeholder", "ngStyle", "click", "focus", "blur", "input"], ["textArea", ""], ["dateInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "disabled", "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["timeInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "18", 3, "disabled", "click"], ["mrd-icon", "", "viewBox", "0 0 24 24", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M12 6V12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M16.24 16.24L12 12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "unfocusedOverlay"], [3, "date", "min", "max", "startView", "dateChanged"], [3, "time", "timeChanged"]], template: function MrdInputComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c5$3);
             i0.ɵɵtemplate(0, MrdInputComponent_input_0_Template, 2, 12, "input", 0);
             i0.ɵɵtemplate(1, MrdInputComponent_textarea_1_Template, 2, 9, "textarea", 1);
@@ -8163,7 +8339,7 @@ class MrdInputComponent extends BaseObject {
             i0.ɵɵtemplate(4, MrdInputComponent_div_4_Template, 2, 0, "div", 2);
             i0.ɵɵtemplate(5, MrdInputComponent_div_5_Template, 6, 1, "div", 2);
             i0.ɵɵtemplate(6, MrdInputComponent_span_6_Template, 2, 0, "span", 3);
-            i0.ɵɵtemplate(7, MrdInputComponent_ng_template_7_Template, 1, 1, "ng-template", 4);
+            i0.ɵɵtemplate(7, MrdInputComponent_ng_template_7_Template, 1, 4, "ng-template", 4);
             i0.ɵɵlistener("backdropClick", function MrdInputComponent_Template_ng_template_backdropClick_7_listener() { return ctx.showDatepicker.value = false; });
             i0.ɵɵtemplate(8, MrdInputComponent_ng_template_8_Template, 1, 1, "ng-template", 4);
             i0.ɵɵlistener("backdropClick", function MrdInputComponent_Template_ng_template_backdropClick_8_listener() { return ctx.showTimepicker.value = false; });
@@ -8189,7 +8365,7 @@ class MrdInputComponent extends BaseObject {
 }
 (function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdInputComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-input', changeDetection: ChangeDetectionStrategy.OnPush, template: "<input #baseInput\n  (click)=\"inputClicked($event)\"\n  (focus)=\"focus($event)\"\n  (blur)=\"blur($event)\"\n  [value]=\"value\"\n  [attr.maxlength]=\"maxLength ?? null\"\n  (input)=\"input($event)\"\n  [disabled]=\"formControl?.disabled || disabled\"\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\n  [style.text-align]=\"textEnd ? 'end' : centered ? 'center' : 'start'\"\n  [decimalNumber]=\"number || maxDigits || maxDigits === 0\" [nachkommastellen]=\"nachkommastellen\"\n  [attr.inputmode]=\"number ? 'decimal' : null\"\n  [timeInput]=\"time\"\n  *ngIf=\"!textarea\"\n  >\n\n<textarea #textArea\n  (click)=\"inputClicked($event)\"\n  (focus)=\"focus($event)\"\n  (blur)=\"blur($event)\"\n  [value]=\"value\"\n  [attr.maxlength]=\"maxLength ?? null\"\n  (input)=\"input($event)\"\n  [disabled]=\"formControl?.disabled || disabled\"\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\n  *ngIf=\"textarea\"\n  rows=\"1\"\n  [ngStyle]=\"{'line-height': lineHeight + 'px'}\"\n></textarea>\n\n\n<div #dateInput *ngIf=\"date\"></div>\n<div *ngIf=\"date && !customDateTimeToggle && !rangeStart && !rangeEnd\" >\n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\n    <mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon>\n  </mrd-button>\n</div>\n\n<div #timeInput *ngIf=\"time\"></div>\n<div *ngIf=\"time && !customDateTimeToggle\">  \n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"18\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\n    <svg mrd-icon viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M12 6V12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M16.24 16.24L12 12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </svg>\n  </mrd-button>\n</div>\n\n<span class=\"unfocusedOverlay\" *ngIf=\"!isFocused\">\n  <ng-content select=\"[unfocusedOverlay]\"></ng-content>\n</span>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showDatepicker.value = false;\"\n>\n  <mrd-datepicker\n    [date]=\"value\"\n    (dateChanged)=\"dateChanged($event)\"\n  ></mrd-datepicker>\n</ng-template>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"timeInputElement\"\n  [cdkConnectedOverlayOpen]=\"showTimepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showTimepicker.value = false;\"\n>\n  <mrd-timepicker\n    [time]=\"value\"\n    (timeChanged)=\"timeChanged($event)\"\n  ></mrd-timepicker>\n</ng-template>", styles: ["@charset \"UTF-8\";:host{width:100%;display:flex;flex-direction:row}input{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}input[disabled]{color:#afa6a6}textarea{outline:unset;background-color:transparent;width:100%;padding:0 2px;line-height:1.5em}textarea[disabled]{color:#afa6a6}textarea{scrollbar-color:#999 transparent}textarea::-webkit-scrollbar{width:10px;background:transparent}textarea::-webkit-scrollbar-thumb{background:#999;border-radius:5px}textarea::-webkit-scrollbar-corner{background:transparent}.unfocusedOverlay{position:absolute;width:100%;height:1.5em;outline:none;padding:1px 8px 0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}\n"] }]
+        args: [{ selector: 'mrd-input', changeDetection: ChangeDetectionStrategy.OnPush, template: "<input #baseInput\n  (click)=\"inputClicked($event)\"\n  (focus)=\"focus($event)\"\n  (blur)=\"blur($event)\"\n  [value]=\"value\"\n  [attr.maxlength]=\"maxLength ?? null\"\n  (input)=\"input($event)\"\n  [disabled]=\"formControl?.disabled || disabled\"\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\n  [style.text-align]=\"textEnd ? 'end' : centered ? 'center' : 'start'\"\n  [decimalNumber]=\"number || maxDigits || maxDigits === 0\" [nachkommastellen]=\"nachkommastellen\"\n  [attr.inputmode]=\"number ? 'decimal' : null\"\n  [timeInput]=\"time\"\n  *ngIf=\"!textarea\"\n  >\n\n<textarea #textArea\n  (click)=\"inputClicked($event)\"\n  (focus)=\"focus($event)\"\n  (blur)=\"blur($event)\"\n  [value]=\"value\"\n  [attr.maxlength]=\"maxLength ?? null\"\n  (input)=\"input($event)\"\n  [disabled]=\"formControl?.disabled || disabled\"\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\n  *ngIf=\"textarea\"\n  rows=\"1\"\n  [ngStyle]=\"{'line-height': lineHeight + 'px'}\"\n></textarea>\n\n\n<div #dateInput *ngIf=\"date\"></div>\n<div *ngIf=\"date && !customDateTimeToggle && !rangeStart && !rangeEnd\" >\n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\n    <mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon>\n  </mrd-button>\n</div>\n\n<div #timeInput *ngIf=\"time\"></div>\n<div *ngIf=\"time && !customDateTimeToggle\">  \n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"18\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\n    <svg mrd-icon viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M12 6V12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M16.24 16.24L12 12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </svg>\n  </mrd-button>\n</div>\n\n<span class=\"unfocusedOverlay\" *ngIf=\"!isFocused\">\n  <ng-content select=\"[unfocusedOverlay]\"></ng-content>\n</span>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showDatepicker.value = false;\"\n>\n  <mrd-datepicker\n    [date]=\"value\"\n    [min]=\"min\"\n    [max]=\"max\"\n    [startView]=\"startView\"\n    (dateChanged)=\"dateChanged($event)\"\n  ></mrd-datepicker>\n</ng-template>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"timeInputElement\"\n  [cdkConnectedOverlayOpen]=\"showTimepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showTimepicker.value = false;\"\n>\n  <mrd-timepicker\n    [time]=\"value\"\n    (timeChanged)=\"timeChanged($event)\"\n  ></mrd-timepicker>\n</ng-template>", styles: ["@charset \"UTF-8\";:host{width:100%;display:flex;flex-direction:row}input{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}input[disabled]{color:#afa6a6}textarea{outline:unset;background-color:transparent;width:100%;padding:0 2px;line-height:1.5em}textarea[disabled]{color:#afa6a6}textarea{scrollbar-color:#999 transparent}textarea::-webkit-scrollbar{width:10px;background:transparent}textarea::-webkit-scrollbar-thumb{background:#999;border-radius:5px}textarea::-webkit-scrollbar-corner{background:transparent}.unfocusedOverlay{position:absolute;width:100%;height:1.5em;outline:none;padding:1px 8px 0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}\n"] }]
     }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { baseInputElement: [{
             type: ViewChild,
             args: ['baseInput']
@@ -8266,6 +8442,12 @@ class MrdInputComponent extends BaseObject {
         }], textEnd: [{
             type: Input,
             args: [{ alias: 'text-end', transform: booleanAttribute }]
+        }], min: [{
+            type: Input
+        }], max: [{
+            type: Input
+        }], startView: [{
+            type: Input
         }], datePickerToggle: [{
             type: Input
         }], maxDigits: [{
@@ -9252,7 +9434,23 @@ class MrdSelectComponent extends BasePushStrategyObject {
     }
     _multiple = false;
     closeOnSelect = false;
-    disabled = false;
+    /**
+     * Sperrt nur die Bedienung. Auch zusammen mit `mrdFormControl`/`mrdFormArray` erlaubt, z. B. "Tarif", solange
+     * kein Versorger gewaehlt ist: Das Control bleibt aktiv (Wert im Formular, Validierung); fuer ein komplett
+     * gesperrtes Feld `control.disable()` verwenden.
+     */
+    set disabled(wert) {
+        this._disabled = wert;
+        if (wert && this.showOptions.value) {
+            this.showOptions.value = false;
+        }
+        this.cdr.markForCheck();
+        this.sperreGeaendert.next();
+    }
+    get disabled() {
+        return this._disabled;
+    }
+    _disabled = false;
     chipPrefixIcon;
     chipSuffixIcon;
     showOptions = new ObservableValue(false);
@@ -9273,6 +9471,8 @@ class MrdSelectComponent extends BasePushStrategyObject {
     formControlGewechselt = new Subject();
     /** Meldet `mrd-form-field`, dass `anzeigeAktualisieren()` die Anzeige neu abgeglichen hat */
     anzeigeGeaendert = new Subject();
+    /** Meldet `mrd-form-field` eine Aenderung von `[disabled]` */
+    sperreGeaendert = new Subject();
     ansichtInitialisiert = false;
     formControlAbo;
     controlAbmelden;
@@ -9366,9 +9566,6 @@ class MrdSelectComponent extends BasePushStrategyObject {
         }
         if (this.standalone && (Util.isDefined(this.formControl) || Util.isDefined(this.formArrayControl))) {
             throw new Error('Es kann nur ein Model oder ein FormControl/FormArrayControl verwendet werden.');
-        }
-        if ((Util.isDefined(this.formControl) || Util.isDefined(this.formArrayControl)) && this.disabled) {
-            throw new Error('Ein deaktiviertes Select kann nicht mit einem FormControl oder FormArrayControl verwendet werden.');
         }
         this.formControlAbonnieren();
         if (this.standalone) {
@@ -9824,7 +10021,7 @@ class MrdSelectComponent extends BasePushStrategyObject {
         }
     }
     triggerClicked() {
-        if ((!Util.isDefined(this.formControl) || !this.formControl.disabled) && (!Util.isDefined(this.formArrayControl) || !this.formArrayControl.disabled) && (!this.standalone || !this.disabled)) {
+        if (!this.istDeaktiviert) {
             this.touched.emit();
             this.focused.emit();
             this.showOptions.value = true;
@@ -10361,6 +10558,11 @@ class MrdFormFieldComponent extends BaseObject {
                 this.inputLabelAbgleichen();
                 this.cdr.markForCheck();
             }));
+            // [disabled] ist auch zusammen mit einem Control erlaubt und kann jederzeit wechseln
+            this.watch(this.input.sperreGeaendert, new SubscriptionHandler(() => {
+                this.disabled = !!this.input.formControl?.disabled || this.input.disabled;
+                this.cdr.markForCheck();
+            }));
             this.watch(this.input.formControlGewechselt, new SubscriptionHandler(() => {
                 this.inputControlBinden();
                 if (Util.isDefined(this.label)) {
@@ -10427,6 +10629,11 @@ class MrdFormFieldComponent extends BaseObject {
             if (Util.isDefined(this.select.formControl) || Util.isDefined(this.select.formArrayControl)) {
                 this.cdr.detectChanges();
             }
+            // [disabled] ist auch zusammen mit einem Control erlaubt und kann jederzeit wechseln
+            this.watch(this.select.sperreGeaendert, new SubscriptionHandler(() => {
+                this.disabled = this.select.istDeaktiviert;
+                this.cdr.markForCheck();
+            }));
             this.watch(this.select.formControlGewechselt, new SubscriptionHandler(() => {
                 this.selectControlBinden();
                 if (Util.isDefined(this.label)) {
@@ -10890,7 +11097,7 @@ function MrdDateRangePickerComponent_ng_template_6_Template(rf, ctx) { if (rf & 
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("startDate", ctx_r1.startValue)("endDate", ctx_r1.endValue);
+    i0.ɵɵproperty("startDate", ctx_r1.startValue)("endDate", ctx_r1.endValue)("min", ctx_r1.min)("max", ctx_r1.max);
 } }
 const _c1$a = [[["mrd-input"]]];
 const _c2$3 = ["mrd-input"];
@@ -10898,6 +11105,24 @@ class MrdDateRangePickerComponent {
     inputs;
     // static, damit der Overlay-Ursprung schon beim ersten Rendern feststeht (sonst NG0100)
     dateInputElement;
+    /** Fruehestes Datum im Kalender; gilt auch fuer die Pruefung von Start- und Endfeld */
+    set min(wert) {
+        this._min = wert;
+        this.grenzenWeitergeben();
+    }
+    get min() {
+        return this._min;
+    }
+    _min = null;
+    /** Spaetestes Datum im Kalender; gilt auch fuer die Pruefung von Start- und Endfeld */
+    set max(wert) {
+        this._max = wert;
+        this.grenzenWeitergeben();
+    }
+    get max() {
+        return this._max;
+    }
+    _max = null;
     showDatepicker = new ObservableValue(false);
     startValue = null;
     endValue = null;
@@ -10936,6 +11161,7 @@ class MrdDateRangePickerComponent {
         if (!this.startInput || !this.endInput) {
             throw new Error('Both start and end inputs must be provided in mrd-date-range-picker');
         }
+        this.grenzenWeitergeben();
         this.startValue = moment(this.startInput.formControl.value, 'DD.MM.YYYY').utc(true) || null;
         this.endValue = moment(this.endInput.formControl.value, 'DD.MM.YYYY').utc(true) || null;
         this.startInput.formControl.valueChanges.subscribe(value => {
@@ -10943,6 +11169,20 @@ class MrdDateRangePickerComponent {
         });
         this.endInput.formControl.valueChanges.subscribe(value => {
             this.endValue = value ? moment(value, 'DD.MM.YYYY').utc(true) : null;
+        });
+    }
+    /** Nur gesetzte Grenzen: Grenzen direkt an den Feldern bleiben sonst bestehen */
+    grenzenWeitergeben() {
+        [this.startInput, this.endInput].forEach((input) => {
+            if (!Util.isDefined(input)) {
+                return;
+            }
+            if (Util.isDefined(this._min)) {
+                input.min = this._min;
+            }
+            if (Util.isDefined(this._max)) {
+                input.max = this._max;
+            }
         });
     }
     rangeChanged(value) {
@@ -10972,7 +11212,7 @@ class MrdDateRangePickerComponent {
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.dateInputElement = _t.first);
-        } }, ngContentSelectors: _c2$3, decls: 7, vars: 4, consts: [[1, "mrd-date-range-picker-container"], ["dateInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "backdropClick"], ["range-picker", "", 3, "startDate", "endDate", "dateRangeChanged"]], template: function MrdDateRangePickerComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { min: "min", max: "max" }, ngContentSelectors: _c2$3, decls: 7, vars: 4, consts: [[1, "mrd-date-range-picker-container"], ["dateInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "backdropClick"], ["range-picker", "", 3, "startDate", "endDate", "min", "max", "dateRangeChanged"]], template: function MrdDateRangePickerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c1$a);
             i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵprojection(1);
@@ -10981,7 +11221,7 @@ class MrdDateRangePickerComponent {
             i0.ɵɵlistener("click", function MrdDateRangePickerComponent_Template_mrd_button_click_4_listener() { return ctx.showDatepicker.value = !ctx.showDatepicker.value; });
             i0.ɵɵelement(5, "mrd-icon", 3);
             i0.ɵɵelementEnd()();
-            i0.ɵɵtemplate(6, MrdDateRangePickerComponent_ng_template_6_Template, 1, 2, "ng-template", 4);
+            i0.ɵɵtemplate(6, MrdDateRangePickerComponent_ng_template_6_Template, 1, 4, "ng-template", 4);
             i0.ɵɵlistener("backdropClick", function MrdDateRangePickerComponent_Template_ng_template_backdropClick_6_listener() { return ctx.showDatepicker.value = false; });
         } if (rf & 2) {
             i0.ɵɵadvance(6);
@@ -10990,13 +11230,17 @@ class MrdDateRangePickerComponent {
 }
 (function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDateRangePickerComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-date-range-picker', template: "<div class=\"mrd-date-range-picker-container\">\r\n    <ng-content select=\"mrd-input\"></ng-content>\r\n    <div #dateInput></div>\r\n    <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" (click)=\"showDatepicker.value = !showDatepicker.value\"><mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon></mrd-button>\r\n</div>\r\n\r\n<ng-template\r\n  cdk-connected-overlay\r\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\r\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\r\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\r\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\r\n  [cdkConnectedOverlayPositions]=\"_positions\"\r\n  (backdropClick)=\"showDatepicker.value = false\"\r\n>\r\n  <mrd-datepicker\r\n    range-picker\r\n    [startDate]=\"startValue\"\r\n    [endDate]=\"endValue\"\r\n    (dateRangeChanged)=\"rangeChanged($event)\"\r\n  ></mrd-datepicker>\r\n</ng-template>", styles: [".mrd-date-range-picker-container{display:flex;flex-direction:row}\n"] }]
+        args: [{ selector: 'mrd-date-range-picker', template: "<div class=\"mrd-date-range-picker-container\">\r\n    <ng-content select=\"mrd-input\"></ng-content>\r\n    <div #dateInput></div>\r\n    <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" (click)=\"showDatepicker.value = !showDatepicker.value\"><mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon></mrd-button>\r\n</div>\r\n\r\n<ng-template\r\n  cdk-connected-overlay\r\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\r\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\r\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\r\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\r\n  [cdkConnectedOverlayPositions]=\"_positions\"\r\n  (backdropClick)=\"showDatepicker.value = false\"\r\n>\r\n  <mrd-datepicker\r\n    range-picker\r\n    [startDate]=\"startValue\"\r\n    [endDate]=\"endValue\"\r\n    [min]=\"min\"\r\n    [max]=\"max\"\r\n    (dateRangeChanged)=\"rangeChanged($event)\"\r\n  ></mrd-datepicker>\r\n</ng-template>", styles: [".mrd-date-range-picker-container{display:flex;flex-direction:row}\n"] }]
     }], function () { return []; }, { inputs: [{
             type: ContentChildren,
             args: [MrdInputComponent]
         }], dateInputElement: [{
             type: ViewChild,
             args: ['dateInput', { static: true }]
+        }], min: [{
+            type: Input
+        }], max: [{
+            type: Input
         }] }); })();
 
 class MrdDateRangeIndicatorDirective {
