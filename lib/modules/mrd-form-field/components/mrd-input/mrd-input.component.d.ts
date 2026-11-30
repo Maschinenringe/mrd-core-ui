@@ -6,7 +6,6 @@ import { Subject } from 'rxjs';
 import * as i0 from "@angular/core";
 export declare class MrdInputComponent extends BaseObject implements AfterViewInit, OnDestroy {
     private cdr;
-    private static readonly DEFAULT_MAX_LENGTH;
     private static readonly DEFAULT_MIN_ROWS;
     private static readonly DEFAULT_MAX_ROWS;
     private static readonly DEFAULT_LINE_HEIGHT;
@@ -21,6 +20,7 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     private _formControl?;
     placeholder: string;
     value: string | null;
+    /** Gilt fuer Eingabefeld und Textarea */
     maxLength?: number;
     minRows: number;
     maxRows: number;
@@ -83,6 +83,11 @@ export declare class MrdInputComponent extends BaseObject implements AfterViewIn
     /** Uebernimmt Wert, Validatoren und Konvertierung des aktuellen Controls und abonniert dessen Aenderungen. */
     private formControlBinden;
     private formControlChanged;
+    /**
+     * Ein Control ohne `showAs` (z. B. `AccessableControlFactory.dateControl`) haelt einen Moment-Wert;
+     * im Eingabefeld erscheint er wie bei `momentDateControl` als Datum bzw. Uhrzeit statt als `moment.toString()`.
+     */
+    private anzeigeWert;
     input(event: InputEvent): void;
     dateChanged(event: Moment): void;
     timeChanged(event: Moment): void;
