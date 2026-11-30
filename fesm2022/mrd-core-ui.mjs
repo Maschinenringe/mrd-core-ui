@@ -10510,6 +10510,8 @@ class MrdFormFieldComponent extends BaseObject {
     gebundenesControl;
     /** Gesetzt, wenn eine Wertaenderung angekommen ist, auf die (noch) kein valueChanges folgte */
     stilleAenderungOffen = false;
+    /** touched des gebundenen Controls beim letzten Abgleich; siehe ngDoCheck */
+    touchedBekannt = false;
     zerstoert = false;
     constructor(cdr) {
         super();
@@ -10525,6 +10527,23 @@ class MrdFormFieldComponent extends BaseObject {
         super.ngOnDestroy();
         this.timeouts.forEach((timeout) => clearTimeout(timeout));
         this.focusArea?.nativeElement.removeEventListener('click', this.focusAreaClickListener);
+    }
+    /**
+     * `markAsTouched()`/`markAllAsTouched()` melden in Angular 16 nichts (`control.events` gibt es erst ab Angular 18).
+     * Wird das Control von aussen touched, z. B. beim Klick auf "Weiter", zeigt das Feld seine Fehler wie bei Material.
+     * Laeuft auch bei OnPush, sobald die Eltern geprueft werden, und vergleicht nur einen Wahrheitswert.
+     */
+    ngDoCheck() {
+        const formControl = this.gebundenesControl;
+        if (!Util.isDefined(formControl)) {
+            return;
+        }
+        const touched = formControl.touched;
+        if (touched && !this.touchedBekannt) {
+            this.fehlerUebernehmen(formControl);
+            this.cdr.markForCheck();
+        }
+        this.touchedBekannt = touched;
     }
     ngAfterViewInit() {
         this.focusArea?.nativeElement.addEventListener('click', this.focusAreaClickListener);
@@ -10587,6 +10606,8 @@ class MrdFormFieldComponent extends BaseObject {
             this.input.touched.subscribe(() => {
                 if (Util.isDefined(this.input.formControl)) {
                     this.input.formControl.markAsTouched();
+                    // Klick ins Feld: Die Fehler kommen wie bisher erst beim Verlassen, nicht schon ueber ngDoCheck
+                    this.touchedBekannt = true;
                 }
                 this.cdr.markForCheck();
             });
@@ -10681,6 +10702,8 @@ class MrdFormFieldComponent extends BaseObject {
                 if (Util.isDefined(this.select.formArrayControl)) {
                     this.select.formArrayControl.markAsTouched();
                 }
+                // Oeffnen der Auswahl: Die Fehler kommen wie bisher erst beim Schliessen, nicht schon ueber ngDoCheck
+                this.touchedBekannt = true;
             });
             this.select.focused.subscribe(() => {
                 this.focused = true;
@@ -10829,6 +10852,7 @@ class MrdFormFieldComponent extends BaseObject {
      */
     controlBeobachtenOhneEvent(formControl, labelAbgleichen, gesperrt) {
         this.gebundenesControl = formControl;
+        this.touchedBekannt = formControl.touched;
         this.controlAbmelden = controlBeobachten(formControl.control, () => {
             labelAbgleichen();
             this.stilleAenderungOffen = true;

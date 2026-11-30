@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, QueryList } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, DoCheck, ElementRef, OnDestroy, QueryList } from '@angular/core';
 import { MrdInputComponent } from '../mrd-input/mrd-input.component';
 import { MrdLabelComponent } from '../mrd-label/mrd-label.component';
 import { BaseObject } from 'mrd-core';
@@ -7,7 +7,7 @@ import { MrdSelectComponent } from '../mrd-select/mrd-select.component';
 import { MrdHintComponent } from '../mrd-hint/mrd-hint.component';
 import { MrdColor } from '../../../../common/enum/color.enum';
 import * as i0 from "@angular/core";
-export declare class MrdFormFieldComponent extends BaseObject implements AfterViewInit, OnDestroy {
+export declare class MrdFormFieldComponent extends BaseObject implements AfterViewInit, DoCheck, OnDestroy {
     private cdr;
     private config;
     input?: MrdInputComponent;
@@ -54,10 +54,18 @@ export declare class MrdFormFieldComponent extends BaseObject implements AfterVi
     private gebundenesControl?;
     /** Gesetzt, wenn eine Wertaenderung angekommen ist, auf die (noch) kein valueChanges folgte */
     private stilleAenderungOffen;
+    /** touched des gebundenen Controls beim letzten Abgleich; siehe ngDoCheck */
+    private touchedBekannt;
     private zerstoert;
     constructor(cdr: ChangeDetectorRef);
     private focusAreaClickListener;
     ngOnDestroy(): void;
+    /**
+     * `markAsTouched()`/`markAllAsTouched()` melden in Angular 16 nichts (`control.events` gibt es erst ab Angular 18).
+     * Wird das Control von aussen touched, z. B. beim Klick auf "Weiter", zeigt das Feld seine Fehler wie bei Material.
+     * Laeuft auch bei OnPush, sobald die Eltern geprueft werden, und vergleicht nur einen Wahrheitswert.
+     */
+    ngDoCheck(): void;
     ngAfterViewInit(): void;
     /**
      * Abonniert Wert und Status des FormControls von `mrd-input`. Wechselt das Control, beginnt die Anzeige von
