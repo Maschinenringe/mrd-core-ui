@@ -4487,7 +4487,7 @@ declare function provideMrdIcons(...configs: MrdIconsConfig[]): EnvironmentProvi
  * Lädt die Icon-Symbole beim Start der Anwendung aus der Datenbank (Endpunkt `alg/icons` des AllgemeinService),
  * nur im AppModule: `providers: [provideMrdIconDatenbank()]`.
  * Der Start wartet höchstens `zeitlimitMs` darauf, sonst werden die Icons nachträglich ausgetauscht.
- * Ohne diesen Provider lädt `mrd-icon` die Symbole beim ersten Icon trotzdem, dann aber ohne zu warten.
+ * Ohne diesen Provider werden keine Symbole aus der Datenbank geladen, es gelten nur die mitgelieferten Icons.
  * Bis die Symbole da sind und wenn der Server nicht erreichbar ist, gelten die mitgelieferten Icons.
  * Voraussetzung: Der Host stellt `HttpClient` bereit (`HttpClientModule`).
  */
