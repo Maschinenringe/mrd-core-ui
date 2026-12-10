@@ -746,6 +746,8 @@ declare class DecimalNumberDirective implements OnChanges {
     constructor(el: ElementRef);
     onKeyDown(event: KeyboardEvent): void;
     ngOnChanges(changes: SimpleChanges): void;
+    /** Bei 0 Nachkommastellen sind nur Ziffern erlaubt, sonst höchstens ein Komma. */
+    private regexBauen;
     static ɵfac: i0.ɵɵFactoryDeclaration<DecimalNumberDirective, never>;
     static ɵdir: i0.ɵɵDirectiveDeclaration<DecimalNumberDirective, "[decimalNumber]", never, { "decimalNumber": { "alias": "decimalNumber"; "required": false; }; "nachkommastellen": { "alias": "nachkommastellen"; "required": false; }; }, {}, never, never, false, never>;
     static ngAcceptInputType_decimalNumber: unknown;
