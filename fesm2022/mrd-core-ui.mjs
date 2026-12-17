@@ -1,23 +1,23 @@
 import * as _ from 'underscore';
 import moment, { isMoment } from 'moment';
 import { Util, BasePushStrategyObject, BaseObject, SubscriptionHandler, ObservableValue, TypeConverter, ValidatorFloat, AccessableFormArray, AccessableControlFactory } from 'mrd-core';
+import * as i1$1 from '@angular/common';
+import { DOCUMENT, CommonModule } from '@angular/common';
 import * as i0 from '@angular/core';
-import { Injectable, SecurityContext, DOCUMENT, Optional, Inject, EventEmitter, booleanAttribute, Directive, Output, Input, numberAttribute, HostListener, NgModule, ChangeDetectionStrategy, Component, RendererStyleFlags2, ViewChild, InjectionToken, inject, TemplateRef, forwardRef, HostBinding, ViewChildren, ContentChildren, Injector, ComponentRef, ViewContainerRef, Host, ContentChild, ChangeDetectorRef, ElementRef, makeEnvironmentProviders, ENVIRONMENT_INITIALIZER, APP_INITIALIZER, ViewEncapsulation } from '@angular/core';
+import { Injectable, SecurityContext, Optional, Inject, EventEmitter, booleanAttribute, Directive, Input, Output, numberAttribute, HostListener, NgModule, Component, ChangeDetectionStrategy, RendererStyleFlags2, ViewChild, InjectionToken, inject, TemplateRef, forwardRef, HostBinding, ContentChildren, ViewChildren, Injector, ComponentRef, ViewContainerRef, Host, ContentChild, ChangeDetectorRef, ElementRef, makeEnvironmentProviders, ENVIRONMENT_INITIALIZER, APP_INITIALIZER, ViewEncapsulation } from '@angular/core';
 import { Subject, of, tap, map, throwError, finalize, share, Subscription, take, startWith, switchMap, merge, isObservable, fromEvent, defer, filter, BehaviorSubject, timer } from 'rxjs';
 import * as i1 from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import * as i2 from '@angular/platform-browser';
 import { DomSanitizer } from '@angular/platform-browser';
-import * as i1$1 from '@angular/common';
-import { CommonModule } from '@angular/common';
 import { ComponentPortal, TemplatePortal } from '@angular/cdk/portal';
 import * as i1$2 from '@angular/cdk/overlay';
 import { OverlayModule } from '@angular/cdk/overlay';
 import * as i1$3 from '@angular/router';
 import { FormControl } from '@angular/forms';
 import * as i1$4 from '@angular/cdk/table';
-import { CdkTable, CDK_TABLE, STICKY_POSITIONING_LISTENER, CdkHeaderRow, CdkFooterRow, CdkRow, CdkCellDef, CdkHeaderCellDef, CdkFooterCellDef, CdkColumnDef, CdkHeaderCell, CdkCell, CdkFooterCell, CdkHeaderRowDef, CdkFooterRowDef, CdkRowDef, CdkNoDataRow, CdkTableModule } from '@angular/cdk/table';
-import { DataSource } from '@angular/cdk/collections';
+import { CdkTable, CDK_TABLE, _COALESCED_STYLE_SCHEDULER, _CoalescedStyleScheduler, STICKY_POSITIONING_LISTENER, CdkHeaderRow, CdkFooterRow, CdkRow, CdkCellDef, CdkHeaderCellDef, CdkFooterCellDef, CdkColumnDef, CdkHeaderCell, CdkCell, CdkFooterCell, CdkHeaderRowDef, CdkFooterRowDef, CdkRowDef, CdkNoDataRow, CdkTableModule } from '@angular/cdk/table';
+import { _VIEW_REPEATER_STRATEGY, _DisposeViewRepeaterStrategy, DataSource } from '@angular/cdk/collections';
 import { _isNumberValue } from '@angular/cdk/coercion';
 import { debounce } from 'rxjs/operators';
 
@@ -1046,10 +1046,10 @@ class IconFactoryService {
             .replace(/fill="(?!none)[^"]*"/g, `fill="${color}"`)
             .replace(/stroke="(?!none)[^"]*"/g, `stroke="${color}"`);
     }
-    /** @nocollapse */ static ɵfac = function IconFactoryService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || IconFactoryService)(); };
+    /** @nocollapse */ static ɵfac = function IconFactoryService_Factory(t) { return new (t || IconFactoryService)(); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: IconFactoryService, factory: IconFactoryService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(IconFactoryService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(IconFactoryService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
@@ -1210,15 +1210,15 @@ class MrdIconSymbolRegistryService {
         }
         return `<g fill="#000000">${inhalt}</g>`;
     }
-    /** @nocollapse */ static ɵfac = function MrdIconSymbolRegistryService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdIconSymbolRegistryService)(); };
+    /** @nocollapse */ static ɵfac = function MrdIconSymbolRegistryService_Factory(t) { return new (t || MrdIconSymbolRegistryService)(); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: MrdIconSymbolRegistryService, factory: MrdIconSymbolRegistryService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconSymbolRegistryService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconSymbolRegistryService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
             }]
-    }], () => [], null); })();
+    }], function () { return []; }, null); })();
 
 /**
  * The Trusted Types policy, or null if Trusted Types are not
@@ -1530,22 +1530,22 @@ class MrdIconRegistryService {
         }
         return config.svgElement;
     }
-    /** @nocollapse */ static ɵfac = function MrdIconRegistryService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdIconRegistryService)(i0.ɵɵinject(i1.HttpClient, 8), i0.ɵɵinject(i2.DomSanitizer), i0.ɵɵinject(DOCUMENT, 8), i0.ɵɵinject(i0.ErrorHandler), i0.ɵɵinject(MrdIconSymbolRegistryService)); };
+    /** @nocollapse */ static ɵfac = function MrdIconRegistryService_Factory(t) { return new (t || MrdIconRegistryService)(i0.ɵɵinject(i1.HttpClient, 8), i0.ɵɵinject(i2.DomSanitizer), i0.ɵɵinject(DOCUMENT, 8), i0.ɵɵinject(i0.ErrorHandler), i0.ɵɵinject(MrdIconSymbolRegistryService)); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: MrdIconRegistryService, factory: MrdIconRegistryService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconRegistryService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconRegistryService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
             }]
-    }], () => [{ type: i1.HttpClient, decorators: [{
+    }], function () { return [{ type: i1.HttpClient, decorators: [{
                 type: Optional
             }] }, { type: i2.DomSanitizer }, { type: undefined, decorators: [{
                 type: Optional
             }, {
                 type: Inject,
                 args: [DOCUMENT]
-            }] }, { type: i0.ErrorHandler }, { type: MrdIconSymbolRegistryService }], null); })();
+            }] }, { type: i0.ErrorHandler }, { type: MrdIconSymbolRegistryService }]; }, null); })();
 /** Clones an SVGElement while preserving type information. */
 function cloneSvg(svg) {
     return svg.cloneNode(true);
@@ -1586,10 +1586,10 @@ class PredefinedIconsService {
         }
         return mitRahmen ? IconLib.IconMap[name] ?? IconLib.PurMap[name] : IconLib.PurMap[name] ?? IconLib.IconMap[name];
     }
-    /** @nocollapse */ static ɵfac = function PredefinedIconsService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || PredefinedIconsService)(); };
+    /** @nocollapse */ static ɵfac = function PredefinedIconsService_Factory(t) { return new (t || PredefinedIconsService)(); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: PredefinedIconsService, factory: PredefinedIconsService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(PredefinedIconsService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(PredefinedIconsService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
@@ -1675,16 +1675,15 @@ class HideIfTruncatedDirective {
             this.resizeObserver.disconnect();
         }
     }
-    /** @nocollapse */ static ɵfac = function HideIfTruncatedDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || HideIfTruncatedDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: HideIfTruncatedDirective, selectors: [["", "hideIfTruncated", ""]], inputs: { hideIfTruncated: [2, "hideIfTruncated", "hideIfTruncated", booleanAttribute], checkChildrenForAttribute: [2, "checkChildrenForAttribute", "checkChildrenForAttribute", booleanAttribute], hideOnTruncatedElement: "hideOnTruncatedElement", requiredHideAttribute: "requiredHideAttribute", displayState: "displayState", parentResizeElement: "parentResizeElement" }, outputs: { hiddenChanged: "hiddenChanged" }, standalone: false, features: [i0.ɵɵNgOnChangesFeature] });
+    /** @nocollapse */ static ɵfac = function HideIfTruncatedDirective_Factory(t) { return new (t || HideIfTruncatedDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: HideIfTruncatedDirective, selectors: [["", "hideIfTruncated", ""]], inputs: { hideIfTruncated: ["hideIfTruncated", "hideIfTruncated", booleanAttribute], checkChildrenForAttribute: ["checkChildrenForAttribute", "checkChildrenForAttribute", booleanAttribute], hideOnTruncatedElement: "hideOnTruncatedElement", requiredHideAttribute: "requiredHideAttribute", displayState: "displayState", parentResizeElement: "parentResizeElement" }, outputs: { hiddenChanged: "hiddenChanged" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵNgOnChangesFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(HideIfTruncatedDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(HideIfTruncatedDirective, [{
         type: Directive,
         args: [{
-                selector: '[hideIfTruncated]',
-                standalone: false
+                selector: '[hideIfTruncated]'
             }]
-    }], () => [{ type: i0.ElementRef }], { hideIfTruncated: [{
+    }], function () { return [{ type: i0.ElementRef }]; }, { hideIfTruncated: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }], checkChildrenForAttribute: [{
@@ -1743,16 +1742,15 @@ class ToggleOnHoverDirective {
         this.hoverElement.removeEventListener('mouseenter', this.mouseEnter.bind(this));
         this.hoverElement.removeEventListener('mouseleave', this.mouseLeave.bind(this));
     }
-    /** @nocollapse */ static ɵfac = function ToggleOnHoverDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || ToggleOnHoverDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: ToggleOnHoverDirective, selectors: [["", "toggleOnHover", ""]], inputs: { toggleOnHover: "toggleOnHover", deepToggleElementSearch: [2, "deepToggleElementSearch", "deepToggleElementSearch", booleanAttribute], hoverElementParentDepth: [2, "hoverElementParentDepth", "hoverElementParentDepth", numberAttribute], hoverElement: "hoverElement", displayShowStyle: "displayShowStyle", displayShowStyleToggleElement: "displayShowStyleToggleElement" }, standalone: false });
+    /** @nocollapse */ static ɵfac = function ToggleOnHoverDirective_Factory(t) { return new (t || ToggleOnHoverDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: ToggleOnHoverDirective, selectors: [["", "toggleOnHover", ""]], inputs: { toggleOnHover: "toggleOnHover", deepToggleElementSearch: ["deepToggleElementSearch", "deepToggleElementSearch", booleanAttribute], hoverElementParentDepth: ["hoverElementParentDepth", "hoverElementParentDepth", numberAttribute], hoverElement: "hoverElement", displayShowStyle: "displayShowStyle", displayShowStyleToggleElement: "displayShowStyleToggleElement" }, features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(ToggleOnHoverDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(ToggleOnHoverDirective, [{
         type: Directive,
         args: [{
-                selector: '[toggleOnHover]',
-                standalone: false
+                selector: '[toggleOnHover]'
             }]
-    }], () => [{ type: i0.ElementRef }], { toggleOnHover: [{
+    }], function () { return [{ type: i0.ElementRef }]; }, { toggleOnHover: [{
             type: Input
         }], deepToggleElementSearch: [{
             type: Input,
@@ -1805,18 +1803,17 @@ class DecimalNumberDirective {
             ? new RegExp(`^\\d*,?\\d{0,${this.nachkommastellen}}$`)
             : /^\d*$/;
     }
-    /** @nocollapse */ static ɵfac = function DecimalNumberDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || DecimalNumberDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function DecimalNumberDirective_Factory(t) { return new (t || DecimalNumberDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: DecimalNumberDirective, selectors: [["", "decimalNumber", ""]], hostBindings: function DecimalNumberDirective_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("keydown", function DecimalNumberDirective_keydown_HostBindingHandler($event) { return ctx.onKeyDown($event); });
-        } }, inputs: { decimalNumber: [2, "decimalNumber", "decimalNumber", booleanAttribute], nachkommastellen: "nachkommastellen" }, standalone: false, features: [i0.ɵɵNgOnChangesFeature] });
+        } }, inputs: { decimalNumber: ["decimalNumber", "decimalNumber", booleanAttribute], nachkommastellen: "nachkommastellen" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵNgOnChangesFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(DecimalNumberDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(DecimalNumberDirective, [{
         type: Directive,
         args: [{
-                selector: '[decimalNumber]',
-                standalone: false
+                selector: '[decimalNumber]'
             }]
-    }], () => [{ type: i0.ElementRef }], { decimalNumber: [{
+    }], function () { return [{ type: i0.ElementRef }]; }, { decimalNumber: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }], nachkommastellen: [{
@@ -1869,18 +1866,17 @@ class TimeInputDirective {
         const timePattern = /^([01]?[0-9]|2[0-3]):?([0-5]?[0-9])?$/;
         return timePattern.test(value);
     }
-    /** @nocollapse */ static ɵfac = function TimeInputDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || TimeInputDirective)(); };
+    /** @nocollapse */ static ɵfac = function TimeInputDirective_Factory(t) { return new (t || TimeInputDirective)(); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: TimeInputDirective, selectors: [["", "timeInput", ""]], hostBindings: function TimeInputDirective_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("keydown", function TimeInputDirective_keydown_HostBindingHandler($event) { return ctx.onKeyDown($event); });
-        } }, inputs: { timeInput: [2, "timeInput", "timeInput", booleanAttribute] }, standalone: false });
+        } }, inputs: { timeInput: ["timeInput", "timeInput", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(TimeInputDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(TimeInputDirective, [{
         type: Directive,
         args: [{
-                selector: '[timeInput]',
-                standalone: false
+                selector: '[timeInput]'
             }]
-    }], () => [], { timeInput: [{
+    }], function () { return []; }, { timeInput: [{
             type: Input,
             args: [{ alias: 'timeInput', transform: booleanAttribute }]
         }], onKeyDown: [{
@@ -1889,11 +1885,11 @@ class TimeInputDirective {
         }] }); })();
 
 class MrdDirectiveModule {
-    /** @nocollapse */ static ɵfac = function MrdDirectiveModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDirectiveModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdDirectiveModule_Factory(t) { return new (t || MrdDirectiveModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdDirectiveModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({});
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDirectiveModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDirectiveModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -1918,15 +1914,15 @@ class MrdDirectiveModule {
         DecimalNumberDirective,
         TimeInputDirective] }); })();
 
-const _c0$H = a0 => ({ "transform": a0 });
 function MrdProgressBarComponent_div_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "div", 3);
 } }
+const _c0$H = function (a0) { return { "transform": a0 }; };
 function MrdProgressBarComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "div", 4);
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(1, _c0$H, "translateX(" + ctx_r0.value + "%)"));
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(1, _c0$H, "translateX(" + ctx_r1.value + "%)"));
 } }
 class MrdProgressBarComponent {
     cdr;
@@ -1972,23 +1968,24 @@ class MrdProgressBarComponent {
     ngAfterViewInit() {
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdProgressBarComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdProgressBarComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdProgressBarComponent, selectors: [["mrd-progress-bar"]], inputs: { mode: "mode", value: [2, "value", "value", numberAttribute], color: "color" }, standalone: false, decls: 3, vars: 6, consts: [[1, "mrd-progressbar-container"], ["class", "mrd-progressbar indeterminate", 4, "ngIf"], ["class", "mrd-progressbar determinate", 3, "ngStyle", 4, "ngIf"], [1, "mrd-progressbar", "indeterminate"], [1, "mrd-progressbar", "determinate", 3, "ngStyle"]], template: function MrdProgressBarComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdProgressBarComponent_Factory(t) { return new (t || MrdProgressBarComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdProgressBarComponent, selectors: [["mrd-progress-bar"]], inputs: { mode: "mode", value: ["value", "value", numberAttribute], color: "color" }, features: [i0.ɵɵInputTransformsFeature], decls: 3, vars: 6, consts: [[1, "mrd-progressbar-container"], ["class", "mrd-progressbar indeterminate", 4, "ngIf"], ["class", "mrd-progressbar determinate", 3, "ngStyle", 4, "ngIf"], [1, "mrd-progressbar", "indeterminate"], [1, "mrd-progressbar", "determinate", 3, "ngStyle"]], template: function MrdProgressBarComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "div", 0);
-            i0.ɵɵtemplate(1, MrdProgressBarComponent_div_1_Template, 1, 0, "div", 1)(2, MrdProgressBarComponent_div_2_Template, 1, 3, "div", 2);
+            i0.ɵɵtemplate(1, MrdProgressBarComponent_div_1_Template, 1, 0, "div", 1);
+            i0.ɵɵtemplate(2, MrdProgressBarComponent_div_2_Template, 1, 3, "div", 2);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
             i0.ɵɵstyleProp("--progress-bar-color", ctx.color)("--progress-bar-bg-color", ctx.bgColor);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.mode === "indeterminate");
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.mode === "determinate");
         } }, dependencies: [i1$1.NgIf, i1$1.NgStyle], styles: ["[_nghost-%COMP%]{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;max-width:100%;min-height:5px;height:100%}.mrd-progressbar-container[_ngcontent-%COMP%]{position:relative;display:flex;flex:1;width:100%;height:100%;overflow:hidden;background-color:var(--progress-bar-bg-color)}.mrd-progressbar-container[_ngcontent-%COMP%]   .mrd-progressbar[_ngcontent-%COMP%]{position:absolute;top:0;left:0;width:100%;height:100%;background-color:var(--progress-bar-color)}.mrd-progressbar-container[_ngcontent-%COMP%]   .mrd-progressbar.indeterminate[_ngcontent-%COMP%]{animation:_ngcontent-%COMP%_mrd-progressbar-indeterminate-animation 1s infinite linear}.mrd-progressbar-container[_ngcontent-%COMP%]   .mrd-progressbar.determinate[_ngcontent-%COMP%]{transform:translate(-100%);transition:transform .3s linear}@keyframes _ngcontent-%COMP%_mrd-progressbar-indeterminate-animation{0%{width:100%;transform:translate(-100%)}50%{width:70%;transform:translate(0)}to{width:100%;transform:translate(100%)}}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressBarComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressBarComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-progress-bar', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-progressbar-container\"\n  [style.--progress-bar-color]=\"color\" [style.--progress-bar-bg-color]=\"bgColor\">\n  <div class=\"mrd-progressbar indeterminate\" *ngIf=\"mode === 'indeterminate'\"></div>\n  <div class=\"mrd-progressbar determinate\" *ngIf=\"mode === 'determinate'\" [ngStyle]=\"{'transform': 'translateX(' + value + '%)'}\"></div>\n</div>\n", styles: [":host{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;max-width:100%;min-height:5px;height:100%}.mrd-progressbar-container{position:relative;display:flex;flex:1;width:100%;height:100%;overflow:hidden;background-color:var(--progress-bar-bg-color)}.mrd-progressbar-container .mrd-progressbar{position:absolute;top:0;left:0;width:100%;height:100%;background-color:var(--progress-bar-color)}.mrd-progressbar-container .mrd-progressbar.indeterminate{animation:mrd-progressbar-indeterminate-animation 1s infinite linear}.mrd-progressbar-container .mrd-progressbar.determinate{transform:translate(-100%);transition:transform .3s linear}@keyframes mrd-progressbar-indeterminate-animation{0%{width:100%;transform:translate(-100%)}50%{width:70%;transform:translate(0)}to{width:100%;transform:translate(100%)}}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { mode: [{
+        args: [{ selector: 'mrd-progress-bar', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-progressbar-container\"\n  [style.--progress-bar-color]=\"color\" [style.--progress-bar-bg-color]=\"bgColor\">\n  <div class=\"mrd-progressbar indeterminate\" *ngIf=\"mode === 'indeterminate'\"></div>\n  <div class=\"mrd-progressbar determinate\" *ngIf=\"mode === 'determinate'\" [ngStyle]=\"{'transform': 'translateX(' + value + '%)'}\"></div>\n</div>\n", styles: [":host{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;max-width:100%;min-height:5px;height:100%}.mrd-progressbar-container{position:relative;display:flex;flex:1;width:100%;height:100%;overflow:hidden;background-color:var(--progress-bar-bg-color)}.mrd-progressbar-container .mrd-progressbar{position:absolute;top:0;left:0;width:100%;height:100%;background-color:var(--progress-bar-color)}.mrd-progressbar-container .mrd-progressbar.indeterminate{animation:mrd-progressbar-indeterminate-animation 1s infinite linear}.mrd-progressbar-container .mrd-progressbar.determinate{transform:translate(-100%);transition:transform .3s linear}@keyframes mrd-progressbar-indeterminate-animation{0%{width:100%;transform:translate(-100%)}50%{width:70%;transform:translate(0)}to{width:100%;transform:translate(100%)}}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { mode: [{
             type: Input
         }], value: [{
             type: Input,
@@ -1996,7 +1993,6 @@ class MrdProgressBarComponent {
         }], color: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdProgressBarComponent, { className: "MrdProgressBarComponent", filePath: "lib/modules/mrd-progress-bar/components/mrd-progress-bar/mrd-progress-bar.component.ts", lineNumber: 13 }); })();
 
 function MrdProgressSpinnerComponent_ng_template_0_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵnamespaceSVG();
@@ -2004,11 +2000,11 @@ function MrdProgressSpinnerComponent_ng_template_0_Template(rf, ctx) { if (rf & 
     i0.ɵɵelement(1, "circle", 5);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵattribute("viewBox", ctx_r0.viewBox);
-    i0.ɵɵadvance();
-    i0.ɵɵstyleProp("stroke-dasharray", ctx_r0.strokeCircumference, "px")("stroke-width", ctx_r0.circleStrokeWidth, "%")("stroke-dashoffset", ctx_r0.strokeCircumference / 2, "px");
-    i0.ɵɵattribute("r", ctx_r0.circleRadius);
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵattribute("viewBox", ctx_r1.viewBox);
+    i0.ɵɵadvance(1);
+    i0.ɵɵstyleProp("stroke-dasharray", ctx_r1.strokeCircumference, "px")("stroke-width", ctx_r1.circleStrokeWidth, "%")("stroke-dashoffset", ctx_r1.strokeCircumference / 2, "px");
+    i0.ɵɵattribute("r", ctx_r1.circleRadius);
 } }
 function MrdProgressSpinnerComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 6)(1, "div", 7)(2, "div", 8);
@@ -2021,15 +2017,15 @@ function MrdProgressSpinnerComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(7, 9);
     i0.ɵɵelementEnd()()();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    const circle_r2 = i0.ɵɵreference(1);
-    i0.ɵɵstyleProp("--spinner-color", ctx_r0.color);
+    const ctx_r2 = i0.ɵɵnextContext();
+    const _r0 = i0.ɵɵreference(1);
+    i0.ɵɵstyleProp("--spinner-color", ctx_r2.color);
     i0.ɵɵadvance(3);
-    i0.ɵɵproperty("ngTemplateOutlet", circle_r2);
+    i0.ɵɵproperty("ngTemplateOutlet", _r0);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("ngTemplateOutlet", circle_r2);
+    i0.ɵɵproperty("ngTemplateOutlet", _r0);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("ngTemplateOutlet", circle_r2);
+    i0.ɵɵproperty("ngTemplateOutlet", _r0);
 } }
 function MrdProgressSpinnerComponent_div_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 12);
@@ -2038,13 +2034,13 @@ function MrdProgressSpinnerComponent_div_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(2, "circle", 13);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵstyleProp("--spinner-color", ctx_r0.color);
-    i0.ɵɵadvance();
-    i0.ɵɵattribute("viewBox", ctx_r0.viewBox);
-    i0.ɵɵadvance();
-    i0.ɵɵstyleProp("stroke-dasharray", ctx_r0.strokeCircumference, "px")("stroke-dashoffset", ctx_r0.strokeDashOffset, "px")("stroke-width", ctx_r0.circleStrokeWidth, "%");
-    i0.ɵɵattribute("r", ctx_r0.circleRadius);
+    const ctx_r3 = i0.ɵɵnextContext();
+    i0.ɵɵstyleProp("--spinner-color", ctx_r3.color);
+    i0.ɵɵadvance(1);
+    i0.ɵɵattribute("viewBox", ctx_r3.viewBox);
+    i0.ɵɵadvance(1);
+    i0.ɵɵstyleProp("stroke-dasharray", ctx_r3.strokeCircumference, "px")("stroke-dashoffset", ctx_r3.strokeDashOffset, "px")("stroke-width", ctx_r3.circleStrokeWidth, "%");
+    i0.ɵɵattribute("r", ctx_r3.circleRadius);
 } }
 function MrdProgressSpinnerComponent_div_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 14);
@@ -2053,11 +2049,11 @@ function MrdProgressSpinnerComponent_div_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵtext(3);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", ctx_r0.labelText);
+    const ctx_r4 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", ctx_r4.labelText, "");
     i0.ɵɵadvance(2);
-    i0.ɵɵtextInterpolate(ctx_r0.dots);
+    i0.ɵɵtextInterpolate(ctx_r4.dots);
 } }
 class MrdProgressSpinnerComponent {
     config = ConfigUtil.getConfig();
@@ -2148,27 +2144,30 @@ class MrdProgressSpinnerComponent {
             clearInterval(this.interval);
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdProgressSpinnerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdProgressSpinnerComponent)(); };
+    /** @nocollapse */ static ɵfac = function MrdProgressSpinnerComponent_Factory(t) { return new (t || MrdProgressSpinnerComponent)(); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdProgressSpinnerComponent, selectors: [["mrd-progress-spinner"]], hostVars: 6, hostBindings: function MrdProgressSpinnerComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("width", ctx.diameter, "px")("height", ctx.diameter, "px")("margin-bottom", ctx.showLabel ? 1.5 : 0, "em");
-        } }, inputs: { mode: "mode", color: "color", value: [2, "value", "value", numberAttribute], diameter: [2, "diameter", "diameter", numberAttribute], strokeWidth: [2, "strokeWidth", "strokeWidth", numberAttribute], showLabel: [2, "showLabel", "showLabel", booleanAttribute], labelText: "labelText" }, standalone: false, decls: 5, vars: 3, consts: [["circle", ""], ["class", "mrd-spinner-indeterminate-container", "aria-hidden", "true", 3, "--spinner-color", 4, "ngIf"], ["class", "mrd-progess-spinner-determinate-container", "aria-hidden", "true", 3, "--spinner-color", 4, "ngIf"], ["class", "mrd-progress-spinner-label", 4, "ngIf"], ["xmlns", "http://www.w3.org/2000/svg", "focusable", "false", 1, "mrd-spinner-indeterminate-circle-svg"], ["cx", "50%", "cy", "50%", 1, "mrd-spinner-indeterminate-circle-svg-circle"], ["aria-hidden", "true", 1, "mrd-spinner-indeterminate-container"], [1, "mrd-spinner-indeterminate-spinners"], [1, "mrd-spinner-indeterminate-part", "mrd-spinner-indeterminate-part-left"], [3, "ngTemplateOutlet"], [1, "mrd-spinner-indeterminate-gap-part"], [1, "mrd-spinner-indeterminate-part", "mrd-spinner-indeterminate-part-right"], ["aria-hidden", "true", 1, "mrd-progess-spinner-determinate-container"], ["cx", "50%", "cy", "50%", 1, "mrd-spinner-determinate-circle-svg-circle"], [1, "mrd-progress-spinner-label"], [1, "mrd-progress-spinner-label-dots"]], template: function MrdProgressSpinnerComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵtemplate(0, MrdProgressSpinnerComponent_ng_template_0_Template, 2, 8, "ng-template", null, 0, i0.ɵɵtemplateRefExtractor)(2, MrdProgressSpinnerComponent_div_2_Template, 8, 5, "div", 1)(3, MrdProgressSpinnerComponent_div_3_Template, 3, 10, "div", 2)(4, MrdProgressSpinnerComponent_div_4_Template, 4, 2, "div", 3);
+        } }, inputs: { mode: "mode", color: "color", value: ["value", "value", numberAttribute], diameter: ["diameter", "diameter", numberAttribute], strokeWidth: ["strokeWidth", "strokeWidth", numberAttribute], showLabel: ["showLabel", "showLabel", booleanAttribute], labelText: "labelText" }, features: [i0.ɵɵInputTransformsFeature], decls: 5, vars: 3, consts: [["circle", ""], ["class", "mrd-spinner-indeterminate-container", "aria-hidden", "true", 3, "--spinner-color", 4, "ngIf"], ["class", "mrd-progess-spinner-determinate-container", "aria-hidden", "true", 3, "--spinner-color", 4, "ngIf"], ["class", "mrd-progress-spinner-label", 4, "ngIf"], ["xmlns", "http://www.w3.org/2000/svg", "focusable", "false", 1, "mrd-spinner-indeterminate-circle-svg"], ["cx", "50%", "cy", "50%", 1, "mrd-spinner-indeterminate-circle-svg-circle"], ["aria-hidden", "true", 1, "mrd-spinner-indeterminate-container"], [1, "mrd-spinner-indeterminate-spinners"], [1, "mrd-spinner-indeterminate-part", "mrd-spinner-indeterminate-part-left"], [3, "ngTemplateOutlet"], [1, "mrd-spinner-indeterminate-gap-part"], [1, "mrd-spinner-indeterminate-part", "mrd-spinner-indeterminate-part-right"], ["aria-hidden", "true", 1, "mrd-progess-spinner-determinate-container"], ["cx", "50%", "cy", "50%", 1, "mrd-spinner-determinate-circle-svg-circle"], [1, "mrd-progress-spinner-label"], [1, "mrd-progress-spinner-label-dots"]], template: function MrdProgressSpinnerComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵtemplate(0, MrdProgressSpinnerComponent_ng_template_0_Template, 2, 8, "ng-template", null, 0, i0.ɵɵtemplateRefExtractor);
+            i0.ɵɵtemplate(2, MrdProgressSpinnerComponent_div_2_Template, 8, 5, "div", 1);
+            i0.ɵɵtemplate(3, MrdProgressSpinnerComponent_div_3_Template, 3, 10, "div", 2);
+            i0.ɵɵtemplate(4, MrdProgressSpinnerComponent_div_4_Template, 4, 2, "div", 3);
         } if (rf & 2) {
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngIf", ctx.mode === "indeterminate");
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.mode === "determinate");
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.showLabel);
         } }, dependencies: [i1$1.NgIf, i1$1.NgTemplateOutlet], styles: ["[_nghost-%COMP%]{position:relative;display:block}.mrd-progess-spinner-determinate-container[_ngcontent-%COMP%]{transform:rotate(-90deg)}.mrd-spinner-determinate-circle-svg-circle[_ngcontent-%COMP%]{transition:stroke-dashoffset .5s 0ms cubic-bezier(0,0,.2,1)}.mrd-progess-spinner-determinate-container[_ngcontent-%COMP%], .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%], .mrd-spinner-indeterminate-container[_ngcontent-%COMP%], .mrd-spinner-indeterminate-spinners[_ngcontent-%COMP%]{position:absolute;width:100%;height:100%}.mrd-spinner-indeterminate-container[_ngcontent-%COMP%]{font-size:0;letter-spacing:0;white-space:nowrap;opacity:0}.mrd-spinner-indeterminate-spinners[_ngcontent-%COMP%]{animation:_ngcontent-%COMP%_mrd-spinner-indeterminate-spinners-rotate 5332ms cubic-bezier(.4,0,.2,1) infinite both}.mrd-spinner-indeterminate-part[_ngcontent-%COMP%]{display:inline-flex;position:relative;width:50%;height:100%;overflow:hidden}.mrd-spinner-indeterminate-gap-part[_ngcontent-%COMP%]{position:absolute;top:0;left:47.5%;box-sizing:border-box;width:5%;height:100%;overflow:hidden}.mrd-spinner-indeterminate-container[_ngcontent-%COMP%]{animation:_ngcontent-%COMP%_mrd-spinner-indeterminate-container-rotate 1.5682352941176s linear infinite}.mrd-spinner-indeterminate-container[_ngcontent-%COMP%]{opacity:1}.mrd-spinner-determinate-circle-svg-circle[_ngcontent-%COMP%], .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{stroke:var(--spinner-color)}.mrd-spinner-indeterminate-part[_ngcontent-%COMP%]   .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{width:200%}.mrd-spinner-indeterminate-part-right[_ngcontent-%COMP%]   .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{left:-100%}.mrd-spinner-determinate-circle-svg-circle-graphic[_ngcontent-%COMP%], .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{fill:#0000}.mrd-spinner-indeterminate-gap-part[_ngcontent-%COMP%]   .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{left:-900%;width:2000%;transform:rotate(180deg)}.mrd-progress-spinner-label[_ngcontent-%COMP%]{position:absolute;height:1.5em;margin:0 .25em;bottom:-1.5em;left:6px;right:0;text-align:center}.mrd-progress-spinner-label[_ngcontent-%COMP%]   .mrd-progress-spinner-label-dots[_ngcontent-%COMP%]{display:inline-block;width:12px;text-align:start}.mrd-spinner-indeterminate-part-left[_ngcontent-%COMP%]   .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{animation:_ngcontent-%COMP%_mrd-spinner-indeterminate-circle-left-rotate 1333ms cubic-bezier(.4,0,.2,1) infinite both}.mrd-spinner-indeterminate-part-right[_ngcontent-%COMP%]   .mrd-spinner-indeterminate-circle-svg[_ngcontent-%COMP%]{animation:_ngcontent-%COMP%_mrd-spinner-indeterminate-circle-right-rotate 1333ms cubic-bezier(.4,0,.2,1) infinite both}@keyframes _ngcontent-%COMP%_mrd-spinner-indeterminate-circle-right-rotate{0%{transform:rotate(-265deg)}50%{transform:rotate(-130deg)}to{transform:rotate(-265deg)}}@keyframes _ngcontent-%COMP%_mrd-spinner-indeterminate-circle-left-rotate{0%{transform:rotate(265deg)}50%{transform:rotate(130deg)}to{transform:rotate(265deg)}}@keyframes _ngcontent-%COMP%_mrd-spinner-indeterminate-spinners-rotate{12.5%{transform:rotate(135deg)}25%{transform:rotate(270deg)}37.5%{transform:rotate(405deg)}50%{transform:rotate(540deg)}62.5%{transform:rotate(675deg)}75%{transform:rotate(810deg)}87.5%{transform:rotate(945deg)}to{transform:rotate(1080deg)}}@keyframes _ngcontent-%COMP%_mrd-spinner-indeterminate-container-rotate{to{transform:rotate(360deg)}}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressSpinnerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressSpinnerComponent, [{
         type: Component,
         args: [{ selector: 'mrd-progress-spinner', host: {
                     '[style.width.px]': 'diameter',
                     '[style.height.px]': 'diameter',
                     '[style.margin-bottom.em]': 'showLabel ? 1.5 : 0'
-                }, standalone: false, template: "<ng-template #circle>\r\n  <svg xmlns=\"http://www.w3.org/2000/svg\" focusable=\"false\" class=\"mrd-spinner-indeterminate-circle-svg\" [attr.viewBox]=\"viewBox\">\r\n    <circle cx=\"50%\" cy=\"50%\" class=\"mrd-spinner-indeterminate-circle-svg-circle\" [attr.r]=\"circleRadius\"\r\n      [style.stroke-dasharray.px]=\"strokeCircumference\" [style.stroke-width.%]=\"circleStrokeWidth\" [style.stroke-dashoffset.px]=\"strokeCircumference / 2\"\r\n    ></circle>\r\n  </svg>\r\n</ng-template>\r\n\r\n<div class=\"mrd-spinner-indeterminate-container\" aria-hidden=\"true\" *ngIf=\"mode === 'indeterminate'\" [style.--spinner-color]=\"color\">\r\n  <div class=\"mrd-spinner-indeterminate-spinners\">\r\n    <div class=\"mrd-spinner-indeterminate-part mrd-spinner-indeterminate-part-left\">\r\n      <ng-container [ngTemplateOutlet]=\"circle\"></ng-container>\r\n    </div>\r\n    <div class=\"mrd-spinner-indeterminate-gap-part\">\r\n      <ng-container [ngTemplateOutlet]=\"circle\"></ng-container>\r\n    </div>\r\n    <div class=\"mrd-spinner-indeterminate-part mrd-spinner-indeterminate-part-right\">\r\n      <ng-container [ngTemplateOutlet]=\"circle\"></ng-container>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n<div class=\"mrd-progess-spinner-determinate-container\" aria-hidden=\"true\" *ngIf=\"mode === 'determinate'\" [style.--spinner-color]=\"color\">\r\n  <svg class=\"mrd-spinner-indeterminate-circle-svg\" [attr.viewBox]=\"viewBox\"\r\n       xmlns=\"http://www.w3.org/2000/svg\" focusable=\"false\">\r\n    <circle [attr.r]=\"circleRadius\"\r\n            [style.stroke-dasharray.px]=\"strokeCircumference\"\r\n            [style.stroke-dashoffset.px]=\"strokeDashOffset\"\r\n            [style.stroke-width.%]=\"circleStrokeWidth\"\r\n            class=\"mrd-spinner-determinate-circle-svg-circle\"\r\n            cx=\"50%\" cy=\"50%\"/>\r\n  </svg>\r\n</div>\r\n\r\n<div class=\"mrd-progress-spinner-label\" *ngIf=\"showLabel\">\r\n  {{labelText}}<span class=\"mrd-progress-spinner-label-dots\">{{dots}}</span>\r\n</div>\r\n", styles: [":host{position:relative;display:block}.mrd-progess-spinner-determinate-container{transform:rotate(-90deg)}.mrd-spinner-determinate-circle-svg-circle{transition:stroke-dashoffset .5s 0ms cubic-bezier(0,0,.2,1)}.mrd-progess-spinner-determinate-container,.mrd-spinner-indeterminate-circle-svg,.mrd-spinner-indeterminate-container,.mrd-spinner-indeterminate-spinners{position:absolute;width:100%;height:100%}.mrd-spinner-indeterminate-container{font-size:0;letter-spacing:0;white-space:nowrap;opacity:0}.mrd-spinner-indeterminate-spinners{animation:mrd-spinner-indeterminate-spinners-rotate 5332ms cubic-bezier(.4,0,.2,1) infinite both}.mrd-spinner-indeterminate-part{display:inline-flex;position:relative;width:50%;height:100%;overflow:hidden}.mrd-spinner-indeterminate-gap-part{position:absolute;top:0;left:47.5%;box-sizing:border-box;width:5%;height:100%;overflow:hidden}.mrd-spinner-indeterminate-container{animation:mrd-spinner-indeterminate-container-rotate 1.5682352941176s linear infinite}.mrd-spinner-indeterminate-container{opacity:1}.mrd-spinner-determinate-circle-svg-circle,.mrd-spinner-indeterminate-circle-svg{stroke:var(--spinner-color)}.mrd-spinner-indeterminate-part .mrd-spinner-indeterminate-circle-svg{width:200%}.mrd-spinner-indeterminate-part-right .mrd-spinner-indeterminate-circle-svg{left:-100%}.mrd-spinner-determinate-circle-svg-circle-graphic,.mrd-spinner-indeterminate-circle-svg{fill:#0000}.mrd-spinner-indeterminate-gap-part .mrd-spinner-indeterminate-circle-svg{left:-900%;width:2000%;transform:rotate(180deg)}.mrd-progress-spinner-label{position:absolute;height:1.5em;margin:0 .25em;bottom:-1.5em;left:6px;right:0;text-align:center}.mrd-progress-spinner-label .mrd-progress-spinner-label-dots{display:inline-block;width:12px;text-align:start}.mrd-spinner-indeterminate-part-left .mrd-spinner-indeterminate-circle-svg{animation:mrd-spinner-indeterminate-circle-left-rotate 1333ms cubic-bezier(.4,0,.2,1) infinite both}.mrd-spinner-indeterminate-part-right .mrd-spinner-indeterminate-circle-svg{animation:mrd-spinner-indeterminate-circle-right-rotate 1333ms cubic-bezier(.4,0,.2,1) infinite both}@keyframes mrd-spinner-indeterminate-circle-right-rotate{0%{transform:rotate(-265deg)}50%{transform:rotate(-130deg)}to{transform:rotate(-265deg)}}@keyframes mrd-spinner-indeterminate-circle-left-rotate{0%{transform:rotate(265deg)}50%{transform:rotate(130deg)}to{transform:rotate(265deg)}}@keyframes mrd-spinner-indeterminate-spinners-rotate{12.5%{transform:rotate(135deg)}25%{transform:rotate(270deg)}37.5%{transform:rotate(405deg)}50%{transform:rotate(540deg)}62.5%{transform:rotate(675deg)}75%{transform:rotate(810deg)}87.5%{transform:rotate(945deg)}to{transform:rotate(1080deg)}}@keyframes mrd-spinner-indeterminate-container-rotate{to{transform:rotate(360deg)}}\n"] }]
+                }, template: "<ng-template #circle>\r\n  <svg xmlns=\"http://www.w3.org/2000/svg\" focusable=\"false\" class=\"mrd-spinner-indeterminate-circle-svg\" [attr.viewBox]=\"viewBox\">\r\n    <circle cx=\"50%\" cy=\"50%\" class=\"mrd-spinner-indeterminate-circle-svg-circle\" [attr.r]=\"circleRadius\"\r\n      [style.stroke-dasharray.px]=\"strokeCircumference\" [style.stroke-width.%]=\"circleStrokeWidth\" [style.stroke-dashoffset.px]=\"strokeCircumference / 2\"\r\n      ></circle>\r\n  </svg>\r\n</ng-template>\r\n\r\n<div class=\"mrd-spinner-indeterminate-container\" aria-hidden=\"true\" *ngIf=\"mode === 'indeterminate'\" [style.--spinner-color]=\"color\">\r\n  <div class=\"mrd-spinner-indeterminate-spinners\">\r\n    <div class=\"mrd-spinner-indeterminate-part mrd-spinner-indeterminate-part-left\">\r\n      <ng-container [ngTemplateOutlet]=\"circle\"></ng-container>\r\n    </div>\r\n    <div class=\"mrd-spinner-indeterminate-gap-part\">\r\n      <ng-container [ngTemplateOutlet]=\"circle\"></ng-container>\r\n    </div>\r\n    <div class=\"mrd-spinner-indeterminate-part mrd-spinner-indeterminate-part-right\">\r\n      <ng-container [ngTemplateOutlet]=\"circle\"></ng-container>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n<div class=\"mrd-progess-spinner-determinate-container\" aria-hidden=\"true\" *ngIf=\"mode === 'determinate'\" [style.--spinner-color]=\"color\">\r\n  <svg class=\"mrd-spinner-indeterminate-circle-svg\" [attr.viewBox]=\"viewBox\"\r\n       xmlns=\"http://www.w3.org/2000/svg\" focusable=\"false\">\r\n    <circle [attr.r]=\"circleRadius\"\r\n            [style.stroke-dasharray.px]=\"strokeCircumference\"\r\n            [style.stroke-dashoffset.px]=\"strokeDashOffset\"\r\n            [style.stroke-width.%]=\"circleStrokeWidth\"\r\n            class=\"mrd-spinner-determinate-circle-svg-circle\"\r\n            cx=\"50%\" cy=\"50%\"/>\r\n  </svg>\r\n</div>\r\n\r\n<div class=\"mrd-progress-spinner-label\" *ngIf=\"showLabel\">\r\n  {{labelText}}<span class=\"mrd-progress-spinner-label-dots\">{{dots}}</span>\r\n</div>\r\n", styles: [":host{position:relative;display:block}.mrd-progess-spinner-determinate-container{transform:rotate(-90deg)}.mrd-spinner-determinate-circle-svg-circle{transition:stroke-dashoffset .5s 0ms cubic-bezier(0,0,.2,1)}.mrd-progess-spinner-determinate-container,.mrd-spinner-indeterminate-circle-svg,.mrd-spinner-indeterminate-container,.mrd-spinner-indeterminate-spinners{position:absolute;width:100%;height:100%}.mrd-spinner-indeterminate-container{font-size:0;letter-spacing:0;white-space:nowrap;opacity:0}.mrd-spinner-indeterminate-spinners{animation:mrd-spinner-indeterminate-spinners-rotate 5332ms cubic-bezier(.4,0,.2,1) infinite both}.mrd-spinner-indeterminate-part{display:inline-flex;position:relative;width:50%;height:100%;overflow:hidden}.mrd-spinner-indeterminate-gap-part{position:absolute;top:0;left:47.5%;box-sizing:border-box;width:5%;height:100%;overflow:hidden}.mrd-spinner-indeterminate-container{animation:mrd-spinner-indeterminate-container-rotate 1.5682352941176s linear infinite}.mrd-spinner-indeterminate-container{opacity:1}.mrd-spinner-determinate-circle-svg-circle,.mrd-spinner-indeterminate-circle-svg{stroke:var(--spinner-color)}.mrd-spinner-indeterminate-part .mrd-spinner-indeterminate-circle-svg{width:200%}.mrd-spinner-indeterminate-part-right .mrd-spinner-indeterminate-circle-svg{left:-100%}.mrd-spinner-determinate-circle-svg-circle-graphic,.mrd-spinner-indeterminate-circle-svg{fill:#0000}.mrd-spinner-indeterminate-gap-part .mrd-spinner-indeterminate-circle-svg{left:-900%;width:2000%;transform:rotate(180deg)}.mrd-progress-spinner-label{position:absolute;height:1.5em;margin:0 .25em;bottom:-1.5em;left:6px;right:0;text-align:center}.mrd-progress-spinner-label .mrd-progress-spinner-label-dots{display:inline-block;width:12px;text-align:start}.mrd-spinner-indeterminate-part-left .mrd-spinner-indeterminate-circle-svg{animation:mrd-spinner-indeterminate-circle-left-rotate 1333ms cubic-bezier(.4,0,.2,1) infinite both}.mrd-spinner-indeterminate-part-right .mrd-spinner-indeterminate-circle-svg{animation:mrd-spinner-indeterminate-circle-right-rotate 1333ms cubic-bezier(.4,0,.2,1) infinite both}@keyframes mrd-spinner-indeterminate-circle-right-rotate{0%{transform:rotate(-265deg)}50%{transform:rotate(-130deg)}to{transform:rotate(-265deg)}}@keyframes mrd-spinner-indeterminate-circle-left-rotate{0%{transform:rotate(265deg)}50%{transform:rotate(130deg)}to{transform:rotate(265deg)}}@keyframes mrd-spinner-indeterminate-spinners-rotate{12.5%{transform:rotate(135deg)}25%{transform:rotate(270deg)}37.5%{transform:rotate(405deg)}50%{transform:rotate(540deg)}62.5%{transform:rotate(675deg)}75%{transform:rotate(810deg)}87.5%{transform:rotate(945deg)}to{transform:rotate(1080deg)}}@keyframes mrd-spinner-indeterminate-container-rotate{to{transform:rotate(360deg)}}\n"] }]
     }], null, { mode: [{
             type: Input
         }], color: [{
@@ -2188,18 +2187,17 @@ class MrdProgressSpinnerComponent {
         }], labelText: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdProgressSpinnerComponent, { className: "MrdProgressSpinnerComponent", filePath: "lib/modules/mrd-progress-spinner/components/mrd-progress-spinner/mrd-progress-spinner.component.ts", lineNumber: 16 }); })();
 
-const _c0$G = a0 => ({ "mrd-tooltip-container": a0 });
 function MrdTooltipComponent_ng_template_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵtext(0);
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵtextInterpolate1(" ", ctx_r0.text, " ");
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵtextInterpolate1(" ", ctx_r1.text, " ");
 } }
 function MrdTooltipComponent_ng_container_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0);
 } }
+const _c0$G = function (a0) { return { "mrd-tooltip-container": a0 }; };
 class MrdTooltipComponent {
     /**
      * This is simple text which is to be shown in the tooltip
@@ -2217,30 +2215,30 @@ class MrdTooltipComponent {
     constructor() { }
     ngOnInit() {
     }
-    /** @nocollapse */ static ɵfac = function MrdTooltipComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTooltipComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTooltipComponent, selectors: [["mrd-tooltip"]], inputs: { text: "text", contentTemplate: "contentTemplate", defaultStyle: "defaultStyle" }, standalone: false, decls: 5, vars: 4, consts: [["simpleText", ""], [3, "ngClass"], [4, "ngTemplateOutlet"]], template: function MrdTooltipComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵelementStart(0, "div")(1, "div", 1);
-            i0.ɵɵtemplate(2, MrdTooltipComponent_ng_template_2_Template, 1, 1, "ng-template", null, 0, i0.ɵɵtemplateRefExtractor)(4, MrdTooltipComponent_ng_container_4_Template, 1, 0, "ng-container", 2);
+    /** @nocollapse */ static ɵfac = function MrdTooltipComponent_Factory(t) { return new (t || MrdTooltipComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTooltipComponent, selectors: [["mrd-tooltip"]], inputs: { text: "text", contentTemplate: "contentTemplate", defaultStyle: "defaultStyle" }, decls: 5, vars: 4, consts: [[3, "ngClass"], ["simpleText", ""], [4, "ngTemplateOutlet"]], template: function MrdTooltipComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵelementStart(0, "div")(1, "div", 0);
+            i0.ɵɵtemplate(2, MrdTooltipComponent_ng_template_2_Template, 1, 1, "ng-template", null, 1, i0.ɵɵtemplateRefExtractor);
+            i0.ɵɵtemplate(4, MrdTooltipComponent_ng_container_4_Template, 1, 0, "ng-container", 2);
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
-            const simpleText_r2 = i0.ɵɵreference(3);
-            i0.ɵɵadvance();
+            const _r0 = i0.ɵɵreference(3);
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(2, _c0$G, ctx.defaultStyle));
             i0.ɵɵadvance(3);
-            i0.ɵɵproperty("ngTemplateOutlet", ctx.contentTemplate || simpleText_r2);
+            i0.ɵɵproperty("ngTemplateOutlet", ctx.contentTemplate || _r0);
         } }, dependencies: [i1$1.NgClass, i1$1.NgTemplateOutlet], styles: [".mrd-tooltip-container[_ngcontent-%COMP%]{border-radius:8px;padding:2px 12px;background:#737373;box-shadow:0 0 25px #0000004d;color:#fff;word-break:normal;max-width:350px;font-size:14px}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTooltipComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTooltipComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-tooltip', standalone: false, template: "<div>\r\n  <div [ngClass]=\"{'mrd-tooltip-container': defaultStyle}\">\r\n    <ng-template #simpleText>\r\n      {{text}}\r\n    </ng-template>\r\n    <ng-container *ngTemplateOutlet=\"contentTemplate || simpleText\">\r\n    </ng-container>\r\n  </div>\r\n</div>\r\n", styles: [".mrd-tooltip-container{border-radius:8px;padding:2px 12px;background:#737373;box-shadow:0 0 25px #0000004d;color:#fff;word-break:normal;max-width:350px;font-size:14px}\n"] }]
-    }], () => [], { text: [{
+        args: [{ selector: 'mrd-tooltip', template: "<div>\r\n  <div [ngClass]=\"{'mrd-tooltip-container': defaultStyle}\">\r\n    <ng-template #simpleText>\r\n      {{text}}\r\n    </ng-template>\r\n    <ng-container *ngTemplateOutlet=\"contentTemplate || simpleText\">\r\n    </ng-container>\r\n  </div>\r\n</div>\r\n", styles: [".mrd-tooltip-container{border-radius:8px;padding:2px 12px;background:#737373;box-shadow:0 0 25px #0000004d;color:#fff;word-break:normal;max-width:350px;font-size:14px}\n"] }]
+    }], function () { return []; }, { text: [{
             type: Input
         }], contentTemplate: [{
             type: Input
         }], defaultStyle: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdTooltipComponent, { className: "MrdTooltipComponent", filePath: "lib/modules/mrd-tooltip/components/mrd-tooltip/mrd-tooltip.component.ts", lineNumber: 9 }); })();
 
 /** `line-clamp` ohne Wert steht fuer eine Zeile; null, 0 oder ungueltige Werte heben die Begrenzung auf */
 function zeilenAnzahlAttribute(value) {
@@ -2361,6 +2359,16 @@ class ToolTipRendererDirective {
      * @memberof ToolTipRendererDirective
      */
     hideDelay = 0;
+    /**
+     * Zeigt den Tooltip auch, wenn das Element per Tastatur fokussiert wird (nicht bei Fokus durch Mausklick).
+     * Wirkt nur, wenn das Element selbst fokussierbar ist.
+     *
+     * Standard: true
+     *
+     * @type {boolean}
+     * @memberof ToolTipRendererDirective
+     */
+    showOnFocus = true;
     _overlayRef;
     disabled = true;
     tooltipRef;
@@ -2501,6 +2509,31 @@ class ToolTipRendererDirective {
             this.closeToolTip();
         }
     }
+    zeigenBeiFokus() {
+        // :focus-visible nur bei Tastaturfokus; nach einem Mausklick bliebe der Tooltip sonst bis zum Blur stehen
+        if (this.showOnFocus && this.istTastaturFokus()) {
+            this.show();
+        }
+    }
+    schliessenBeiBlur() {
+        // Ohne showOnFocus bleibt ein per Maus geöffneter Tooltip unberührt
+        if (this.showOnFocus) {
+            this.closeToolTip();
+        }
+    }
+    /** Escape schließt den Tooltip, ohne den Fokus zu verschieben */
+    schliessenBeiEscape() {
+        this.closeToolTip();
+    }
+    istTastaturFokus() {
+        try {
+            return this._elementRef.nativeElement.matches(':focus-visible');
+        }
+        catch {
+            // Browser ohne :focus-visible
+            return false;
+        }
+    }
     /**
      * Destroy lifecycle event handler
      * This method will make sure to close the tooltip
@@ -2530,26 +2563,30 @@ class ToolTipRendererDirective {
      */
     closeToolTip() {
         if (this._overlayRef) {
+            const overlayRef = this._overlayRef;
             setTimeout(() => {
-                this._overlayRef.detach();
-                this._overlayRef.dispose();
+                // Mehrfaches Schließen (z. B. Blur und Mouseleave) darf nicht auf ein schon entferntes Overlay zugreifen
+                if (this._overlayRef !== overlayRef) {
+                    return;
+                }
+                overlayRef.detach();
+                overlayRef.dispose();
                 this._overlayRef = null;
             }, this.hideDelay);
         }
     }
-    /** @nocollapse */ static ɵfac = function ToolTipRendererDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || ToolTipRendererDirective)(i0.ɵɵdirectiveInject(i1$2.Overlay), i0.ɵɵdirectiveInject(i1$2.OverlayPositionBuilder), i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.Renderer2)); };
+    /** @nocollapse */ static ɵfac = function ToolTipRendererDirective_Factory(t) { return new (t || ToolTipRendererDirective)(i0.ɵɵdirectiveInject(i1$2.Overlay), i0.ɵɵdirectiveInject(i1$2.OverlayPositionBuilder), i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.Renderer2)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: ToolTipRendererDirective, selectors: [["", "mrdToolTip", ""]], hostBindings: function ToolTipRendererDirective_HostBindings(rf, ctx) { if (rf & 1) {
-            i0.ɵɵlistener("mouseenter", function ToolTipRendererDirective_mouseenter_HostBindingHandler() { return ctx.show(); })("mouseleave", function ToolTipRendererDirective_mouseleave_HostBindingHandler($event) { return ctx.hide($event); });
-        } }, inputs: { showToolTip: "showToolTip", text: [0, "mrdToolTip", "text"], contentTemplate: "contentTemplate", defaultStyle: "defaultStyle", position: "position", showIfTruncated: [2, "showIfTruncated", "showIfTruncated", booleanAttribute], showOnTruncatedElement: "showOnTruncatedElement", lineClamp: [2, "line-clamp", "lineClamp", zeilenAnzahlAttribute], keepOnTooltipHover: [2, "keepOnTooltipHover", "keepOnTooltipHover", booleanAttribute], showDelay: [2, "showDelay", "showDelay", numberAttribute], hideDelay: [2, "hideDelay", "hideDelay", numberAttribute] }, exportAs: ["mrdToolTip"], standalone: false });
+            i0.ɵɵlistener("mouseenter", function ToolTipRendererDirective_mouseenter_HostBindingHandler() { return ctx.show(); })("mouseleave", function ToolTipRendererDirective_mouseleave_HostBindingHandler($event) { return ctx.hide($event); })("focus", function ToolTipRendererDirective_focus_HostBindingHandler() { return ctx.zeigenBeiFokus(); })("blur", function ToolTipRendererDirective_blur_HostBindingHandler() { return ctx.schliessenBeiBlur(); })("keydown.escape", function ToolTipRendererDirective_keydown_escape_HostBindingHandler() { return ctx.schliessenBeiEscape(); });
+        } }, inputs: { showToolTip: "showToolTip", text: ["mrdToolTip", "text"], contentTemplate: "contentTemplate", defaultStyle: "defaultStyle", position: "position", showIfTruncated: ["showIfTruncated", "showIfTruncated", booleanAttribute], showOnTruncatedElement: "showOnTruncatedElement", lineClamp: ["line-clamp", "lineClamp", zeilenAnzahlAttribute], keepOnTooltipHover: ["keepOnTooltipHover", "keepOnTooltipHover", booleanAttribute], showDelay: ["showDelay", "showDelay", numberAttribute], hideDelay: ["hideDelay", "hideDelay", numberAttribute], showOnFocus: ["showOnFocus", "showOnFocus", booleanAttribute] }, exportAs: ["mrdToolTip"], features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(ToolTipRendererDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(ToolTipRendererDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdToolTip]',
-                exportAs: 'mrdToolTip',
-                standalone: false
+                exportAs: 'mrdToolTip'
             }]
-    }], () => [{ type: i1$2.Overlay }, { type: i1$2.OverlayPositionBuilder }, { type: i0.ElementRef }, { type: i0.Renderer2 }], { showToolTip: [{
+    }], function () { return [{ type: i1$2.Overlay }, { type: i1$2.OverlayPositionBuilder }, { type: i0.ElementRef }, { type: i0.Renderer2 }]; }, { showToolTip: [{
             type: Input
         }], text: [{
             type: Input,
@@ -2577,33 +2614,45 @@ class ToolTipRendererDirective {
         }], hideDelay: [{
             type: Input,
             args: [{ transform: numberAttribute }]
+        }], showOnFocus: [{
+            type: Input,
+            args: [{ transform: booleanAttribute }]
         }], show: [{
             type: HostListener,
             args: ['mouseenter']
         }], hide: [{
             type: HostListener,
             args: ['mouseleave', ['$event']]
+        }], zeigenBeiFokus: [{
+            type: HostListener,
+            args: ['focus']
+        }], schliessenBeiBlur: [{
+            type: HostListener,
+            args: ['blur']
+        }], schliessenBeiEscape: [{
+            type: HostListener,
+            args: ['keydown.escape']
         }] }); })();
 
 const _c0$F = ["mrdButtonTextContent"];
-const _c1$o = [[["mrd-icon", 3, "icon-end", ""], ["", "mrd-icon", "", 3, "icon-end", ""]], [["", 3, "mrd-icon", "", 5, "mrd-icon"]], [["mrd-icon", "icon-end", ""], ["", "mrd-icon", "", "icon-end", ""]]];
-const _c2$d = ["mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])", ":not([mrd-icon]):not(mrd-icon)", "mrd-icon[icon-end], [mrd-icon][icon-end]"];
-const _c3$9 = a0 => ({ "min-width": a0 });
-const _c4$6 = (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) => ({ "mrd-icon-button": a0, "mrd-raised-button": a1, "mrd-outline-button": a2, "mrd-flat-button": a3, "mrd-fab-button": a4, "mrd-mini-fab-button": a5, "mrd-toggle-button": a6, "mrd-toggle-selected": a7, "mrd-toggle-simple": a8, "disabled": a9 });
-const _c5$5 = a0 => ({ "isCollapsed": a0 });
-const _c6$3 = a0 => ({ "full-icon": a0 });
 function MrdButtonComponent_mrd_progress_bar_12_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-progress-bar", 10);
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("value", ctx_r0.loadingProgress == null ? null : ctx_r0.loadingProgress.value)("mode", ctx_r0.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r0.progressColor);
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("value", ctx_r2.loadingProgress == null ? null : ctx_r2.loadingProgress.value)("mode", ctx_r2.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r2.progressColor);
 } }
 function MrdButtonComponent_mrd_progress_spinner_13_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-progress-spinner", 11);
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("value", ctx_r0.loadingProgress == null ? null : ctx_r0.loadingProgress.value)("mode", ctx_r0.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r0.progressColor);
+    const ctx_r3 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("value", ctx_r3.loadingProgress == null ? null : ctx_r3.loadingProgress.value)("mode", ctx_r3.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r3.progressColor);
 } }
+const _c1$o = [[["mrd-icon", 3, "icon-end", ""], ["", "mrd-icon", "", 3, "icon-end", ""]], [["", 3, "mrd-icon", "", 5, "mrd-icon"]], [["mrd-icon", "icon-end", ""], ["", "mrd-icon", "", "icon-end", ""]]];
+const _c2$d = function (a0) { return { "min-width": a0 }; };
+const _c3$9 = function (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) { return { "mrd-icon-button": a0, "mrd-raised-button": a1, "mrd-outline-button": a2, "mrd-flat-button": a3, "mrd-fab-button": a4, "mrd-mini-fab-button": a5, "mrd-toggle-button": a6, "mrd-toggle-selected": a7, "mrd-toggle-simple": a8, "disabled": a9 }; };
+const _c4$6 = function (a0) { return { "isCollapsed": a0 }; };
+const _c5$4 = function (a0) { return { "full-icon": a0 }; };
+const _c6$3 = ["mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])", ":not([mrd-icon]):not(mrd-icon)", "mrd-icon[icon-end], [mrd-icon][icon-end]"];
 /**
  * Dieses Komponente stellt den Mrd-Button zur Verfügung.
  *
@@ -2994,6 +3043,14 @@ class MrdButtonComponent extends BasePushStrategyObject {
      */
     value;
     /**
+     * tabindex des inneren `<button>`, z. B. `-1`, damit der Button nicht in der Tab-Reihenfolge liegt.
+     * Nicht als Attribut `tabindex` setzen: Das landet am Host-Element und macht es selbst fokussierbar.
+     *
+     * @type {number | null}
+     * @memberof MrdButtonComponent
+     */
+    buttonTabIndex;
+    /**
      * Die Konfiguration des Mrd-Buttons.
      *
      * @private
@@ -3257,7 +3314,7 @@ class MrdButtonComponent extends BasePushStrategyObject {
         event.preventDefault();
         event.stopPropagation();
     };
-    /** @nocollapse */ static ɵfac = function MrdButtonComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdButtonComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.NgZone), i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function MrdButtonComponent_Factory(t) { return new (t || MrdButtonComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.NgZone), i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdButtonComponent, selectors: [["mrd-button"]], viewQuery: function MrdButtonComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(_c0$F, 7);
         } if (rf & 2) {
@@ -3267,44 +3324,47 @@ class MrdButtonComponent extends BasePushStrategyObject {
             i0.ɵɵlistener("mouseenter", function MrdButtonComponent_mouseenter_HostBindingHandler() { return ctx.onMouseEnter(); })("mouseleave", function MrdButtonComponent_mouseleave_HostBindingHandler() { return ctx.onMouseLeave(); });
         } if (rf & 2) {
             i0.ɵɵstyleProp("min-width", ctx.fitContent ? "fit-content" : "unset")("margin", ctx.toggle ? "0 -16px" : "unset")("transition", ctx.toggle ? "transform 0.2s" : "unset");
-        } }, inputs: { icon: [2, "icon-button", "icon", booleanAttribute], raised: [2, "raised-button", "raised", booleanAttribute], outline: [2, "outline-button", "outline", booleanAttribute], flat: [2, "flat-button", "flat", booleanAttribute], fab: [2, "fab-button", "fab", booleanAttribute], miniFab: [2, "miniFab-button", "miniFab", booleanAttribute], toggle: [2, "toggle-button", "toggle", booleanAttribute], toggleSelected: [2, "selected", "toggleSelected", booleanAttribute], toggleSimple: [2, "toggleSimple", "toggleSimple", booleanAttribute], primary: [2, "primary", "primary", booleanAttribute], accent: [2, "accent", "accent", booleanAttribute], warn: [2, "warn", "warn", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], loading: "loading", isLoading: [2, "isLoading", "isLoading", booleanAttribute], loadingProgress: "loadingProgress", customTextColor: [2, "color", "customTextColor", colorThemeAttribute], customBgColor: [2, "backgroundColor", "customBgColor", colorAttribute], keepCustomTextColor: [2, "keepCustomTextColor", "keepCustomTextColor", booleanAttribute], keepCustomBgColor: [2, "keepCustomBgColor", "keepCustomBgColor", booleanAttribute], customToggleUnselectedColor: [2, "customToggleUnselectedColor", "customToggleUnselectedColor", colorAttribute], customToggleUnselectedTextColor: [2, "customToggleUnselectedTextColor", "customToggleUnselectedTextColor", colorAttribute], customToggleSelectedTextColor: [2, "customToggleSelectedTextColor", "customToggleSelectedTextColor", colorAttribute], progressColor: [2, "progressColor", "progressColor", colorAttribute], collapse: [2, "collapse", "collapse", booleanAttribute], collapseTo: "collapseTo", fitContent: [2, "fit-content", "fitContent", booleanAttribute], showTooltip: [2, "tooltip", "showTooltip", booleanAttribute], tooltipText: "tooltipText", tooltipIfTruncated: [2, "tooltipIfTruncated", "tooltipIfTruncated", booleanAttribute], tooltipIfCollapsed: [2, "tooltipIfCollapsed", "tooltipIfCollapsed", booleanAttribute], minHeight: [2, "minHeight", "minHeight", sizeAttribute], fontSize: [2, "fontSize", "fontSize", sizeAttribute], fontFamily: "fontFamily", fontWeight: "fontWeight", diameter: [2, "diameter", "diameter", sizeAttribute], iconSize: [2, "iconSize", "iconSize", sizeAttribute], fullIcon: [2, "fullIcon", "fullIcon", booleanAttribute], borderRadius: [2, "borderRadius", "borderRadius", sizeAttribute], customHoverColor: [2, "customHoverColor", "customHoverColor", colorAttribute], customHoverTextColor: [2, "customHoverTextColor", "customHoverTextColor", colorAttribute], value: "value" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c2$d, decls: 14, vars: 73, consts: [["buttonContainer", ""], ["mrdButtonTextContent", ""], [1, "mrd-button-container", 3, "ngStyle", "ngClass", "mrdToolTip", "showOnTruncatedElement", "showToolTip"], [1, "mrd-button-background"], [1, "mrd-button-focus"], [1, "mrd-button-content", 3, "ngClass"], ["displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 1, "mrd-button-icon-content", 3, "ngClass", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement"], [1, "mrd-button-text-content", 3, "hiddenChanged", "hideIfTruncated", "parentResizeElement"], ["class", "mrd-button-progress-bar", 3, "value", "mode", "color", 4, "ngIf"], ["class", "mrd-button-progress-spinner", 3, "value", "mode", "color", 4, "ngIf"], [1, "mrd-button-progress-bar", 3, "value", "mode", "color"], [1, "mrd-button-progress-spinner", 3, "value", "mode", "color"]], template: function MrdButtonComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { icon: ["icon-button", "icon", booleanAttribute], raised: ["raised-button", "raised", booleanAttribute], outline: ["outline-button", "outline", booleanAttribute], flat: ["flat-button", "flat", booleanAttribute], fab: ["fab-button", "fab", booleanAttribute], miniFab: ["miniFab-button", "miniFab", booleanAttribute], toggle: ["toggle-button", "toggle", booleanAttribute], toggleSelected: ["selected", "toggleSelected", booleanAttribute], toggleSimple: ["toggleSimple", "toggleSimple", booleanAttribute], primary: ["primary", "primary", booleanAttribute], accent: ["accent", "accent", booleanAttribute], warn: ["warn", "warn", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], loading: "loading", isLoading: ["isLoading", "isLoading", booleanAttribute], loadingProgress: "loadingProgress", customTextColor: ["color", "customTextColor", colorThemeAttribute], customBgColor: ["backgroundColor", "customBgColor", colorAttribute], keepCustomTextColor: ["keepCustomTextColor", "keepCustomTextColor", booleanAttribute], keepCustomBgColor: ["keepCustomBgColor", "keepCustomBgColor", booleanAttribute], customToggleUnselectedColor: ["customToggleUnselectedColor", "customToggleUnselectedColor", colorAttribute], customToggleUnselectedTextColor: ["customToggleUnselectedTextColor", "customToggleUnselectedTextColor", colorAttribute], customToggleSelectedTextColor: ["customToggleSelectedTextColor", "customToggleSelectedTextColor", colorAttribute], progressColor: ["progressColor", "progressColor", colorAttribute], collapse: ["collapse", "collapse", booleanAttribute], collapseTo: "collapseTo", fitContent: ["fit-content", "fitContent", booleanAttribute], showTooltip: ["tooltip", "showTooltip", booleanAttribute], tooltipText: "tooltipText", tooltipIfTruncated: ["tooltipIfTruncated", "tooltipIfTruncated", booleanAttribute], tooltipIfCollapsed: ["tooltipIfCollapsed", "tooltipIfCollapsed", booleanAttribute], minHeight: ["minHeight", "minHeight", sizeAttribute], fontSize: ["fontSize", "fontSize", sizeAttribute], fontFamily: "fontFamily", fontWeight: "fontWeight", diameter: ["diameter", "diameter", sizeAttribute], iconSize: ["iconSize", "iconSize", sizeAttribute], fullIcon: ["fullIcon", "fullIcon", booleanAttribute], borderRadius: ["borderRadius", "borderRadius", sizeAttribute], customHoverColor: ["customHoverColor", "customHoverColor", colorAttribute], customHoverTextColor: ["customHoverTextColor", "customHoverTextColor", colorAttribute], value: "value", buttonTabIndex: "buttonTabIndex" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c6$3, decls: 14, vars: 74, consts: [[1, "mrd-button-container", 3, "ngStyle", "ngClass", "mrdToolTip", "showOnTruncatedElement", "showToolTip"], ["buttonContainer", ""], [1, "mrd-button-background"], [1, "mrd-button-focus"], [1, "mrd-button-content", 3, "ngClass"], ["displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 1, "mrd-button-icon-content", 3, "ngClass", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement"], [1, "mrd-button-text-content", 3, "hideIfTruncated", "parentResizeElement", "hiddenChanged"], ["mrdButtonTextContent", ""], ["class", "mrd-button-progress-bar", 3, "value", "mode", "color", 4, "ngIf"], ["class", "mrd-button-progress-spinner", 3, "value", "mode", "color", 4, "ngIf"], [1, "mrd-button-progress-bar", 3, "value", "mode", "color"], [1, "mrd-button-progress-spinner", 3, "value", "mode", "color"]], template: function MrdButtonComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c1$o);
-            i0.ɵɵelementStart(0, "button", 2, 0)(2, "div", 3);
-            i0.ɵɵelement(3, "div", 4);
+            i0.ɵɵelementStart(0, "button", 0, 1)(2, "div", 2);
+            i0.ɵɵelement(3, "div", 3);
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(4, "span", 5)(5, "span", 6);
+            i0.ɵɵelementStart(4, "span", 4)(5, "span", 5);
             i0.ɵɵprojection(6);
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(7, "span", 7, 1);
+            i0.ɵɵelementStart(7, "span", 6, 7);
             i0.ɵɵlistener("hiddenChanged", function MrdButtonComponent_Template_span_hiddenChanged_7_listener($event) { return ctx.buttonCollapsed($event); });
             i0.ɵɵprojection(9, 1);
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(10, "span", 6);
+            i0.ɵɵelementStart(10, "span", 5);
             i0.ɵɵprojection(11, 2);
             i0.ɵɵelementEnd()();
-            i0.ɵɵtemplate(12, MrdButtonComponent_mrd_progress_bar_12_Template, 1, 3, "mrd-progress-bar", 8)(13, MrdButtonComponent_mrd_progress_spinner_13_Template, 1, 3, "mrd-progress-spinner", 9);
+            i0.ɵɵtemplate(12, MrdButtonComponent_mrd_progress_bar_12_Template, 1, 3, "mrd-progress-bar", 8);
+            i0.ɵɵtemplate(13, MrdButtonComponent_mrd_progress_spinner_13_Template, 1, 3, "mrd-progress-spinner", 9);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
-            const mrdButtonTextContent_r2 = i0.ɵɵreference(8);
+            const _r1 = i0.ɵɵreference(8);
+            let tmp_21_0;
             i0.ɵɵstyleProp("--bg-color", ctx.bgColor)("--text-color", ctx.textColor)("--hover-text-color", ctx.hoverTextColor)("--disabled-text-color", ctx.disabledTextColor)("--disabled-bg-color", ctx.disabledBgColor)("--border-width", ctx.borderWidth)("--border-color", ctx.borderColor)("--border-style", ctx.borderStyle)("--border-radius", ctx.borderRadius)("--min-height", ctx.minHeight)("--font-size", ctx.fontSize)("--font-family", ctx.fontFamily)("--font-weight", ctx.fontWeight)("--diameter", ctx.diameter)("--icon-size", ctx.iconSize)("--unselected-color", ctx.toggleUnselectedColor);
-            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(54, _c3$9, ctx.fitContent ? "fit-content" : "unset"))("ngClass", i0.ɵɵpureFunctionV(56, _c4$6, [ctx.icon, ctx.raised, ctx.outline, ctx.flat, ctx.fab, ctx.miniFab, ctx.toggle, ctx.toggleSelected, ctx.toggle && ctx.toggleSimple, ctx.disabled]))("mrdToolTip", ctx.tooltipText)("showOnTruncatedElement", ctx.tooltipIfTruncated ? mrdButtonTextContent_r2 : undefined)("showToolTip", ctx.showTooltip || ctx.tooltipIfCollapsed && ctx.isCollapsed);
+            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(55, _c2$d, ctx.fitContent ? "fit-content" : "unset"))("ngClass", i0.ɵɵpureFunctionV(57, _c3$9, [ctx.icon, ctx.raised, ctx.outline, ctx.flat, ctx.fab, ctx.miniFab, ctx.toggle, ctx.toggleSelected, ctx.toggle && ctx.toggleSimple, ctx.disabled]))("mrdToolTip", ctx.tooltipText)("showOnTruncatedElement", ctx.tooltipIfTruncated ? _r1 : undefined)("showToolTip", ctx.showTooltip || ctx.tooltipIfCollapsed && ctx.isCollapsed);
+            i0.ɵɵattribute("tabindex", (tmp_21_0 = ctx.buttonTabIndex) !== null && tmp_21_0 !== undefined ? tmp_21_0 : null);
             i0.ɵɵadvance(3);
             i0.ɵɵstyleProp("--hover-color", ctx.hoverColor)("--active-color", ctx.activeColor);
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(67, _c5$5, ctx.isCollapsed));
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(69, _c6$3, ctx.fullIcon))("hideIfTruncated", ctx.collapse)("hideOnTruncatedElement", mrdButtonTextContent_r2)("parentResizeElement", ctx.elementRef.nativeElement);
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(68, _c4$6, ctx.isCollapsed));
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(70, _c5$4, ctx.fullIcon))("hideIfTruncated", ctx.collapse)("hideOnTruncatedElement", _r1)("parentResizeElement", ctx.elementRef.nativeElement);
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("hideIfTruncated", ctx.collapse)("parentResizeElement", ctx.elementRef.nativeElement);
             i0.ɵɵadvance(3);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(71, _c6$3, ctx.fullIcon))("hideIfTruncated", ctx.collapse)("hideOnTruncatedElement", mrdButtonTextContent_r2)("parentResizeElement", ctx.elementRef.nativeElement);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(72, _c5$4, ctx.fullIcon))("hideIfTruncated", ctx.collapse)("hideOnTruncatedElement", _r1)("parentResizeElement", ctx.elementRef.nativeElement);
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngIf", !ctx.disabled && !ctx.icon && !ctx.fab && !ctx.miniFab && (ctx.isLoading || (ctx.loading == null ? null : ctx.loading.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) === 0));
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.disabled && (ctx.icon || ctx.fab || ctx.miniFab) && (ctx.isLoading || (ctx.loading == null ? null : ctx.loading.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) === 0));
-        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, i1$1.NgStyle, MrdProgressBarComponent, MrdProgressSpinnerComponent, ToolTipRendererDirective, HideIfTruncatedDirective], styles: ["[_nghost-%COMP%]{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}.active[_nghost-%COMP%]{z-index:10}.mrd-button-container[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:0 16px;font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border:var(--border-width) var(--border-style) var(--border-color);border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-icon-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     mrd-icon{margin:0 2px}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{padding:0 16px}.mrd-button-container.disabled[_ngcontent-%COMP%]{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{background-color:var(--disabled-bg-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled)   .mrd-button-focus[_ngcontent-%COMP%]{background-color:var(--hover-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled){color:var(--hover-text-color)}.mrd-button-container[_ngcontent-%COMP%]:active:not(.disabled)   .mrd-button-focus[_ngcontent-%COMP%]{background-color:var(--active-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-focus[_ngcontent-%COMP%]{position:absolute;inset:0;border-radius:var(--border-radius)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{position:absolute;inset:0;border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container.mrd-raised-button[_ngcontent-%COMP%]:not(.disabled){--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-raised-button[_ngcontent-%COMP%]:not(.disabled):active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]{min-width:var(--diameter)!important;height:var(--diameter);padding:0}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{min-height:unset;width:var(--diameter);height:var(--diameter)}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]     mrd-icon{margin:0!important;font-size:calc(var(--diameter) / 2)}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     mrd-icon{font-size:var(--diameter)}.mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]:active, .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected[_ngcontent-%COMP%]{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:hover{z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{transition:background-color .2s}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:not(.mrd-toggle-selected)   .mrd-button-background[_ngcontent-%COMP%]{background-color:var(--unselected-color)}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple[_ngcontent-%COMP%]{padding:0 16px}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple.mrd-toggle-selected[_ngcontent-%COMP%], .mrd-button-container.mrd-toggle-button.mrd-toggle-simple[_ngcontent-%COMP%]:active{--webkit-box-shadow: none;box-shadow:none;transform:none}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon{font-size:1.5em;margin-right:4px;margin-top:2px;width:var(--icon-size);height:var(--icon-size);min-width:1em}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon][icon-end], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-progress-bar[_ngcontent-%COMP%]{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner[_ngcontent-%COMP%]{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, i1$1.NgStyle, MrdProgressBarComponent, MrdProgressSpinnerComponent, ToolTipRendererDirective, HideIfTruncatedDirective], styles: ["[_nghost-%COMP%]{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}.active[_nghost-%COMP%]{z-index:10}.mrd-button-container[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:0 16px;font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border:var(--border-width) var(--border-style) var(--border-color);border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-icon-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     mrd-icon{margin:0 2px}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{padding:0 16px}.mrd-button-container.disabled[_ngcontent-%COMP%]{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{background-color:var(--disabled-bg-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled){color:var(--hover-text-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled)   .mrd-button-focus[_ngcontent-%COMP%]{background-color:var(--hover-color)}.mrd-button-container[_ngcontent-%COMP%]:active:not(.disabled)   .mrd-button-focus[_ngcontent-%COMP%]{background-color:var(--active-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-focus[_ngcontent-%COMP%]{position:absolute;inset:0;border-radius:var(--border-radius)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{position:absolute;inset:0;border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container.mrd-raised-button[_ngcontent-%COMP%]:not(.disabled){--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-raised-button[_ngcontent-%COMP%]:not(.disabled):active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]{min-width:var(--diameter)!important;height:var(--diameter);padding:0}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{min-height:unset;width:var(--diameter);height:var(--diameter)}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]     mrd-icon{margin:0!important;font-size:calc(var(--diameter) / 2)}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     mrd-icon, .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]   .mrd-button-icon-content.full-icon[_ngcontent-%COMP%]     mrd-icon{font-size:var(--diameter)}.mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-mini-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]:active, .mrd-button-container.mrd-fab-button[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected[_ngcontent-%COMP%]{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:hover{z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{transition:background-color .2s}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:not(.mrd-toggle-selected)   .mrd-button-background[_ngcontent-%COMP%]{background-color:var(--unselected-color)}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple[_ngcontent-%COMP%]{padding:0 16px}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple.mrd-toggle-selected[_ngcontent-%COMP%], .mrd-button-container.mrd-toggle-button.mrd-toggle-simple[_ngcontent-%COMP%]:active{--webkit-box-shadow: none;box-shadow:none;transform:none}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon{font-size:1.5em;margin-right:4px;margin-top:2px;width:var(--icon-size);height:var(--icon-size);min-width:1em}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon][icon-end], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-progress-bar[_ngcontent-%COMP%]{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner[_ngcontent-%COMP%]{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonComponent, [{
         type: Component,
         args: [{ selector: 'mrd-button', host: {
                     '[style.min-width]': 'fitContent ? "fit-content" : "unset"',
@@ -3313,8 +3373,8 @@ class MrdButtonComponent extends BasePushStrategyObject {
                     // Die Klasse active setzt updateStyle(), weil eine Toggle-Gruppe toggleSelected erst nach dem Check der Eltern setzt
                     '(mouseenter)': 'onMouseEnter()',
                     '(mouseleave)': 'onMouseLeave()'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<!-- Der eigentlich HTML-Button -->\r\n<button class=\"mrd-button-container\"\r\n  #buttonContainer\r\n  [style.--bg-color]=\"bgColor\"\r\n  [style.--text-color]=\"textColor\"\r\n  [style.--hover-text-color]=\"hoverTextColor\"\r\n  [style.--disabled-text-color]=\"disabledTextColor\"\r\n  [style.--disabled-bg-color]=\"disabledBgColor\"\r\n  [style.--border-width]=\"borderWidth\"\r\n  [style.--border-color]=\"borderColor\"\r\n  [style.--border-style]=\"borderStyle\"\r\n  [style.--border-radius]=\"borderRadius\"\r\n  [style.--min-height]=\"minHeight\"\r\n  [style.--font-size]=\"fontSize\"\r\n  [style.--font-family]=\"fontFamily\"\r\n  [style.--font-weight]=\"fontWeight\"\r\n  [style.--diameter]=\"diameter\"\r\n  [style.--icon-size]=\"iconSize\"\r\n  [style.--unselected-color]=\"toggleUnselectedColor\"\r\n\r\n  [ngStyle]=\"{'min-width': fitContent ? 'fit-content' : 'unset'}\"\r\n  [ngClass]=\"{'mrd-icon-button': icon, 'mrd-raised-button': raised, 'mrd-outline-button': outline,\r\n    'mrd-flat-button': flat, 'mrd-fab-button': fab, 'mrd-mini-fab-button': miniFab, 'mrd-toggle-button': toggle,\r\n    'mrd-toggle-selected': toggleSelected, 'mrd-toggle-simple': toggle && toggleSimple, 'disabled': disabled}\"\r\n\r\n  [mrdToolTip]=\"tooltipText\" [showOnTruncatedElement]=\"tooltipIfTruncated ? mrdButtonTextContent : undefined\" [showToolTip]=\"showTooltip || (tooltipIfCollapsed && isCollapsed)\">\r\n  <div class=\"mrd-button-background\">\r\n    <!-- Ein Overlay \u00FCber dem Button welches den Hover- und Active-Effekt anzeigt -->\r\n    <div class=\"mrd-button-focus\" [style.--hover-color]=\"hoverColor\" [style.--active-color]=\"activeColor\"></div>\r\n  </div>\r\n  <!-- Ein Overlay \u00FCber dem Button welches den Hover- und Active-Effekt anzeigt -->\r\n  <!-- <div class=\"mrd-button-focus\" [style.--hover-color]=\"hoverColor\" [style.--active-color]=\"activeColor\"></div> -->\r\n  <!-- Der Content des Buttons -->\r\n  <span class=\"mrd-button-content\" [ngClass]=\"{'isCollapsed': isCollapsed}\">\r\n    <!-- Linker Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\"\r\n      [ngClass]=\"{'full-icon': fullIcon}\"\r\n      [hideIfTruncated]=\"collapse\"\r\n      displayState=\"flex\"\r\n      requiredHideAttribute=\"icon-collapse\"\r\n      checkChildrenForAttribute\r\n      [hideOnTruncatedElement]=\"mrdButtonTextContent\"\r\n      [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])\"></ng-content>\r\n    </span>\r\n\r\n    <!-- Der Text des Buttons -->\r\n    <span class=\"mrd-button-text-content\"\r\n      (hiddenChanged)=\"buttonCollapsed($event)\"\r\n      [hideIfTruncated]=\"collapse\"\r\n      #mrdButtonTextContent\r\n      [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\":not([mrd-icon]):not(mrd-icon)\"></ng-content>\r\n    </span>\r\n\r\n    <!-- Rechter Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\"\r\n      [ngClass]=\"{'full-icon': fullIcon}\"\r\n      [hideIfTruncated]=\"collapse\"\r\n      displayState=\"flex\"\r\n      requiredHideAttribute=\"icon-collapse\"\r\n      checkChildrenForAttribute\r\n      [hideOnTruncatedElement]=\"mrdButtonTextContent\"\r\n      [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon[icon-end], [mrd-icon][icon-end]\"></ng-content>\r\n    </span>\r\n  </span>\r\n\r\n  <!-- Die Progress-Bar eines Buttons (nicht f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-bar class=\"mrd-button-progress-bar\"\r\n    *ngIf=\"!disabled && !icon && !fab && !miniFab && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-bar>\r\n  <!-- Der Progress-Spinner eines Buttons (nur f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-spinner class=\"mrd-button-progress-spinner\"\r\n    *ngIf=\"!disabled && (icon || fab || miniFab) && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-spinner>\r\n</button>\r\n", styles: [":host{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}:host.active{z-index:10}.mrd-button-container{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:0 16px;font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border:var(--border-width) var(--border-style) var(--border-color);border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container .mrd-button-content{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container .mrd-button-content .mrd-button-icon-content{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container .mrd-button-content .mrd-button-text-content{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep [mrd-icon],.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep mrd-icon{margin:0 2px}.mrd-button-container .mrd-button-content.isCollapsed .mrd-button-text-content{padding:0 16px}.mrd-button-container.disabled{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled .mrd-button-background{background-color:var(--disabled-bg-color)}.mrd-button-container:hover:not(.disabled) .mrd-button-focus{background-color:var(--hover-color)}.mrd-button-container:hover:not(.disabled){color:var(--hover-text-color)}.mrd-button-container:active:not(.disabled) .mrd-button-focus{background-color:var(--active-color)}.mrd-button-container .mrd-button-focus{position:absolute;inset:0;border-radius:var(--border-radius)}.mrd-button-container .mrd-button-background{position:absolute;inset:0;border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container.mrd-raised-button:not(.disabled){--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-raised-button:not(.disabled):active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-icon-button,.mrd-button-container.mrd-fab-button,.mrd-button-container.mrd-mini-fab-button{min-width:var(--diameter)!important;height:var(--diameter);padding:0}.mrd-button-container.mrd-icon-button .mrd-button-background,.mrd-button-container.mrd-fab-button .mrd-button-background,.mrd-button-container.mrd-mini-fab-button .mrd-button-background{min-height:unset;width:var(--diameter);height:var(--diameter)}.mrd-button-container.mrd-icon-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-icon-button ::ng-deep mrd-icon,.mrd-button-container.mrd-fab-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-fab-button ::ng-deep mrd-icon,.mrd-button-container.mrd-mini-fab-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-mini-fab-button ::ng-deep mrd-icon{margin:0!important;font-size:calc(var(--diameter) / 2)}.mrd-button-container.mrd-icon-button .mrd-button-icon-content.full-icon ::ng-deep [mrd-icon],.mrd-button-container.mrd-icon-button .mrd-button-icon-content.full-icon ::ng-deep mrd-icon,.mrd-button-container.mrd-fab-button .mrd-button-icon-content.full-icon ::ng-deep [mrd-icon],.mrd-button-container.mrd-fab-button .mrd-button-icon-content.full-icon ::ng-deep mrd-icon,.mrd-button-container.mrd-mini-fab-button .mrd-button-icon-content.full-icon ::ng-deep [mrd-icon],.mrd-button-container.mrd-mini-fab-button .mrd-button-icon-content.full-icon ::ng-deep mrd-icon{font-size:var(--diameter)}.mrd-button-container.mrd-mini-fab-button:not(.disabled) .mrd-button-background,.mrd-button-container.mrd-fab-button:not(.disabled) .mrd-button-background{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-mini-fab-button:not(.disabled) .mrd-button-background:active,.mrd-button-container.mrd-fab-button:not(.disabled) .mrd-button-background:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-toggle-button{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button:hover{z-index:5}.mrd-button-container.mrd-toggle-button .mrd-button-background{transition:background-color .2s}.mrd-button-container.mrd-toggle-button:not(.mrd-toggle-selected) .mrd-button-background{background-color:var(--unselected-color)}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple{padding:0 16px}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple.mrd-toggle-selected,.mrd-button-container.mrd-toggle-button.mrd-toggle-simple:active{--webkit-box-shadow: none;box-shadow:none;transform:none}.mrd-button-container ::ng-deep [mrd-icon],.mrd-button-container ::ng-deep mrd-icon{font-size:1.5em;margin-right:4px;margin-top:2px;width:var(--icon-size);height:var(--icon-size);min-width:1em}.mrd-button-container ::ng-deep [mrd-icon][icon-end],.mrd-button-container ::ng-deep mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-progress-bar{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: i0.NgZone }, { type: i0.ElementRef }], { mrdButtonTextContent: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<!-- Der eigentlich HTML-Button -->\r\n<button class=\"mrd-button-container\"\r\n  #buttonContainer\r\n  [attr.tabindex]=\"buttonTabIndex ?? null\"\r\n  [style.--bg-color]=\"bgColor\"\r\n  [style.--text-color]=\"textColor\"\r\n  [style.--hover-text-color]=\"hoverTextColor\"\r\n  [style.--disabled-text-color]=\"disabledTextColor\"\r\n  [style.--disabled-bg-color]=\"disabledBgColor\"\r\n  [style.--border-width]=\"borderWidth\"\r\n  [style.--border-color]=\"borderColor\"\r\n  [style.--border-style]=\"borderStyle\"\r\n  [style.--border-radius]=\"borderRadius\"\r\n  [style.--min-height]=\"minHeight\"\r\n  [style.--font-size]=\"fontSize\"\r\n  [style.--font-family]=\"fontFamily\"\r\n  [style.--font-weight]=\"fontWeight\"\r\n  [style.--diameter]=\"diameter\"\r\n  [style.--icon-size]=\"iconSize\"\r\n  [style.--unselected-color]=\"toggleUnselectedColor\"\r\n\r\n  [ngStyle]=\"{'min-width': fitContent ? 'fit-content' : 'unset'}\"\r\n  [ngClass]=\"{'mrd-icon-button': icon, 'mrd-raised-button': raised, 'mrd-outline-button': outline,\r\n    'mrd-flat-button': flat, 'mrd-fab-button': fab, 'mrd-mini-fab-button': miniFab, 'mrd-toggle-button': toggle,\r\n    'mrd-toggle-selected': toggleSelected, 'mrd-toggle-simple': toggle && toggleSimple, 'disabled': disabled}\"\r\n\r\n  [mrdToolTip]=\"tooltipText\" [showOnTruncatedElement]=\"tooltipIfTruncated ? mrdButtonTextContent : undefined\" [showToolTip]=\"showTooltip || (tooltipIfCollapsed && isCollapsed)\">\r\n  <div class=\"mrd-button-background\">\r\n    <!-- Ein Overlay \u00FCber dem Button welches den Hover- und Active-Effekt anzeigt -->\r\n    <div class=\"mrd-button-focus\" [style.--hover-color]=\"hoverColor\" [style.--active-color]=\"activeColor\"></div>\r\n  </div>\r\n  <!-- Ein Overlay \u00FCber dem Button welches den Hover- und Active-Effekt anzeigt -->\r\n  <!-- <div class=\"mrd-button-focus\" [style.--hover-color]=\"hoverColor\" [style.--active-color]=\"activeColor\"></div> -->\r\n  <!-- Der Content des Buttons -->\r\n  <span class=\"mrd-button-content\" [ngClass]=\"{'isCollapsed': isCollapsed}\">\r\n    <!-- Linker Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\" \r\n          [ngClass]=\"{'full-icon': fullIcon}\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])\"></ng-content>\r\n    </span>\r\n    \r\n    <!-- Der Text des Buttons -->\r\n    <span class=\"mrd-button-text-content\" \r\n          (hiddenChanged)=\"buttonCollapsed($event)\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          #mrdButtonTextContent \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\":not([mrd-icon]):not(mrd-icon)\"></ng-content>\r\n    </span>\r\n    \r\n    <!-- Rechter Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\" \r\n          [ngClass]=\"{'full-icon': fullIcon}\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon[icon-end], [mrd-icon][icon-end]\"></ng-content>\r\n    </span>\r\n  </span>\r\n\r\n  <!-- Die Progress-Bar eines Buttons (nicht f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-bar class=\"mrd-button-progress-bar\"\r\n    *ngIf=\"!disabled && !icon && !fab && !miniFab && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-bar>\r\n  <!-- Der Progress-Spinner eines Buttons (nur f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-spinner class=\"mrd-button-progress-spinner\"\r\n    *ngIf=\"!disabled && (icon || fab || miniFab) && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-spinner>\r\n</button>\r\n", styles: [":host{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}:host.active{z-index:10}.mrd-button-container{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:0 16px;font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border:var(--border-width) var(--border-style) var(--border-color);border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container .mrd-button-content{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container .mrd-button-content .mrd-button-icon-content{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container .mrd-button-content .mrd-button-text-content{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep [mrd-icon],.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep mrd-icon{margin:0 2px}.mrd-button-container .mrd-button-content.isCollapsed .mrd-button-text-content{padding:0 16px}.mrd-button-container.disabled{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled .mrd-button-background{background-color:var(--disabled-bg-color)}.mrd-button-container:hover:not(.disabled){color:var(--hover-text-color)}.mrd-button-container:hover:not(.disabled) .mrd-button-focus{background-color:var(--hover-color)}.mrd-button-container:active:not(.disabled) .mrd-button-focus{background-color:var(--active-color)}.mrd-button-container .mrd-button-focus{position:absolute;inset:0;border-radius:var(--border-radius)}.mrd-button-container .mrd-button-background{position:absolute;inset:0;border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container.mrd-raised-button:not(.disabled){--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-raised-button:not(.disabled):active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-icon-button,.mrd-button-container.mrd-fab-button,.mrd-button-container.mrd-mini-fab-button{min-width:var(--diameter)!important;height:var(--diameter);padding:0}.mrd-button-container.mrd-icon-button .mrd-button-background,.mrd-button-container.mrd-fab-button .mrd-button-background,.mrd-button-container.mrd-mini-fab-button .mrd-button-background{min-height:unset;width:var(--diameter);height:var(--diameter)}.mrd-button-container.mrd-icon-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-icon-button ::ng-deep mrd-icon,.mrd-button-container.mrd-fab-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-fab-button ::ng-deep mrd-icon,.mrd-button-container.mrd-mini-fab-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-mini-fab-button ::ng-deep mrd-icon{margin:0!important;font-size:calc(var(--diameter) / 2)}.mrd-button-container.mrd-icon-button .mrd-button-icon-content.full-icon ::ng-deep [mrd-icon],.mrd-button-container.mrd-icon-button .mrd-button-icon-content.full-icon ::ng-deep mrd-icon,.mrd-button-container.mrd-fab-button .mrd-button-icon-content.full-icon ::ng-deep [mrd-icon],.mrd-button-container.mrd-fab-button .mrd-button-icon-content.full-icon ::ng-deep mrd-icon,.mrd-button-container.mrd-mini-fab-button .mrd-button-icon-content.full-icon ::ng-deep [mrd-icon],.mrd-button-container.mrd-mini-fab-button .mrd-button-icon-content.full-icon ::ng-deep mrd-icon{font-size:var(--diameter)}.mrd-button-container.mrd-mini-fab-button:not(.disabled) .mrd-button-background,.mrd-button-container.mrd-fab-button:not(.disabled) .mrd-button-background{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040}.mrd-button-container.mrd-mini-fab-button:not(.disabled) .mrd-button-background:active,.mrd-button-container.mrd-fab-button:not(.disabled) .mrd-button-background:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040}.mrd-button-container.mrd-toggle-button{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button:hover{z-index:5}.mrd-button-container.mrd-toggle-button .mrd-button-background{transition:background-color .2s}.mrd-button-container.mrd-toggle-button:not(.mrd-toggle-selected) .mrd-button-background{background-color:var(--unselected-color)}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple{padding:0 16px}.mrd-button-container.mrd-toggle-button.mrd-toggle-simple.mrd-toggle-selected,.mrd-button-container.mrd-toggle-button.mrd-toggle-simple:active{--webkit-box-shadow: none;box-shadow:none;transform:none}.mrd-button-container ::ng-deep [mrd-icon],.mrd-button-container ::ng-deep mrd-icon{font-size:1.5em;margin-right:4px;margin-top:2px;width:var(--icon-size);height:var(--icon-size);min-width:1em}.mrd-button-container ::ng-deep [mrd-icon][icon-end],.mrd-button-container ::ng-deep mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-progress-bar{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: i0.NgZone }, { type: i0.ElementRef }]; }, { mrdButtonTextContent: [{
             type: ViewChild,
             args: ['mrdButtonTextContent', { static: true }]
         }], icon: [{
@@ -3436,8 +3496,9 @@ class MrdButtonComponent extends BasePushStrategyObject {
             args: [{ transform: colorAttribute }]
         }], value: [{
             type: Input
+        }], buttonTabIndex: [{
+            type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdButtonComponent, { className: "MrdButtonComponent", filePath: "lib/modules/mrd-button/components/mrd-button/mrd-button.component.ts", lineNumber: 47 }); })();
 var MrdButtonAppearance;
 (function (MrdButtonAppearance) {
     // DEFAULT = null,
@@ -3451,11 +3512,11 @@ var MrdButtonAppearance;
 })(MrdButtonAppearance || (MrdButtonAppearance = {}));
 
 class MrdProgressBarModule {
-    /** @nocollapse */ static ɵfac = function MrdProgressBarModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdProgressBarModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdProgressBarModule_Factory(t) { return new (t || MrdProgressBarModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdProgressBarModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressBarModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressBarModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -3472,11 +3533,11 @@ class MrdProgressBarModule {
 (function () { (typeof ngJitMode === "undefined" || ngJitMode) && i0.ɵɵsetNgModuleScope(MrdProgressBarModule, { declarations: [MrdProgressBarComponent], imports: [CommonModule], exports: [MrdProgressBarComponent] }); })();
 
 class MrdProgressSpinnerModule {
-    /** @nocollapse */ static ɵfac = function MrdProgressSpinnerModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdProgressSpinnerModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdProgressSpinnerModule_Factory(t) { return new (t || MrdProgressSpinnerModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdProgressSpinnerModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressSpinnerModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdProgressSpinnerModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -3493,11 +3554,11 @@ class MrdProgressSpinnerModule {
 (function () { (typeof ngJitMode === "undefined" || ngJitMode) && i0.ɵɵsetNgModuleScope(MrdProgressSpinnerModule, { declarations: [MrdProgressSpinnerComponent], imports: [CommonModule], exports: [MrdProgressSpinnerComponent] }); })();
 
 class MrdTooltipModule {
-    /** @nocollapse */ static ɵfac = function MrdTooltipModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTooltipModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdTooltipModule_Factory(t) { return new (t || MrdTooltipModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdTooltipModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTooltipModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTooltipModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -3522,7 +3583,7 @@ class MrdTooltipModule {
  * @class MrdButtonModule
  */
 class MrdButtonModule {
-    /** @nocollapse */ static ɵfac = function MrdButtonModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdButtonModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdButtonModule_Factory(t) { return new (t || MrdButtonModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdButtonModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdProgressBarModule,
@@ -3530,7 +3591,7 @@ class MrdButtonModule {
             MrdTooltipModule,
             MrdDirectiveModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonModule, [{
         type: NgModule,
         args: [{
                 declarations: [MrdButtonComponent],
@@ -3759,20 +3820,20 @@ class MrdIconDatenbankService {
         }
         return null;
     }
-    /** @nocollapse */ static ɵfac = function MrdIconDatenbankService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdIconDatenbankService)(i0.ɵɵinject(MRD_ICON_DATENBANK_CONFIG), i0.ɵɵinject(MrdIconSymbolRegistryService), i0.ɵɵinject(i0.ErrorHandler), i0.ɵɵinject(i1.HttpBackend, 8)); };
+    /** @nocollapse */ static ɵfac = function MrdIconDatenbankService_Factory(t) { return new (t || MrdIconDatenbankService)(i0.ɵɵinject(MRD_ICON_DATENBANK_CONFIG), i0.ɵɵinject(MrdIconSymbolRegistryService), i0.ɵɵinject(i0.ErrorHandler), i0.ɵɵinject(i1.HttpBackend, 8)); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: MrdIconDatenbankService, factory: MrdIconDatenbankService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconDatenbankService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconDatenbankService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
             }]
-    }], () => [{ type: undefined, decorators: [{
+    }], function () { return [{ type: undefined, decorators: [{
                 type: Inject,
                 args: [MRD_ICON_DATENBANK_CONFIG]
             }] }, { type: MrdIconSymbolRegistryService }, { type: i0.ErrorHandler }, { type: i1.HttpBackend, decorators: [{
                 type: Optional
-            }] }], null); })();
+            }] }]; }, null); })();
 
 const _c0$E = ["*"];
 /**
@@ -4072,16 +4133,16 @@ class MrdIconComponent {
                 throw Error(`Invalid icon name: "${iconName}"`); // TODO: add an ngDevMode check
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdIconComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdIconComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(MRD_ICON_LOCATION), i0.ɵɵdirectiveInject(i0.ErrorHandler), i0.ɵɵdirectiveInject(MrdIconRegistryService), i0.ɵɵdirectiveInject(MrdIconSymbolRegistryService), i0.ɵɵdirectiveInject(MrdIconDatenbankService)); };
+    /** @nocollapse */ static ɵfac = function MrdIconComponent_Factory(t) { return new (t || MrdIconComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(MRD_ICON_LOCATION), i0.ɵɵdirectiveInject(i0.ErrorHandler), i0.ɵɵdirectiveInject(MrdIconRegistryService), i0.ɵɵdirectiveInject(MrdIconSymbolRegistryService), i0.ɵɵdirectiveInject(MrdIconDatenbankService)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdIconComponent, selectors: [["mrd-icon"]], hostAttrs: ["role", "img", "aria-hidden", "true"], hostVars: 6, hostBindings: function MrdIconComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("--mrd-icon-size", ctx.aktuelleGroesse)("color", !ctx.icon ? ctx.color : null);
             i0.ɵɵclassProp("mrd-icon-sized", !!ctx.aktuelleGroesse);
-        } }, inputs: { svgIcon: "svgIcon", icon: "icon", outline: [2, "outline", "outline", booleanAttribute], full: [2, "full", "full", booleanAttribute], dashed: [2, "dashed", "dashed", booleanAttribute], color: [2, "color", "color", iconColorAttribute], innerColor: [2, "innerColor", "innerColor", iconColorAttribute], outerColor: [2, "outerColor", "outerColor", iconColorAttribute], direction: "direction", size: [2, "size", "size", sizeAttribute] }, standalone: false, features: [i0.ɵɵNgOnChangesFeature], ngContentSelectors: _c0$E, decls: 1, vars: 0, template: function MrdIconComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { svgIcon: "svgIcon", icon: "icon", outline: ["outline", "outline", booleanAttribute], full: ["full", "full", booleanAttribute], dashed: ["dashed", "dashed", booleanAttribute], color: ["color", "color", iconColorAttribute], innerColor: ["innerColor", "innerColor", iconColorAttribute], outerColor: ["outerColor", "outerColor", iconColorAttribute], direction: "direction", size: ["size", "size", sizeAttribute] }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵNgOnChangesFeature], ngContentSelectors: _c0$E, decls: 1, vars: 0, template: function MrdIconComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
         } }, styles: [".mrd-icon-sized[_nghost-%COMP%]{display:inline-flex;flex-shrink:0;box-sizing:border-box;width:var(--mrd-icon-size);height:var(--mrd-icon-size);line-height:0;vertical-align:middle}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconComponent, [{
         type: Component,
         args: [{ selector: 'mrd-icon', host: {
                     'role': 'img',
@@ -4090,11 +4151,11 @@ class MrdIconComponent {
                     '[style.--mrd-icon-size]': 'aktuelleGroesse',
                     // Registry-Icons werden unveraendert eingehaengt; ueber die Textfarbe wirkt `color` auf deren `currentColor`
                     '[style.color]': '!icon ? color : null'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host(.mrd-icon-sized){display:inline-flex;flex-shrink:0;box-sizing:border-box;width:var(--mrd-icon-size);height:var(--mrd-icon-size);line-height:0;vertical-align:middle}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: undefined, decorators: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host(.mrd-icon-sized){display:inline-flex;flex-shrink:0;box-sizing:border-box;width:var(--mrd-icon-size);height:var(--mrd-icon-size);line-height:0;vertical-align:middle}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: undefined, decorators: [{
                 type: Inject,
                 args: [MRD_ICON_LOCATION]
-            }] }, { type: i0.ErrorHandler }, { type: MrdIconRegistryService }, { type: MrdIconSymbolRegistryService }, { type: MrdIconDatenbankService }], { svgIcon: [{
+            }] }, { type: i0.ErrorHandler }, { type: MrdIconRegistryService }, { type: MrdIconSymbolRegistryService }, { type: MrdIconDatenbankService }]; }, { svgIcon: [{
             type: Input
         }], icon: [{
             type: Input
@@ -4122,7 +4183,6 @@ class MrdIconComponent {
             type: Input,
             args: [{ transform: sizeAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdIconComponent, { className: "MrdIconComponent", filePath: "lib/modules/mrd-icon/components/mrd-icon.component.ts", lineNumber: 90 }); })();
 
 /**
  * Dieses Modul stellt den Mrd-Icon zur Verfügung.
@@ -4131,11 +4191,11 @@ class MrdIconComponent {
  * @class MrdIconModule
  */
 class MrdIconModule {
-    /** @nocollapse */ static ɵfac = function MrdIconModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdIconModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdIconModule_Factory(t) { return new (t || MrdIconModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdIconModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconModule, [{
         type: NgModule,
         args: [{
                 declarations: [MrdIconComponent],
@@ -4228,21 +4288,20 @@ class MrdTabComponent {
     ngOnDestroy() {
         this.zustandGeaendert.complete();
     }
-    /** @nocollapse */ static ɵfac = function MrdTabComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTabComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵfac = function MrdTabComponent_Factory(t) { return new (t || MrdTabComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.TemplateRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdTabComponent, selectors: [["", "mrdTab", ""]], viewQuery: function MrdTabComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(TemplateRef, 7);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx._implicitContent = _t.first);
-        } }, inputs: { label: [0, "mrdTab", "label"], disabled: [2, "mrdTabDisabled", "disabled", booleanAttribute], configname: [0, "mrdTabConfigname", "configname"], tooltip: [0, "mrdTabTooltip", "tooltip"], preserveContent: [2, "mrdTabPreserveContent", "preserveContent", booleanAttribute] }, standalone: false });
+        } }, inputs: { label: ["mrdTab", "label"], disabled: ["mrdTabDisabled", "disabled", booleanAttribute], configname: ["mrdTabConfigname", "configname"], tooltip: ["mrdTabTooltip", "tooltip"], preserveContent: ["mrdTabPreserveContent", "preserveContent", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabComponent, [{
         type: Directive,
         args: [{
-                selector: '[mrdTab]',
-                standalone: false
+                selector: '[mrdTab]'
             }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: i0.TemplateRef }], { _implicitContent: [{
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: i0.TemplateRef }]; }, { _implicitContent: [{
             type: ViewChild,
             args: [TemplateRef, { static: true }]
         }], label: [{
@@ -4262,8 +4321,8 @@ class MrdTabComponent {
             args: [{ alias: 'mrdTabPreserveContent', transform: booleanAttribute }]
         }] }); })();
 
-const _c0$D = (a0, a1) => ({ "transform": a0, "display": a1 });
 function MrdTabBodyComponent_ng_template_1_Template(rf, ctx) { }
+const _c0$D = function (a0, a1) { return { "transform": a0, "display": a1 }; };
 class MatTabBodyPortal {
     viewContainerRef;
     _host;
@@ -4295,19 +4354,18 @@ class MatTabBodyPortal {
         this._centeringSub.unsubscribe();
         this._leavingSub.unsubscribe();
     }
-    /** @nocollapse */ static ɵfac = function MatTabBodyPortal_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MatTabBodyPortal)(i0.ɵɵdirectiveInject(i0.ViewContainerRef), i0.ɵɵdirectiveInject(forwardRef(() => MrdTabBodyComponent))); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MatTabBodyPortal, selectors: [["", "mrdTabBodyHost", ""]], standalone: false });
+    /** @nocollapse */ static ɵfac = function MatTabBodyPortal_Factory(t) { return new (t || MatTabBodyPortal)(i0.ɵɵdirectiveInject(i0.ViewContainerRef), i0.ɵɵdirectiveInject(forwardRef(() => MrdTabBodyComponent))); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MatTabBodyPortal, selectors: [["", "mrdTabBodyHost", ""]] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MatTabBodyPortal, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MatTabBodyPortal, [{
         type: Directive,
         args: [{
-                selector: '[mrdTabBodyHost]',
-                standalone: false
+                selector: '[mrdTabBodyHost]'
             }]
-    }], () => [{ type: i0.ViewContainerRef }, { type: MrdTabBodyComponent, decorators: [{
+    }], function () { return [{ type: i0.ViewContainerRef }, { type: MrdTabBodyComponent, decorators: [{
                 type: Inject,
                 args: [forwardRef(() => MrdTabBodyComponent)]
-            }] }], null); })();
+            }] }]; }, null); })();
 class MrdTabBodyComponent {
     cdr;
     set content(value) {
@@ -4378,10 +4436,10 @@ class MrdTabBodyComponent {
     constructor(cdr) {
         this.cdr = cdr;
     }
-    /** @nocollapse */ static ɵfac = function MrdTabBodyComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTabBodyComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdTabBodyComponent_Factory(t) { return new (t || MrdTabBodyComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTabBodyComponent, selectors: [["mrd-tab-body"]], hostVars: 2, hostBindings: function MrdTabBodyComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("im-fluss", ctx.imFluss);
-        } }, inputs: { content: "content", index: "index", active: "active", preserveContent: [2, "preserveContent", "preserveContent", booleanAttribute], hoeheNachInhalt: [2, "hoeheNachInhalt", "hoeheNachInhalt", booleanAttribute], hidden: "hidden" }, outputs: { _isHidden: "_isHidden", _goingToActive: "_goingToActive" }, standalone: false, decls: 2, vars: 4, consts: [[1, "mrd-tab-content", 3, "ngStyle"], ["mrdTabBodyHost", ""]], template: function MrdTabBodyComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { content: "content", index: "index", active: "active", preserveContent: ["preserveContent", "preserveContent", booleanAttribute], hoeheNachInhalt: ["hoeheNachInhalt", "hoeheNachInhalt", booleanAttribute], hidden: "hidden" }, outputs: { _isHidden: "_isHidden", _goingToActive: "_goingToActive" }, features: [i0.ɵɵInputTransformsFeature], decls: 2, vars: 4, consts: [[1, "mrd-tab-content", 3, "ngStyle"], ["mrdTabBodyHost", ""]], template: function MrdTabBodyComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵtemplate(1, MrdTabBodyComponent_ng_template_1_Template, 0, 0, "ng-template", 1);
             i0.ɵɵelementEnd();
@@ -4389,10 +4447,10 @@ class MrdTabBodyComponent {
             i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction2(1, _c0$D, "translateX(" + ctx.translate + ")", ctx.hidden ? "none" : "block"));
         } }, dependencies: [i1$1.NgStyle, MatTabBodyPortal], styles: [".mrd-tab-content[_ngcontent-%COMP%]{display:block;position:absolute;inset:0;transition:transform 1s ease-out}.im-fluss[_nghost-%COMP%]{display:block;flex:1 1 100%;min-width:0}.im-fluss[_nghost-%COMP%]   .mrd-tab-content[_ngcontent-%COMP%]{position:relative}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabBodyComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabBodyComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-tab-body', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "\r\n<div\r\n  class=\"mrd-tab-content\"\r\n  [ngStyle]=\"{'transform': 'translateX('+translate+')', 'display': hidden ? 'none' : 'block'}\">\r\n  <ng-template mrdTabBodyHost></ng-template>\r\n</div>\r\n", styles: [".mrd-tab-content{display:block;position:absolute;inset:0;transition:transform 1s ease-out}:host(.im-fluss){display:block;flex:1 1 100%;min-width:0}:host(.im-fluss) .mrd-tab-content{position:relative}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { content: [{
+        args: [{ selector: 'mrd-tab-body', changeDetection: ChangeDetectionStrategy.OnPush, template: "\r\n<div\r\n  class=\"mrd-tab-content\"\r\n  [ngStyle]=\"{'transform': 'translateX('+translate+')', 'display': hidden ? 'none' : 'block'}\">\r\n  <ng-template mrdTabBodyHost></ng-template>\r\n</div>\r\n", styles: [".mrd-tab-content{display:block;position:absolute;inset:0;transition:transform 1s ease-out}:host(.im-fluss){display:block;flex:1 1 100%;min-width:0}:host(.im-fluss) .mrd-tab-content{position:relative}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { content: [{
             type: Input,
             args: ['content']
         }], index: [{
@@ -4415,53 +4473,53 @@ class MrdTabBodyComponent {
         }], hidden: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdTabBodyComponent, { className: "MrdTabBodyComponent", filePath: "lib/modules/mrd-tabs/components/mrd-tab-body/mrd-tab-body.component.ts", lineNumber: 52 }); })();
 
 const _c0$C = ["mrdTabHeader"];
-const _c1$n = a0 => ({ "height": a0 });
-const _c2$c = (a0, a1, a2, a3) => ({ "tab-active": a0, "tab-disabled": a1, "tabs-rounded": a2, "fit-labels": a3 });
+const _c1$n = function (a0, a1, a2, a3) { return { "tab-active": a0, "tab-disabled": a1, "tabs-rounded": a2, "fit-labels": a3 }; };
 function MrdTabGroupComponent_div_0_div_1_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "div", 7, 0);
-    i0.ɵɵlistener("click", function MrdTabGroupComponent_div_0_div_1_Template_div_click_0_listener() { const tab_r2 = i0.ɵɵrestoreView(_r1).$implicit; const ctx_r2 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r2.tabGeklickt(tab_r2)); });
+    const _r7 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "div", 6, 7);
+    i0.ɵɵlistener("click", function MrdTabGroupComponent_div_0_div_1_Template_div_click_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r7); const tab_r4 = restoredCtx.$implicit; const ctx_r6 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r6.tabGeklickt(tab_r4)); });
     i0.ɵɵtext(2);
     i0.ɵɵelement(3, "div", 8);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const tab_r2 = ctx.$implicit;
+    const tab_r4 = ctx.$implicit;
     const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵproperty("mrdToolTip", tab_r2.tooltip)("ngClass", i0.ɵɵpureFunction4(6, _c2$c, tab_r2.active, tab_r2.disabled, ctx_r2.rounded, ctx_r2.labelsFit));
-    i0.ɵɵattribute("aria-selected", !!tab_r2.active)("aria-disabled", tab_r2.disabled)("configname", tab_r2.configname || null);
+    i0.ɵɵproperty("mrdToolTip", tab_r4.tooltip)("ngClass", i0.ɵɵpureFunction4(6, _c1$n, tab_r4.active, tab_r4.disabled, ctx_r2.rounded, ctx_r2.labelsFit));
+    i0.ɵɵattribute("aria-selected", !!tab_r4.active)("aria-disabled", tab_r4.disabled)("configname", tab_r4.configname || null);
     i0.ɵɵadvance(2);
-    i0.ɵɵtextInterpolate1(" ", tab_r2.label, " ");
+    i0.ɵɵtextInterpolate1(" ", tab_r4.label, " ");
 } }
 function MrdTabGroupComponent_div_0_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "div", 9);
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵstyleProp("left", ctx_r2.tabUnderlineLeft, "px")("width", ctx_r2.tabUnderlineWidth, "px");
+    const ctx_r3 = i0.ɵɵnextContext(2);
+    i0.ɵɵstyleProp("left", ctx_r3.tabUnderlineLeft, "px")("width", ctx_r3.tabUnderlineWidth, "px");
 } }
+const _c2$c = function (a0) { return { "height": a0 }; };
 function MrdTabGroupComponent_div_0_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 4);
-    i0.ɵɵtemplate(1, MrdTabGroupComponent_div_0_div_1_Template, 4, 11, "div", 5)(2, MrdTabGroupComponent_div_0_div_2_Template, 1, 4, "div", 6);
+    i0.ɵɵelementStart(0, "div", 3);
+    i0.ɵɵtemplate(1, MrdTabGroupComponent_div_0_div_1_Template, 4, 11, "div", 4);
+    i0.ɵɵtemplate(2, MrdTabGroupComponent_div_0_div_2_Template, 1, 4, "div", 5);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(3, _c1$n, ctx_r2.headerHeight + "px"));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r2.tabs);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r2.indicator);
+    const ctx_r0 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(3, _c2$c, ctx_r0.headerHeight + "px"));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r0.tabs);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r0.indicator);
 } }
 function MrdTabGroupComponent_ng_container_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵelement(1, "mrd-tab-body", 10);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const tab_r4 = ctx.$implicit;
-    const ctx_r2 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("content", tab_r4.content)("active", tab_r4.active)("index", tab_r4.index)("preserveContent", tab_r4.preserveContent)("hoeheNachInhalt", ctx_r2.hoeheNachInhalt);
+    const tab_r8 = ctx.$implicit;
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("content", tab_r8.content)("active", tab_r8.active)("index", tab_r8.index)("preserveContent", tab_r8.preserveContent)("hoeheNachInhalt", ctx_r1.hoeheNachInhalt);
 } }
 class MrdTabGroupComponent extends BaseObject {
     cdr;
@@ -4669,35 +4727,36 @@ class MrdTabGroupComponent extends BaseObject {
         }
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdTabGroupComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTabGroupComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i1$3.Router), i0.ɵɵdirectiveInject(i1$3.ActivatedRoute)); };
+    /** @nocollapse */ static ɵfac = function MrdTabGroupComponent_Factory(t) { return new (t || MrdTabGroupComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i1$3.Router), i0.ɵɵdirectiveInject(i1$3.ActivatedRoute)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTabGroupComponent, selectors: [["mrd-tab-group"]], contentQueries: function MrdTabGroupComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdTabComponent, 4);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.tabs = _t);
         } }, viewQuery: function MrdTabGroupComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(MrdTabBodyComponent, 5)(_c0$C, 5);
+            i0.ɵɵviewQuery(MrdTabBodyComponent, 5);
+            i0.ɵɵviewQuery(_c0$C, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.tabBodys = _t);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.tabHeader = _t);
         } }, hostVars: 2, hostBindings: function MrdTabGroupComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("hoehe-nach-inhalt", ctx.hoeheNachInhalt);
-        } }, inputs: { rounded: [2, "rounded", "rounded", booleanAttribute], labelsFit: [2, "labelsFit", "labelsFit", booleanAttribute], noHeader: [2, "noHeader", "noHeader", booleanAttribute], indicator: [2, "indicator", "indicator", booleanAttribute], hoeheNachInhalt: [2, "hoeheNachInhalt", "hoeheNachInhalt", booleanAttribute], queryParameterActive: "queryParameterActive", headerHeight: "headerHeight", selectedIndex: "selectedIndex", changeTab: "changeTab", canChangeTab: "canChangeTab" }, outputs: { selectedTabChanged: "selectedTabChanged", selectedTabIndexChanged: "selectedTabIndexChanged", selectedIndexChange: "selectedIndexChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], decls: 3, vars: 2, consts: [["mrdTabHeader", ""], ["class", "mrd-tab-group-tabs-container", "role", "tablist", 3, "ngStyle", 4, "ngIf"], [1, "mrd-tab-group-content-container"], [4, "ngFor", "ngForOf"], ["role", "tablist", 1, "mrd-tab-group-tabs-container", 3, "ngStyle"], ["class", "mrd-tab-group-tab", "role", "tab", 3, "mrdToolTip", "ngClass", "click", 4, "ngFor", "ngForOf"], ["class", "mrd-tab-underline", 3, "left", "width", 4, "ngIf"], ["role", "tab", 1, "mrd-tab-group-tab", 3, "click", "mrdToolTip", "ngClass"], [1, "mrd-tab-group-tab-indicator"], [1, "mrd-tab-underline"], [3, "content", "active", "index", "preserveContent", "hoeheNachInhalt"]], template: function MrdTabGroupComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵtemplate(0, MrdTabGroupComponent_div_0_Template, 3, 5, "div", 1);
-            i0.ɵɵelementStart(1, "div", 2);
-            i0.ɵɵtemplate(2, MrdTabGroupComponent_ng_container_2_Template, 2, 5, "ng-container", 3);
+        } }, inputs: { rounded: ["rounded", "rounded", booleanAttribute], labelsFit: ["labelsFit", "labelsFit", booleanAttribute], noHeader: ["noHeader", "noHeader", booleanAttribute], indicator: ["indicator", "indicator", booleanAttribute], hoeheNachInhalt: ["hoeheNachInhalt", "hoeheNachInhalt", booleanAttribute], queryParameterActive: "queryParameterActive", headerHeight: "headerHeight", selectedIndex: "selectedIndex", changeTab: "changeTab", canChangeTab: "canChangeTab" }, outputs: { selectedTabChanged: "selectedTabChanged", selectedTabIndexChanged: "selectedTabIndexChanged", selectedIndexChange: "selectedIndexChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], decls: 3, vars: 2, consts: [["class", "mrd-tab-group-tabs-container", "role", "tablist", 3, "ngStyle", 4, "ngIf"], [1, "mrd-tab-group-content-container"], [4, "ngFor", "ngForOf"], ["role", "tablist", 1, "mrd-tab-group-tabs-container", 3, "ngStyle"], ["class", "mrd-tab-group-tab", "role", "tab", 3, "mrdToolTip", "ngClass", "click", 4, "ngFor", "ngForOf"], ["class", "mrd-tab-underline", 3, "left", "width", 4, "ngIf"], ["role", "tab", 1, "mrd-tab-group-tab", 3, "mrdToolTip", "ngClass", "click"], ["mrdTabHeader", ""], [1, "mrd-tab-group-tab-indicator"], [1, "mrd-tab-underline"], [3, "content", "active", "index", "preserveContent", "hoeheNachInhalt"]], template: function MrdTabGroupComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵtemplate(0, MrdTabGroupComponent_div_0_Template, 3, 5, "div", 0);
+            i0.ɵɵelementStart(1, "div", 1);
+            i0.ɵɵtemplate(2, MrdTabGroupComponent_ng_container_2_Template, 2, 5, "ng-container", 2);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
             i0.ɵɵproperty("ngIf", !ctx.noHeader);
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngForOf", ctx.tabs);
-        } }, dependencies: [i1$1.NgClass, i1$1.NgForOf, i1$1.NgIf, i1$1.NgStyle, ToolTipRendererDirective, MrdTabBodyComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}.hoehe-nach-inhalt[_nghost-%COMP%]{flex:0 0 auto;max-height:none}.hoehe-nach-inhalt[_nghost-%COMP%]   .mrd-tab-group-content-container[_ngcontent-%COMP%]{flex:0 0 auto;overflow:clip}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]{flex-shrink:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid lightgrey;background-color:#e5e5e5;position:relative;overflow-x:auto;scrollbar-width:none}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-underline[_ngcontent-%COMP%]{position:absolute;bottom:0;height:2px;background-color:var(--mrd-tab-indicator-farbe, blue);transition:left .3s,width .3s}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]{display:flex;flex:1 1 100%;flex-direction:column;align-items:center;justify-content:center;min-width:fit-content;height:100%;padding:12px 32px;position:relative;color:gray;font-weight:700;background-color:#f0f0f0;border:1px solid #d2d2d2}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.fit-labels[_ngcontent-%COMP%]{max-width:fit-content}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tabs-rounded[_ngcontent-%COMP%], .mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tabs-rounded[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]{border-top-right-radius:24px;border-top-left-radius:24px}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-disabled[_ngcontent-%COMP%]{opacity:.5;cursor:default}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-disabled[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:hover{background-color:transparent}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-active[_ngcontent-%COMP%]{background-color:#68b022;color:#fff;border-color:#68b022}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-active[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:hover{background-color:#000;opacity:.1}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]{position:absolute;inset:0}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:active{pointer-events:none}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:hover{background-color:#68b022;opacity:.2}.mrd-tab-group-content-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, i1$1.NgForOf, i1$1.NgIf, i1$1.NgStyle, ToolTipRendererDirective, MrdTabBodyComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}.hoehe-nach-inhalt[_nghost-%COMP%]{flex:0 0 auto;max-height:none}.hoehe-nach-inhalt[_nghost-%COMP%]   .mrd-tab-group-content-container[_ngcontent-%COMP%]{flex:0 0 auto;overflow:clip}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]{flex-shrink:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid lightgrey;background-color:#e5e5e5;position:relative;overflow-x:auto;scrollbar-width:none}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-underline[_ngcontent-%COMP%]{position:absolute;bottom:0;height:2px;background-color:var(--mrd-tab-indicator-farbe, blue);transition:left .3s,width .3s}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]{display:flex;flex:1 1 100%;flex-direction:column;align-items:center;justify-content:center;min-width:-moz-fit-content;min-width:fit-content;height:100%;padding:12px 32px;position:relative;color:gray;font-weight:700;background-color:#f0f0f0;border:1px solid #d2d2d2}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.fit-labels[_ngcontent-%COMP%]{max-width:-moz-fit-content;max-width:fit-content}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tabs-rounded[_ngcontent-%COMP%], .mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tabs-rounded[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]{border-top-right-radius:24px;border-top-left-radius:24px}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-disabled[_ngcontent-%COMP%]{opacity:.5;cursor:default}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-disabled[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:hover{background-color:transparent}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-active[_ngcontent-%COMP%]{background-color:#68b022;color:#fff;border-color:#68b022}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab.tab-active[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:hover{background-color:#000;opacity:.1}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]{position:absolute;inset:0}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:active{pointer-events:none}.mrd-tab-group-tabs-container[_ngcontent-%COMP%]   .mrd-tab-group-tab[_ngcontent-%COMP%]   .mrd-tab-group-tab-indicator[_ngcontent-%COMP%]:hover{background-color:#68b022;opacity:.2}.mrd-tab-group-content-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabGroupComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabGroupComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-tab-group', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-tab-group-tabs-container\" [ngStyle]=\"{'height': headerHeight+'px'}\" *ngIf=\"!noHeader\" role=\"tablist\">\n  <div class=\"mrd-tab-group-tab\" #mrdTabHeader *ngFor=\"let tab of tabs\"\n    role=\"tab\" [attr.aria-selected]=\"!!tab.active\" [attr.aria-disabled]=\"tab.disabled\" [attr.configname]=\"tab.configname || null\" [mrdToolTip]=\"tab.tooltip\"\n    [ngClass]=\"{'tab-active': tab.active, 'tab-disabled': tab.disabled, 'tabs-rounded': rounded, 'fit-labels': labelsFit}\" (click)=\"tabGeklickt(tab)\">\n    {{tab.label}}\n    <div class=\"mrd-tab-group-tab-indicator\"></div>\n  </div>\n  <div class=\"mrd-tab-underline\" *ngIf=\"indicator\" [style.left.px]=\"tabUnderlineLeft\" [style.width.px]=\"tabUnderlineWidth\"></div>\n</div>\n<div class=\"mrd-tab-group-content-container\">\n  <!-- <ng-content></ng-content> -->\n  <ng-container *ngFor=\"let tab of tabs\">\n    <mrd-tab-body\n      [content]=\"tab.content\"\n      [active]=\"tab.active\"\n      [index]=\"tab.index\"\n      [preserveContent]=\"tab.preserveContent\"\n      [hoeheNachInhalt]=\"hoeheNachInhalt\"\n    >\n\n    </mrd-tab-body>\n  </ng-container>\n</div>\n", styles: [":host{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}:host(.hoehe-nach-inhalt){flex:0 0 auto;max-height:none}:host(.hoehe-nach-inhalt) .mrd-tab-group-content-container{flex:0 0 auto;overflow:clip}.mrd-tab-group-tabs-container{flex-shrink:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid lightgrey;background-color:#e5e5e5;position:relative;overflow-x:auto;scrollbar-width:none}.mrd-tab-group-tabs-container .mrd-tab-underline{position:absolute;bottom:0;height:2px;background-color:var(--mrd-tab-indicator-farbe, blue);transition:left .3s,width .3s}.mrd-tab-group-tabs-container .mrd-tab-group-tab{display:flex;flex:1 1 100%;flex-direction:column;align-items:center;justify-content:center;min-width:fit-content;height:100%;padding:12px 32px;position:relative;color:gray;font-weight:700;background-color:#f0f0f0;border:1px solid #d2d2d2}.mrd-tab-group-tabs-container .mrd-tab-group-tab.fit-labels{max-width:fit-content}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tabs-rounded,.mrd-tab-group-tabs-container .mrd-tab-group-tab.tabs-rounded .mrd-tab-group-tab-indicator{border-top-right-radius:24px;border-top-left-radius:24px}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-disabled{opacity:.5;cursor:default}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-disabled .mrd-tab-group-tab-indicator:hover{background-color:transparent}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-active{background-color:#68b022;color:#fff;border-color:#68b022}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-active .mrd-tab-group-tab-indicator:hover{background-color:#000;opacity:.1}.mrd-tab-group-tabs-container .mrd-tab-group-tab .mrd-tab-group-tab-indicator{position:absolute;inset:0}.mrd-tab-group-tabs-container .mrd-tab-group-tab .mrd-tab-group-tab-indicator:active{pointer-events:none}.mrd-tab-group-tabs-container .mrd-tab-group-tab .mrd-tab-group-tab-indicator:hover{background-color:#68b022;opacity:.2}.mrd-tab-group-content-container{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: i1$3.Router }, { type: i1$3.ActivatedRoute }], { tabs: [{
+        args: [{ selector: 'mrd-tab-group', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-tab-group-tabs-container\" [ngStyle]=\"{'height': headerHeight+'px'}\" *ngIf=\"!noHeader\" role=\"tablist\">\n  <div class=\"mrd-tab-group-tab\" #mrdTabHeader *ngFor=\"let tab of tabs\"\n    role=\"tab\" [attr.aria-selected]=\"!!tab.active\" [attr.aria-disabled]=\"tab.disabled\" [attr.configname]=\"tab.configname || null\" [mrdToolTip]=\"tab.tooltip\"\n    [ngClass]=\"{'tab-active': tab.active, 'tab-disabled': tab.disabled, 'tabs-rounded': rounded, 'fit-labels': labelsFit}\" (click)=\"tabGeklickt(tab)\">\n    {{tab.label}}\n    <div class=\"mrd-tab-group-tab-indicator\"></div>\n  </div>\n  <div class=\"mrd-tab-underline\" *ngIf=\"indicator\" [style.left.px]=\"tabUnderlineLeft\" [style.width.px]=\"tabUnderlineWidth\"></div>\n</div>\n<div class=\"mrd-tab-group-content-container\">\n  <!-- <ng-content></ng-content> -->\n  <ng-container *ngFor=\"let tab of tabs\">\n    <mrd-tab-body\n      [content]=\"tab.content\"\n      [active]=\"tab.active\"\n      [index]=\"tab.index\"\n      [preserveContent]=\"tab.preserveContent\"\n      [hoeheNachInhalt]=\"hoeheNachInhalt\"\n    >\n\n    </mrd-tab-body>\n  </ng-container>\n</div>\n", styles: [":host{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}:host(.hoehe-nach-inhalt){flex:0 0 auto;max-height:none}:host(.hoehe-nach-inhalt) .mrd-tab-group-content-container{flex:0 0 auto;overflow:clip}.mrd-tab-group-tabs-container{flex-shrink:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid lightgrey;background-color:#e5e5e5;position:relative;overflow-x:auto;scrollbar-width:none}.mrd-tab-group-tabs-container .mrd-tab-underline{position:absolute;bottom:0;height:2px;background-color:var(--mrd-tab-indicator-farbe, blue);transition:left .3s,width .3s}.mrd-tab-group-tabs-container .mrd-tab-group-tab{display:flex;flex:1 1 100%;flex-direction:column;align-items:center;justify-content:center;min-width:-moz-fit-content;min-width:fit-content;height:100%;padding:12px 32px;position:relative;color:gray;font-weight:700;background-color:#f0f0f0;border:1px solid #d2d2d2}.mrd-tab-group-tabs-container .mrd-tab-group-tab.fit-labels{max-width:-moz-fit-content;max-width:fit-content}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tabs-rounded,.mrd-tab-group-tabs-container .mrd-tab-group-tab.tabs-rounded .mrd-tab-group-tab-indicator{border-top-right-radius:24px;border-top-left-radius:24px}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-disabled{opacity:.5;cursor:default}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-disabled .mrd-tab-group-tab-indicator:hover{background-color:transparent}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-active{background-color:#68b022;color:#fff;border-color:#68b022}.mrd-tab-group-tabs-container .mrd-tab-group-tab.tab-active .mrd-tab-group-tab-indicator:hover{background-color:#000;opacity:.1}.mrd-tab-group-tabs-container .mrd-tab-group-tab .mrd-tab-group-tab-indicator{position:absolute;inset:0}.mrd-tab-group-tabs-container .mrd-tab-group-tab .mrd-tab-group-tab-indicator:active{pointer-events:none}.mrd-tab-group-tabs-container .mrd-tab-group-tab .mrd-tab-group-tab-indicator:hover{background-color:#68b022;opacity:.2}.mrd-tab-group-content-container{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: i1$3.Router }, { type: i1$3.ActivatedRoute }]; }, { tabs: [{
             type: ContentChildren,
             args: [MrdTabComponent]
         }], tabBodys: [{
@@ -4741,15 +4800,14 @@ class MrdTabGroupComponent extends BaseObject {
         }], selectedIndexChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdTabGroupComponent, { className: "MrdTabGroupComponent", filePath: "lib/modules/mrd-tabs/components/mrd-tab-group/mrd-tab-group.component.ts", lineNumber: 18 }); })();
 
 class MrdTabsModule {
-    /** @nocollapse */ static ɵfac = function MrdTabsModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTabsModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdTabsModule_Factory(t) { return new (t || MrdTabsModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdTabsModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdTooltipModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabsModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTabsModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -4777,8 +4835,8 @@ class MrdTabsModule {
         MrdTabComponent,
         MrdTabBodyComponent] }); })();
 
-const _c0$B = (a0, a1, a2) => ({ "selected": a0, "main": a1, "back": a2 });
-const _c1$m = (a0, a1) => ({ "selected": a0, "over": a1 });
+const _c0$B = function (a0, a1, a2) { return { "selected": a0, "main": a1, "back": a2 }; };
+const _c1$m = function (a0, a1) { return { "selected": a0, "over": a1 }; };
 /**
  * Komponente für die Darstellung von Geo-Icons (Schlagzeichnungen).
  *
@@ -5045,8 +5103,8 @@ class MrdGeoIconComponent {
         var y = (h / 2) - (w * mercN / (2 * Math.PI));
         return [x, y];
     }
-    /** @nocollapse */ static ɵfac = function MrdGeoIconComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdGeoIconComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdGeoIconComponent, selectors: [["mrd-geo-icon"]], inputs: { width: [2, "width", "width", (value) => sizeAttribute(value, MrdGeoIconComponent._config.width)], height: [2, "height", "height", (value) => sizeAttribute(value, MrdGeoIconComponent._config.height)], margin: [2, "margin", "margin", (value) => sizeAttribute(value, MrdGeoIconComponent._config.margin)], transitionTime: [2, "transitionTime", "transitionTime", (value) => timeAttribute(value, MrdGeoIconComponent._config.transitionTime)], mainColor: [2, "mainColor", "mainColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.mainColor)], mainSelectedColor: [2, "mainSelectedColor", "mainSelectedColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.mainSelectedColor)], mainOpacity: [2, "mainOpacity", "mainOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.mainOpacity)], mainSelectedOpacity: [2, "mainSelectedOpacity", "mainSelectedOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.mainSelectedOpacity)], overlayColor: [2, "overlayColor", "overlayColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.overlayColor)], overlaySelectedColor: [2, "overlaySelectedColor", "overlaySelectedColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.overlaySelectedColor)], overlayOpacity: [2, "overlayOpacity", "overlayOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.overlayOpacity)], overlaySelectedOpacity: [2, "overlaySelectedOpacity", "overlaySelectedOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.overlaySelectedOpacity)], backColor: [2, "backColor", "backColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.backColor)], backSelectedColor: [2, "backSelectedColor", "backSelectedColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.backSelectedColor)], backOpacity: [2, "backOpacity", "backOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.backOpacity)], backSelectedOpacity: [2, "backSelectedOpacity", "backSelectedOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.backSelectedOpacity)], isSelected: [2, "isSelected", "isSelected", booleanAttribute], baseData: "baseData", overlayData: "overlayData" }, standalone: false, decls: 4, vars: 44, consts: [[1, "geoicon"], [3, "ngClass"]], template: function MrdGeoIconComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdGeoIconComponent_Factory(t) { return new (t || MrdGeoIconComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdGeoIconComponent, selectors: [["mrd-geo-icon"]], inputs: { width: ["width", "width", (value) => sizeAttribute(value, MrdGeoIconComponent._config.width)], height: ["height", "height", (value) => sizeAttribute(value, MrdGeoIconComponent._config.height)], margin: ["margin", "margin", (value) => sizeAttribute(value, MrdGeoIconComponent._config.margin)], transitionTime: ["transitionTime", "transitionTime", (value) => timeAttribute(value, MrdGeoIconComponent._config.transitionTime)], mainColor: ["mainColor", "mainColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.mainColor)], mainSelectedColor: ["mainSelectedColor", "mainSelectedColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.mainSelectedColor)], mainOpacity: ["mainOpacity", "mainOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.mainOpacity)], mainSelectedOpacity: ["mainSelectedOpacity", "mainSelectedOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.mainSelectedOpacity)], overlayColor: ["overlayColor", "overlayColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.overlayColor)], overlaySelectedColor: ["overlaySelectedColor", "overlaySelectedColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.overlaySelectedColor)], overlayOpacity: ["overlayOpacity", "overlayOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.overlayOpacity)], overlaySelectedOpacity: ["overlaySelectedOpacity", "overlaySelectedOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.overlaySelectedOpacity)], backColor: ["backColor", "backColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.backColor)], backSelectedColor: ["backSelectedColor", "backSelectedColor", (value) => colorAttribute(value, MrdGeoIconComponent._config.backSelectedColor)], backOpacity: ["backOpacity", "backOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.backOpacity)], backSelectedOpacity: ["backSelectedOpacity", "backSelectedOpacity", (value) => numberAttribute(value, MrdGeoIconComponent._config.backSelectedOpacity)], isSelected: ["isSelected", "isSelected", booleanAttribute], baseData: "baseData", overlayData: "overlayData" }, features: [i0.ɵɵInputTransformsFeature], decls: 4, vars: 44, consts: [[1, "geoicon"], [3, "ngClass"]], template: function MrdGeoIconComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵnamespaceSVG();
             i0.ɵɵelementStart(0, "svg", 0)(1, "g");
             i0.ɵɵelement(2, "path", 1)(3, "path", 1);
@@ -5057,14 +5115,14 @@ class MrdGeoIconComponent {
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction3(37, _c0$B, ctx.isSelected, !ctx.hasOverlay, ctx.hasOverlay));
             i0.ɵɵattribute("d", ctx.base);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction2(41, _c1$m, ctx.isSelected, ctx.hasOverlay));
             i0.ɵɵattribute("d", ctx.overlay);
         } }, dependencies: [i1$1.NgClass], styles: [".geoicon[_ngcontent-%COMP%]{width:var(--width);height:var(--height);margin:var(--margin)}.geoicon[_ngcontent-%COMP%]   .main[_ngcontent-%COMP%]{opacity:var(--mainOpacity);fill:var(--mainColor);transition:fill var(--transitionTime),opacity var(--transitionTime)}.geoicon[_ngcontent-%COMP%]   .main.selected[_ngcontent-%COMP%]{opacity:var(--mainSelectedOpacity);fill:var(--mainSelectedColor)}.geoicon[_ngcontent-%COMP%]   .back[_ngcontent-%COMP%]{opacity:var(--backOpacity);fill:var(--backColor);transition:fill var(--transitionTime)}.geoicon[_ngcontent-%COMP%]   .back.selected[_ngcontent-%COMP%]{opacity:var(--backSelectedOpacity);fill:var(--backSelectedColor)}.geoicon[_ngcontent-%COMP%]   .over[_ngcontent-%COMP%]{opacity:var(--overOpacity);fill:var(--overColor);transition:fill var(--transitionTime)}.geoicon[_ngcontent-%COMP%]   .over.selected[_ngcontent-%COMP%]{opacity:var(--overSelectedOpacity);fill:var(--overSelectedColor)}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdGeoIconComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdGeoIconComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-geo-icon', standalone: false, template: "<svg class=\"geoicon\" [attr.viewBox]=\"viewBox\"\r\n  [style.--width]=\"width\"\r\n  [style.--height]=\"height\"\r\n  [style.--margin]=\"margin\"\r\n  [style.--transitionTime]=\"transitionTime\"\r\n  [style.--mainColor]=\"mainColor\"\r\n  [style.--mainSelectedColor]=\"mainSelectedColor\"\r\n  [style.--backColor]=\"backColor\"\r\n  [style.--backSelectedColor]=\"backSelectedColor\"\r\n  [style.--overColor]=\"overlayColor\"\r\n  [style.--overSelectedColor]=\"overlaySelectedColor\"\r\n  [style.--mainOpacity]=\"mainOpacity\"\r\n  [style.--mainSelectedOpacity]=\"mainSelectedOpacity\"\r\n  [style.--backOpacity]=\"backOpacity\"\r\n  [style.--backSelectedOpacity]=\"backSelectedOpacity\"\r\n  [style.--overOpacity]=\"overlayOpacity\"\r\n  [style.--overSelectedOpacity]=\"overlaySelectedOpacity\"\r\n  >\r\n  <g>\r\n    <path [attr.d]=\"base\" [ngClass]=\"{'selected': isSelected, 'main': !hasOverlay, 'back':hasOverlay}\" ></path>\r\n    <path [attr.d]=\"overlay\" [ngClass]=\"{'selected': isSelected, 'over': hasOverlay}\"></path>\r\n  </g>\r\n</svg>\r\n", styles: [".geoicon{width:var(--width);height:var(--height);margin:var(--margin)}.geoicon .main{opacity:var(--mainOpacity);fill:var(--mainColor);transition:fill var(--transitionTime),opacity var(--transitionTime)}.geoicon .main.selected{opacity:var(--mainSelectedOpacity);fill:var(--mainSelectedColor)}.geoicon .back{opacity:var(--backOpacity);fill:var(--backColor);transition:fill var(--transitionTime)}.geoicon .back.selected{opacity:var(--backSelectedOpacity);fill:var(--backSelectedColor)}.geoicon .over{opacity:var(--overOpacity);fill:var(--overColor);transition:fill var(--transitionTime)}.geoicon .over.selected{opacity:var(--overSelectedOpacity);fill:var(--overSelectedColor)}\n"] }]
+        args: [{ selector: 'mrd-geo-icon', template: "<svg class=\"geoicon\" [attr.viewBox]=\"viewBox\"\r\n  [style.--width]=\"width\"\r\n  [style.--height]=\"height\"\r\n  [style.--margin]=\"margin\"\r\n  [style.--transitionTime]=\"transitionTime\"\r\n  [style.--mainColor]=\"mainColor\"\r\n  [style.--mainSelectedColor]=\"mainSelectedColor\"\r\n  [style.--backColor]=\"backColor\"\r\n  [style.--backSelectedColor]=\"backSelectedColor\"\r\n  [style.--overColor]=\"overlayColor\"\r\n  [style.--overSelectedColor]=\"overlaySelectedColor\"\r\n  [style.--mainOpacity]=\"mainOpacity\"\r\n  [style.--mainSelectedOpacity]=\"mainSelectedOpacity\"\r\n  [style.--backOpacity]=\"backOpacity\"\r\n  [style.--backSelectedOpacity]=\"backSelectedOpacity\"\r\n  [style.--overOpacity]=\"overlayOpacity\"\r\n  [style.--overSelectedOpacity]=\"overlaySelectedOpacity\"\r\n  >\r\n  <g>\r\n    <path [attr.d]=\"base\" [ngClass]=\"{'selected': isSelected, 'main': !hasOverlay, 'back':hasOverlay}\" ></path>\r\n    <path [attr.d]=\"overlay\" [ngClass]=\"{'selected': isSelected, 'over': hasOverlay}\"></path>\r\n  </g>\r\n</svg>\r\n", styles: [".geoicon{width:var(--width);height:var(--height);margin:var(--margin)}.geoicon .main{opacity:var(--mainOpacity);fill:var(--mainColor);transition:fill var(--transitionTime),opacity var(--transitionTime)}.geoicon .main.selected{opacity:var(--mainSelectedOpacity);fill:var(--mainSelectedColor)}.geoicon .back{opacity:var(--backOpacity);fill:var(--backColor);transition:fill var(--transitionTime)}.geoicon .back.selected{opacity:var(--backSelectedOpacity);fill:var(--backSelectedColor)}.geoicon .over{opacity:var(--overOpacity);fill:var(--overColor);transition:fill var(--transitionTime)}.geoicon .over.selected{opacity:var(--overSelectedOpacity);fill:var(--overSelectedColor)}\n"] }]
     }], null, { width: [{
             type: Input,
             args: [{ transform: (value) => sizeAttribute(value, MrdGeoIconComponent._config.width) }]
@@ -5121,14 +5179,13 @@ class MrdGeoIconComponent {
         }], overlayData: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdGeoIconComponent, { className: "MrdGeoIconComponent", filePath: "lib/modules/mrd-geo-icon/components/mrd-geo-icon/mrd-geo-icon.component.ts", lineNumber: 19 }); })();
 
 class MrdGeoIconModule {
-    /** @nocollapse */ static ɵfac = function MrdGeoIconModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdGeoIconModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdGeoIconModule_Factory(t) { return new (t || MrdGeoIconModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdGeoIconModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdGeoIconModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdGeoIconModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -5245,15 +5302,15 @@ class FlyOutService {
             this.overlayMap.delete(id);
         }
     }
-    /** @nocollapse */ static ɵfac = function FlyOutService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || FlyOutService)(i0.ɵɵinject(i1$2.Overlay), i0.ɵɵinject(i0.Injector)); };
+    /** @nocollapse */ static ɵfac = function FlyOutService_Factory(t) { return new (t || FlyOutService)(i0.ɵɵinject(i1$2.Overlay), i0.ɵɵinject(i0.Injector)); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: FlyOutService, factory: FlyOutService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(FlyOutService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(FlyOutService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
             }]
-    }], () => [{ type: i1$2.Overlay }, { type: i0.Injector }], null); })();
+    }], function () { return [{ type: i1$2.Overlay }, { type: i0.Injector }]; }, null); })();
 /**
  * Der Service, um Daten an ein FlyOut zu übergeben.
  *
@@ -5261,10 +5318,10 @@ class FlyOutService {
  */
 class FlyOutData {
     data = {};
-    /** @nocollapse */ static ɵfac = function FlyOutData_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || FlyOutData)(); };
+    /** @nocollapse */ static ɵfac = function FlyOutData_Factory(t) { return new (t || FlyOutData)(); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: FlyOutData, factory: FlyOutData.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(FlyOutData, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(FlyOutData, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
@@ -5273,17 +5330,17 @@ class FlyOutData {
 
 const _c0$A = ["container"];
 const _c1$l = ["content"];
-const _c2$b = a0 => ({ "open": a0 });
-const _c3$8 = (a0, a1, a2, a3, a4, a5) => ({ "open": a0, "centered": a1, "topDown": a2, "bottomUp": a3, "leftRight": a4, "rightLeft": a5 });
 function MrdFlyOutComponent_mrd_button_5_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r4 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-button", 7);
-    i0.ɵɵlistener("click", function MrdFlyOutComponent_mrd_button_5_Template_mrd_button_click_0_listener() { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.close()); });
+    i0.ɵɵlistener("click", function MrdFlyOutComponent_mrd_button_5_Template_mrd_button_click_0_listener() { i0.ɵɵrestoreView(_r4); const ctx_r3 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r3.close()); });
     i0.ɵɵnamespaceSVG();
     i0.ɵɵelementStart(1, "svg", 8);
     i0.ɵɵelement(2, "path", 9)(3, "path", 10);
     i0.ɵɵelementEnd()();
 } }
+const _c2$b = function (a0) { return { "open": a0 }; };
+const _c3$8 = function (a0, a1, a2, a3, a4, a5) { return { "open": a0, "centered": a1, "topDown": a2, "bottomUp": a3, "leftRight": a4, "rightLeft": a5 }; };
 /**
  * Diese Komponente stellt ein FlyOut dar, das von oben nach unten, von unten nach oben, von links nach rechts oder von rechts nach links einfliegt.
  *
@@ -5591,43 +5648,43 @@ class MrdFlyOutComponent extends BaseObject {
     get containerWidth() {
         return this.container?.nativeElement.offsetWidth + 'px';
     }
-    /** @nocollapse */ static ɵfac = function MrdFlyOutComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdFlyOutComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(FlyOutService)); };
+    /** @nocollapse */ static ɵfac = function MrdFlyOutComponent_Factory(t) { return new (t || MrdFlyOutComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(FlyOutService)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdFlyOutComponent, selectors: [["mrd-fly-out"]], viewQuery: function MrdFlyOutComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(_c0$A, 5)(_c1$l, 7, ViewContainerRef);
+            i0.ɵɵviewQuery(_c0$A, 5);
+            i0.ɵɵviewQuery(_c1$l, 7, ViewContainerRef);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.container = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.content = _t.first);
-        } }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], decls: 8, vars: 32, consts: [["container", ""], ["content", ""], [1, "backdrop", 3, "click", "ngClass"], [1, "mrd-fly-out"], [1, "mrd-fly-out__container", 3, "ngClass"], [1, "mrd-fly-out__content"], ["icon-button", "", "iconSize", "2em", "class", "mrd-fly-out__close", 3, "click", 4, "ngIf"], ["icon-button", "", "iconSize", "2em", 1, "mrd-fly-out__close", 3, "click"], ["mrd-icon", "", "width", "48", "height", "48", "viewBox", "0 0 48 48", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M43.1253 20.1956C42.3728 16.4129 40.5155 12.9384 37.7883 10.2113C34.1313 6.55443 29.1715 4.5 24 4.5C18.8285 4.5 13.8687 6.55443 10.2117 10.2113C7.48449 12.9384 5.62722 16.4129 4.87475 20.1956C4.12228 23.9782 4.5084 27.899 5.98429 31.4622C7.46017 35.0253 9.95953 38.0709 13.1663 40.2136C16.3731 42.3563 20.1432 43.5 24 43.5C27.8568 43.5 31.6269 42.3563 34.8337 40.2136C38.0405 38.0709 40.5398 35.0253 42.0157 31.4622C43.4916 27.899 43.8777 23.9782 43.1253 20.1956ZM47.5388 19.3176C46.6127 14.6621 44.3268 10.3857 40.9702 7.02923C36.4694 2.52855 30.365 0 24 0C17.635 0 11.5306 2.52855 7.02976 7.02923C3.67321 10.3857 1.38735 14.6621 0.461228 19.3176C-0.464888 23.9732 0.0103406 28.7987 1.82682 33.1842C3.64329 37.5697 6.71943 41.318 10.6662 43.9552C14.613 46.5924 19.2532 48 24 48C28.7468 48 33.387 46.5924 37.3338 43.9552C41.2806 41.318 44.3567 37.5697 46.1732 33.1842C47.9897 28.7987 48.4649 23.9732 47.5388 19.3176Z", "fill", "#949EA7"], ["d", "M27.9366 30.9242L23.9998 26.9867L20.0631 30.9242C19.867 31.1204 19.6341 31.276 19.3777 31.3821C19.1213 31.4881 18.8465 31.5425 18.5691 31.5422C18.2918 31.5424 18.0171 31.488 17.7609 31.3819C17.5047 31.2759 17.2719 31.1203 17.0758 30.9242C16.6798 30.528 16.4573 29.9907 16.4573 29.4305C16.4573 28.8704 16.6798 28.3331 17.0758 27.9369L21.0126 24.0002L17.0758 20.0634C16.8797 19.8673 16.724 19.6344 16.6179 19.3782C16.5117 19.1219 16.457 18.8472 16.457 18.5698C16.457 18.2924 16.5117 18.0177 16.6179 17.7614C16.724 17.5051 16.8797 17.2723 17.0758 17.0762C17.4719 16.6802 18.009 16.4577 18.5691 16.4577C19.1291 16.4577 19.6663 16.6802 20.0623 17.0762L23.9991 21.0129L27.9358 17.0762C28.3319 16.6802 28.869 16.4577 29.4291 16.4577C29.9891 16.4577 30.5263 16.6802 30.9223 17.0762C31.1185 17.2723 31.2741 17.5051 31.3803 17.7614C31.4865 18.0177 31.5411 18.2924 31.5411 18.5698C31.5411 18.8472 31.4865 19.1219 31.3803 19.3782C31.2741 19.6344 31.1185 19.8673 30.9223 20.0634L26.9856 24.0002L30.9223 27.9369C31.3184 28.3331 31.5408 28.8704 31.5408 29.4305C31.5408 29.9907 31.3184 30.528 30.9223 30.9242C30.7264 31.1204 30.4936 31.276 30.2373 31.3821C29.9811 31.4882 29.7064 31.5425 29.4291 31.5422C29.1519 31.5425 28.8773 31.4881 28.6212 31.382C28.3651 31.276 28.1324 31.1204 27.9366 30.9242Z", "fill", "#949EA7"]], template: function MrdFlyOutComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵelementStart(0, "div", 2);
+        } }, features: [i0.ɵɵInheritDefinitionFeature], decls: 8, vars: 32, consts: [[1, "backdrop", 3, "ngClass", "click"], [1, "mrd-fly-out"], [1, "mrd-fly-out__container", 3, "ngClass"], ["container", ""], [1, "mrd-fly-out__content"], ["icon-button", "", "iconSize", "2em", "class", "mrd-fly-out__close", 3, "click", 4, "ngIf"], ["content", ""], ["icon-button", "", "iconSize", "2em", 1, "mrd-fly-out__close", 3, "click"], ["mrd-icon", "", "width", "48", "height", "48", "viewBox", "0 0 48 48", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M43.1253 20.1956C42.3728 16.4129 40.5155 12.9384 37.7883 10.2113C34.1313 6.55443 29.1715 4.5 24 4.5C18.8285 4.5 13.8687 6.55443 10.2117 10.2113C7.48449 12.9384 5.62722 16.4129 4.87475 20.1956C4.12228 23.9782 4.5084 27.899 5.98429 31.4622C7.46017 35.0253 9.95953 38.0709 13.1663 40.2136C16.3731 42.3563 20.1432 43.5 24 43.5C27.8568 43.5 31.6269 42.3563 34.8337 40.2136C38.0405 38.0709 40.5398 35.0253 42.0157 31.4622C43.4916 27.899 43.8777 23.9782 43.1253 20.1956ZM47.5388 19.3176C46.6127 14.6621 44.3268 10.3857 40.9702 7.02923C36.4694 2.52855 30.365 0 24 0C17.635 0 11.5306 2.52855 7.02976 7.02923C3.67321 10.3857 1.38735 14.6621 0.461228 19.3176C-0.464888 23.9732 0.0103406 28.7987 1.82682 33.1842C3.64329 37.5697 6.71943 41.318 10.6662 43.9552C14.613 46.5924 19.2532 48 24 48C28.7468 48 33.387 46.5924 37.3338 43.9552C41.2806 41.318 44.3567 37.5697 46.1732 33.1842C47.9897 28.7987 48.4649 23.9732 47.5388 19.3176Z", "fill", "#949EA7"], ["d", "M27.9366 30.9242L23.9998 26.9867L20.0631 30.9242C19.867 31.1204 19.6341 31.276 19.3777 31.3821C19.1213 31.4881 18.8465 31.5425 18.5691 31.5422C18.2918 31.5424 18.0171 31.488 17.7609 31.3819C17.5047 31.2759 17.2719 31.1203 17.0758 30.9242C16.6798 30.528 16.4573 29.9907 16.4573 29.4305C16.4573 28.8704 16.6798 28.3331 17.0758 27.9369L21.0126 24.0002L17.0758 20.0634C16.8797 19.8673 16.724 19.6344 16.6179 19.3782C16.5117 19.1219 16.457 18.8472 16.457 18.5698C16.457 18.2924 16.5117 18.0177 16.6179 17.7614C16.724 17.5051 16.8797 17.2723 17.0758 17.0762C17.4719 16.6802 18.009 16.4577 18.5691 16.4577C19.1291 16.4577 19.6663 16.6802 20.0623 17.0762L23.9991 21.0129L27.9358 17.0762C28.3319 16.6802 28.869 16.4577 29.4291 16.4577C29.9891 16.4577 30.5263 16.6802 30.9223 17.0762C31.1185 17.2723 31.2741 17.5051 31.3803 17.7614C31.4865 18.0177 31.5411 18.2924 31.5411 18.5698C31.5411 18.8472 31.4865 19.1219 31.3803 19.3782C31.2741 19.6344 31.1185 19.8673 30.9223 20.0634L26.9856 24.0002L30.9223 27.9369C31.3184 28.3331 31.5408 28.8704 31.5408 29.4305C31.5408 29.9907 31.3184 30.528 30.9223 30.9242C30.7264 31.1204 30.4936 31.276 30.2373 31.3821C29.9811 31.4882 29.7064 31.5425 29.4291 31.5422C29.1519 31.5425 28.8773 31.4881 28.6212 31.382C28.3651 31.276 28.1324 31.1204 27.9366 30.9242Z", "fill", "#949EA7"]], template: function MrdFlyOutComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵlistener("click", function MrdFlyOutComponent_Template_div_click_0_listener() { return ctx.backdropClicked(); });
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(1, "div", 3)(2, "div", 4, 0)(4, "div", 5);
-            i0.ɵɵtemplate(5, MrdFlyOutComponent_mrd_button_5_Template, 4, 0, "mrd-button", 6);
-            i0.ɵɵelement(6, "div", null, 1);
+            i0.ɵɵelementStart(1, "div", 1)(2, "div", 2, 3)(4, "div", 4);
+            i0.ɵɵtemplate(5, MrdFlyOutComponent_mrd_button_5_Template, 4, 0, "mrd-button", 5);
+            i0.ɵɵelement(6, "div", null, 6);
             i0.ɵɵelementEnd()()();
         } if (rf & 2) {
             i0.ɵɵstyleProp("--bd-color", ctx.backdropColor)("--bd-transition-time", ctx.transitionTime);
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(23, _c2$b, ctx.stateToggle.value));
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵstyleProp("--fo-width", ctx.width)("--fo-max-width", ctx.maxWidth)("--fo-height", ctx.height)("--fo-max-height", ctx.maxHeight)("--fo-bg-color", ctx.backgroundColor)("--fo-padding", ctx.padding)("--fo-border-radius", ctx.borderRadius)("--fo-transition-time", ctx.transitionTime);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction6(25, _c3$8, ctx.stateToggle.value, ctx.centered, ctx.topDown, ctx.bottomUp, ctx.leftRight, ctx.rightLeft));
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", !ctx.hideDefaultCloseButton);
         } }, dependencies: [i1$1.NgClass, i1$1.NgIf, MrdButtonComponent], styles: ["[_nghost-%COMP%]{width:100vw;height:100vh;position:absolute;inset:0}.backdrop[_ngcontent-%COMP%]{position:absolute;inset:0;background-color:transparent;transition:background-color var(--bd-transition-time) ease-in-out;z-index:2}.backdrop.open[_ngcontent-%COMP%]{display:block;background-color:var(--bd-color)}.mrd-fly-out[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container[_ngcontent-%COMP%]{position:absolute;display:flex;flex-direction:column;width:var(--fo-width);max-width:var(--fo-max-width);height:var(--fo-height);max-height:var(--fo-max-height);background-color:var(--fo-bg-color);box-shadow:0 0 10px #00000080;border-radius:var(--fo-border-radius);padding:var(--fo-padding);transition:top var(--fo-transition-time) ease-in-out,bottom var(--fo-transition-time) ease-in-out,left var(--fo-transition-time) ease-in-out,right var(--fo-transition-time) ease-in-out;z-index:3}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container[_ngcontent-%COMP%]   .mrd-fly-out__content[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1 1 auto;min-height:0}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.topDown[_ngcontent-%COMP%]{padding-top:3.5em;top:-100%}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.topDown.centered[_ngcontent-%COMP%]{padding-top:1em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.bottomUp[_ngcontent-%COMP%]{padding-bottom:3.5em;bottom:-100%}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.bottomUp.centered[_ngcontent-%COMP%]{padding-bottom:1em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.leftRight[_ngcontent-%COMP%]{padding-left:3.5em;left:-100%}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.leftRight.centered[_ngcontent-%COMP%]{padding-left:1em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.rightLeft[_ngcontent-%COMP%]{padding-right:3.5em;right:-100%}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.rightLeft.centered[_ngcontent-%COMP%]{padding-right:1em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.topDown[_ngcontent-%COMP%]{top:-3em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.topDown.centered[_ngcontent-%COMP%]{top:calc(50% - var(--fo-container-height) / 2)}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.bottomUp[_ngcontent-%COMP%]{bottom:-2em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.bottomUp.centered[_ngcontent-%COMP%]{bottom:calc(50% - var(--fo-container-height) / 2)}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.leftRight[_ngcontent-%COMP%]{left:-2em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.leftRight.centered[_ngcontent-%COMP%]{left:calc(50% - var(--fo-container-width) / 2)}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.rightLeft[_ngcontent-%COMP%]{right:-2em}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__container.open.rightLeft.centered[_ngcontent-%COMP%]{right:calc(50% - var(--fo-container-width) / 2)}.mrd-fly-out[_ngcontent-%COMP%]   .mrd-fly-out__close[_ngcontent-%COMP%]{position:absolute;top:0;right:0;z-index:10000}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFlyOutComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFlyOutComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-fly-out', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<!-- Der Hintergrund des FlyOuts -->\r\n<div class=\"backdrop\" [ngClass]=\"{'open': stateToggle.value}\" (click)=\"backdropClicked()\"\r\n  [style.--bd-color]=\"backdropColor\"\r\n  [style.--bd-transition-time]=\"transitionTime\"\r\n></div>\r\n<!-- Die \u00E4u\u00DFerste Komponente des FlyOuts, das den Container zentriert -->\r\n<div class=\"mrd-fly-out\"\r\n  [style.--fo-width]=\"width\"\r\n  [style.--fo-max-width]=\"maxWidth\"\r\n  [style.--fo-height]=\"height\"\r\n  [style.--fo-max-height]=\"maxHeight\"\r\n  [style.--fo-bg-color]=\"backgroundColor\"\r\n  [style.--fo-padding]=\"padding\"\r\n  [style.--fo-border-radius]=\"borderRadius\"\r\n  [style.--fo-transition-time]=\"transitionTime\"\r\n  >\r\n  <!-- Der Container, der das Grundlayout des FlyOuts bereitstellt -->\r\n  <div #container class=\"mrd-fly-out__container\" [ngClass]=\"{'open': stateToggle.value, 'centered': centered,\r\n    'topDown': topDown, 'bottomUp': bottomUp, 'leftRight': leftRight, 'rightLeft': rightLeft}\">\r\n    <!-- Der Inhalt des FlyOuts -->\r\n    <div class=\"mrd-fly-out__content\">\r\n      <!-- Der Standard Schlie\u00DFen-Button des FlyOuts -->\r\n      <mrd-button icon-button iconSize=\"2em\" (click)=\"close()\" class=\"mrd-fly-out__close\" *ngIf=\"!hideDefaultCloseButton\">\r\n        <svg mrd-icon width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\r\n          <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M43.1253 20.1956C42.3728 16.4129 40.5155 12.9384 37.7883 10.2113C34.1313 6.55443 29.1715 4.5 24 4.5C18.8285 4.5 13.8687 6.55443 10.2117 10.2113C7.48449 12.9384 5.62722 16.4129 4.87475 20.1956C4.12228 23.9782 4.5084 27.899 5.98429 31.4622C7.46017 35.0253 9.95953 38.0709 13.1663 40.2136C16.3731 42.3563 20.1432 43.5 24 43.5C27.8568 43.5 31.6269 42.3563 34.8337 40.2136C38.0405 38.0709 40.5398 35.0253 42.0157 31.4622C43.4916 27.899 43.8777 23.9782 43.1253 20.1956ZM47.5388 19.3176C46.6127 14.6621 44.3268 10.3857 40.9702 7.02923C36.4694 2.52855 30.365 0 24 0C17.635 0 11.5306 2.52855 7.02976 7.02923C3.67321 10.3857 1.38735 14.6621 0.461228 19.3176C-0.464888 23.9732 0.0103406 28.7987 1.82682 33.1842C3.64329 37.5697 6.71943 41.318 10.6662 43.9552C14.613 46.5924 19.2532 48 24 48C28.7468 48 33.387 46.5924 37.3338 43.9552C41.2806 41.318 44.3567 37.5697 46.1732 33.1842C47.9897 28.7987 48.4649 23.9732 47.5388 19.3176Z\" fill=\"#949EA7\"/>\r\n          <path d=\"M27.9366 30.9242L23.9998 26.9867L20.0631 30.9242C19.867 31.1204 19.6341 31.276 19.3777 31.3821C19.1213 31.4881 18.8465 31.5425 18.5691 31.5422C18.2918 31.5424 18.0171 31.488 17.7609 31.3819C17.5047 31.2759 17.2719 31.1203 17.0758 30.9242C16.6798 30.528 16.4573 29.9907 16.4573 29.4305C16.4573 28.8704 16.6798 28.3331 17.0758 27.9369L21.0126 24.0002L17.0758 20.0634C16.8797 19.8673 16.724 19.6344 16.6179 19.3782C16.5117 19.1219 16.457 18.8472 16.457 18.5698C16.457 18.2924 16.5117 18.0177 16.6179 17.7614C16.724 17.5051 16.8797 17.2723 17.0758 17.0762C17.4719 16.6802 18.009 16.4577 18.5691 16.4577C19.1291 16.4577 19.6663 16.6802 20.0623 17.0762L23.9991 21.0129L27.9358 17.0762C28.3319 16.6802 28.869 16.4577 29.4291 16.4577C29.9891 16.4577 30.5263 16.6802 30.9223 17.0762C31.1185 17.2723 31.2741 17.5051 31.3803 17.7614C31.4865 18.0177 31.5411 18.2924 31.5411 18.5698C31.5411 18.8472 31.4865 19.1219 31.3803 19.3782C31.2741 19.6344 31.1185 19.8673 30.9223 20.0634L26.9856 24.0002L30.9223 27.9369C31.3184 28.3331 31.5408 28.8704 31.5408 29.4305C31.5408 29.9907 31.3184 30.528 30.9223 30.9242C30.7264 31.1204 30.4936 31.276 30.2373 31.3821C29.9811 31.4882 29.7064 31.5425 29.4291 31.5422C29.1519 31.5425 28.8773 31.4881 28.6212 31.382C28.3651 31.276 28.1324 31.1204 27.9366 30.9242Z\" fill=\"#949EA7\"/>\r\n        </svg>\r\n      </mrd-button>\r\n      <!-- Der Inhalt des FlyOuts (die eingebettete Komponente wird hier reingealden) -->\r\n      <div #content></div>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n", styles: [":host{width:100vw;height:100vh;position:absolute;inset:0}.backdrop{position:absolute;inset:0;background-color:transparent;transition:background-color var(--bd-transition-time) ease-in-out;z-index:2}.backdrop.open{display:block;background-color:var(--bd-color)}.mrd-fly-out{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}.mrd-fly-out .mrd-fly-out__container{position:absolute;display:flex;flex-direction:column;width:var(--fo-width);max-width:var(--fo-max-width);height:var(--fo-height);max-height:var(--fo-max-height);background-color:var(--fo-bg-color);box-shadow:0 0 10px #00000080;border-radius:var(--fo-border-radius);padding:var(--fo-padding);transition:top var(--fo-transition-time) ease-in-out,bottom var(--fo-transition-time) ease-in-out,left var(--fo-transition-time) ease-in-out,right var(--fo-transition-time) ease-in-out;z-index:3}.mrd-fly-out .mrd-fly-out__container .mrd-fly-out__content{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1 1 auto;min-height:0}.mrd-fly-out .mrd-fly-out__container.topDown{padding-top:3.5em;top:-100%}.mrd-fly-out .mrd-fly-out__container.topDown.centered{padding-top:1em}.mrd-fly-out .mrd-fly-out__container.bottomUp{padding-bottom:3.5em;bottom:-100%}.mrd-fly-out .mrd-fly-out__container.bottomUp.centered{padding-bottom:1em}.mrd-fly-out .mrd-fly-out__container.leftRight{padding-left:3.5em;left:-100%}.mrd-fly-out .mrd-fly-out__container.leftRight.centered{padding-left:1em}.mrd-fly-out .mrd-fly-out__container.rightLeft{padding-right:3.5em;right:-100%}.mrd-fly-out .mrd-fly-out__container.rightLeft.centered{padding-right:1em}.mrd-fly-out .mrd-fly-out__container.open.topDown{top:-3em}.mrd-fly-out .mrd-fly-out__container.open.topDown.centered{top:calc(50% - var(--fo-container-height) / 2)}.mrd-fly-out .mrd-fly-out__container.open.bottomUp{bottom:-2em}.mrd-fly-out .mrd-fly-out__container.open.bottomUp.centered{bottom:calc(50% - var(--fo-container-height) / 2)}.mrd-fly-out .mrd-fly-out__container.open.leftRight{left:-2em}.mrd-fly-out .mrd-fly-out__container.open.leftRight.centered{left:calc(50% - var(--fo-container-width) / 2)}.mrd-fly-out .mrd-fly-out__container.open.rightLeft{right:-2em}.mrd-fly-out .mrd-fly-out__container.open.rightLeft.centered{right:calc(50% - var(--fo-container-width) / 2)}.mrd-fly-out .mrd-fly-out__close{position:absolute;top:0;right:0;z-index:10000}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: FlyOutService }], { container: [{
+        args: [{ selector: 'mrd-fly-out', changeDetection: ChangeDetectionStrategy.OnPush, template: "<!-- Der Hintergrund des FlyOuts -->\r\n<div class=\"backdrop\" [ngClass]=\"{'open': stateToggle.value}\" (click)=\"backdropClicked()\"\r\n  [style.--bd-color]=\"backdropColor\"\r\n  [style.--bd-transition-time]=\"transitionTime\"\r\n  ></div>\r\n<!-- Die \u00E4u\u00DFerste Komponente des FlyOuts, das den Container zentriert -->\r\n<div class=\"mrd-fly-out\"\r\n  [style.--fo-width]=\"width\"\r\n  [style.--fo-max-width]=\"maxWidth\"\r\n  [style.--fo-height]=\"height\"\r\n  [style.--fo-max-height]=\"maxHeight\"\r\n  [style.--fo-bg-color]=\"backgroundColor\"\r\n  [style.--fo-padding]=\"padding\"\r\n  [style.--fo-border-radius]=\"borderRadius\"\r\n  [style.--fo-transition-time]=\"transitionTime\"\r\n  >\r\n  <!-- Der Container, der das Grundlayout des FlyOuts bereitstellt -->\r\n  <div #container class=\"mrd-fly-out__container\" [ngClass]=\"{'open': stateToggle.value, 'centered': centered,\r\n    'topDown': topDown, 'bottomUp': bottomUp, 'leftRight': leftRight, 'rightLeft': rightLeft}\">\r\n    <!-- Der Inhalt des FlyOuts -->\r\n    <div class=\"mrd-fly-out__content\">\r\n      <!-- Der Standard Schlie\u00DFen-Button des FlyOuts -->\r\n      <mrd-button icon-button iconSize=\"2em\" (click)=\"close()\" class=\"mrd-fly-out__close\" *ngIf=\"!hideDefaultCloseButton\">\r\n        <svg mrd-icon width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\r\n          <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M43.1253 20.1956C42.3728 16.4129 40.5155 12.9384 37.7883 10.2113C34.1313 6.55443 29.1715 4.5 24 4.5C18.8285 4.5 13.8687 6.55443 10.2117 10.2113C7.48449 12.9384 5.62722 16.4129 4.87475 20.1956C4.12228 23.9782 4.5084 27.899 5.98429 31.4622C7.46017 35.0253 9.95953 38.0709 13.1663 40.2136C16.3731 42.3563 20.1432 43.5 24 43.5C27.8568 43.5 31.6269 42.3563 34.8337 40.2136C38.0405 38.0709 40.5398 35.0253 42.0157 31.4622C43.4916 27.899 43.8777 23.9782 43.1253 20.1956ZM47.5388 19.3176C46.6127 14.6621 44.3268 10.3857 40.9702 7.02923C36.4694 2.52855 30.365 0 24 0C17.635 0 11.5306 2.52855 7.02976 7.02923C3.67321 10.3857 1.38735 14.6621 0.461228 19.3176C-0.464888 23.9732 0.0103406 28.7987 1.82682 33.1842C3.64329 37.5697 6.71943 41.318 10.6662 43.9552C14.613 46.5924 19.2532 48 24 48C28.7468 48 33.387 46.5924 37.3338 43.9552C41.2806 41.318 44.3567 37.5697 46.1732 33.1842C47.9897 28.7987 48.4649 23.9732 47.5388 19.3176Z\" fill=\"#949EA7\"/>\r\n          <path d=\"M27.9366 30.9242L23.9998 26.9867L20.0631 30.9242C19.867 31.1204 19.6341 31.276 19.3777 31.3821C19.1213 31.4881 18.8465 31.5425 18.5691 31.5422C18.2918 31.5424 18.0171 31.488 17.7609 31.3819C17.5047 31.2759 17.2719 31.1203 17.0758 30.9242C16.6798 30.528 16.4573 29.9907 16.4573 29.4305C16.4573 28.8704 16.6798 28.3331 17.0758 27.9369L21.0126 24.0002L17.0758 20.0634C16.8797 19.8673 16.724 19.6344 16.6179 19.3782C16.5117 19.1219 16.457 18.8472 16.457 18.5698C16.457 18.2924 16.5117 18.0177 16.6179 17.7614C16.724 17.5051 16.8797 17.2723 17.0758 17.0762C17.4719 16.6802 18.009 16.4577 18.5691 16.4577C19.1291 16.4577 19.6663 16.6802 20.0623 17.0762L23.9991 21.0129L27.9358 17.0762C28.3319 16.6802 28.869 16.4577 29.4291 16.4577C29.9891 16.4577 30.5263 16.6802 30.9223 17.0762C31.1185 17.2723 31.2741 17.5051 31.3803 17.7614C31.4865 18.0177 31.5411 18.2924 31.5411 18.5698C31.5411 18.8472 31.4865 19.1219 31.3803 19.3782C31.2741 19.6344 31.1185 19.8673 30.9223 20.0634L26.9856 24.0002L30.9223 27.9369C31.3184 28.3331 31.5408 28.8704 31.5408 29.4305C31.5408 29.9907 31.3184 30.528 30.9223 30.9242C30.7264 31.1204 30.4936 31.276 30.2373 31.3821C29.9811 31.4882 29.7064 31.5425 29.4291 31.5422C29.1519 31.5425 28.8773 31.4881 28.6212 31.382C28.3651 31.276 28.1324 31.1204 27.9366 30.9242Z\" fill=\"#949EA7\"/>\r\n        </svg>\r\n      </mrd-button>\r\n      <!-- Der Inhalt des FlyOuts (die eingebettete Komponente wird hier reingealden) -->\r\n      <div #content></div>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n", styles: [":host{width:100vw;height:100vh;position:absolute;inset:0}.backdrop{position:absolute;inset:0;background-color:transparent;transition:background-color var(--bd-transition-time) ease-in-out;z-index:2}.backdrop.open{display:block;background-color:var(--bd-color)}.mrd-fly-out{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}.mrd-fly-out .mrd-fly-out__container{position:absolute;display:flex;flex-direction:column;width:var(--fo-width);max-width:var(--fo-max-width);height:var(--fo-height);max-height:var(--fo-max-height);background-color:var(--fo-bg-color);box-shadow:0 0 10px #00000080;border-radius:var(--fo-border-radius);padding:var(--fo-padding);transition:top var(--fo-transition-time) ease-in-out,bottom var(--fo-transition-time) ease-in-out,left var(--fo-transition-time) ease-in-out,right var(--fo-transition-time) ease-in-out;z-index:3}.mrd-fly-out .mrd-fly-out__container .mrd-fly-out__content{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1 1 auto;min-height:0}.mrd-fly-out .mrd-fly-out__container.topDown{padding-top:3.5em;top:-100%}.mrd-fly-out .mrd-fly-out__container.topDown.centered{padding-top:1em}.mrd-fly-out .mrd-fly-out__container.bottomUp{padding-bottom:3.5em;bottom:-100%}.mrd-fly-out .mrd-fly-out__container.bottomUp.centered{padding-bottom:1em}.mrd-fly-out .mrd-fly-out__container.leftRight{padding-left:3.5em;left:-100%}.mrd-fly-out .mrd-fly-out__container.leftRight.centered{padding-left:1em}.mrd-fly-out .mrd-fly-out__container.rightLeft{padding-right:3.5em;right:-100%}.mrd-fly-out .mrd-fly-out__container.rightLeft.centered{padding-right:1em}.mrd-fly-out .mrd-fly-out__container.open.topDown{top:-3em}.mrd-fly-out .mrd-fly-out__container.open.topDown.centered{top:calc(50% - var(--fo-container-height) / 2)}.mrd-fly-out .mrd-fly-out__container.open.bottomUp{bottom:-2em}.mrd-fly-out .mrd-fly-out__container.open.bottomUp.centered{bottom:calc(50% - var(--fo-container-height) / 2)}.mrd-fly-out .mrd-fly-out__container.open.leftRight{left:-2em}.mrd-fly-out .mrd-fly-out__container.open.leftRight.centered{left:calc(50% - var(--fo-container-width) / 2)}.mrd-fly-out .mrd-fly-out__container.open.rightLeft{right:-2em}.mrd-fly-out .mrd-fly-out__container.open.rightLeft.centered{right:calc(50% - var(--fo-container-width) / 2)}.mrd-fly-out .mrd-fly-out__close{position:absolute;top:0;right:0;z-index:10000}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: FlyOutService }]; }, { container: [{
             type: ViewChild,
             args: ['container']
         }], content: [{
             type: ViewChild,
             args: ['content', { read: ViewContainerRef, static: true }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdFlyOutComponent, { className: "MrdFlyOutComponent", filePath: "lib/modules/mrd-fly-out/components/mrd-fly-out/mrd-fly-out.component.ts", lineNumber: 21 }); })();
 
 /**
  * Diese Directive kann verwendet werden, um das, die Komponente umgebende, FlyOut zu schließen.
@@ -5668,34 +5725,33 @@ class MrdFlyOutCloseDirective {
         this.componentRef?.instance.closeDirectiveClicked(this.value);
     }
     ;
-    /** @nocollapse */ static ɵfac = function MrdFlyOutCloseDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdFlyOutCloseDirective)(i0.ɵɵdirectiveInject((ComponentRef))); };
+    /** @nocollapse */ static ɵfac = function MrdFlyOutCloseDirective_Factory(t) { return new (t || MrdFlyOutCloseDirective)(i0.ɵɵdirectiveInject((ComponentRef))); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdFlyOutCloseDirective, selectors: [["", "mrdFlyOutClose", ""]], hostBindings: function MrdFlyOutCloseDirective_HostBindings(rf, ctx) { if (rf & 1) {
-            i0.ɵɵlistener("click", function MrdFlyOutCloseDirective_click_HostBindingHandler() { return ctx.onClick(); });
-        } }, inputs: { mrdFlyOutClose: "mrdFlyOutClose" }, standalone: false });
+            i0.ɵɵlistener("click", function MrdFlyOutCloseDirective_click_HostBindingHandler($event) { return ctx.onClick($event); });
+        } }, inputs: { mrdFlyOutClose: "mrdFlyOutClose" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFlyOutCloseDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFlyOutCloseDirective, [{
         type: Directive,
         args: [{
-                selector: '[mrdFlyOutClose]',
-                standalone: false
+                selector: '[mrdFlyOutClose]'
             }]
-    }], () => [{ type: i0.ComponentRef, decorators: [{
+    }], function () { return [{ type: i0.ComponentRef, decorators: [{
                 type: Inject,
                 args: [(ComponentRef)]
-            }] }], { mrdFlyOutClose: [{
+            }] }]; }, { mrdFlyOutClose: [{
             type: Input
         }], onClick: [{
             type: HostListener,
-            args: ['click']
+            args: ['click', ['$event']]
         }] }); })();
 
 class MrdFlyOutModule {
-    /** @nocollapse */ static ɵfac = function MrdFlyOutModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdFlyOutModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdFlyOutModule_Factory(t) { return new (t || MrdFlyOutModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdFlyOutModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdButtonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFlyOutModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFlyOutModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -5964,7 +6020,7 @@ class MrdButtonToggleGroupComponent extends BaseObject {
         });
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdButtonToggleGroupComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdButtonToggleGroupComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdButtonToggleGroupComponent_Factory(t) { return new (t || MrdButtonToggleGroupComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdButtonToggleGroupComponent, selectors: [["mrd-button-toggle-group"]], contentQueries: function MrdButtonToggleGroupComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdButtonComponent, 4);
         } if (rf & 2) {
@@ -5972,19 +6028,19 @@ class MrdButtonToggleGroupComponent extends BaseObject {
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.buttons = _t);
         } }, hostVars: 2, hostBindings: function MrdButtonToggleGroupComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("simple", ctx.simple);
-        } }, inputs: { rounded: [2, "rounded", "rounded", booleanAttribute], simple: [2, "simple", "simple", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], multiple: [2, "multiple", "multiple", booleanAttribute], index: [2, "index", "index", numberAttribute], primary: [2, "primary", "primary", booleanAttribute], accent: [2, "accent", "accent", booleanAttribute], warn: [2, "warn", "warn", booleanAttribute], customTextColor: [2, "color", "customTextColor", colorThemeAttribute], customBgColor: [2, "backgroundColor", "customBgColor", colorAttribute], keepCustomTextColor: [2, "keepCustomTextColor", "keepCustomTextColor", booleanAttribute], keepCustomBgColor: [2, "keepCustomBgColor", "keepCustomBgColor", booleanAttribute], customToggleUnselectedColor: [2, "unselectedBgColor", "customToggleUnselectedColor", colorAttribute], customToggleUnselectedTextColor: [2, "unselectedTextColor", "customToggleUnselectedTextColor", colorAttribute], customToggleSelectedColor: [2, "selectedBgColor", "customToggleSelectedColor", colorAttribute], customToggleSelectedTextColor: [2, "selectedTextColor", "customToggleSelectedTextColor", colorAttribute], minHeight: [2, "minHeight", "minHeight", sizeAttribute], fontSize: [2, "fontSize", "fontSize", sizeAttribute], borderRadius: [2, "borderRadius", "borderRadius", sizeAttribute], value: "value" }, outputs: { valueChange: "valueChange", indexChange: "indexChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c0$z, decls: 2, vars: 0, consts: [[1, "flex", "flex-row", "justify-center"]], template: function MrdButtonToggleGroupComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { rounded: ["rounded", "rounded", booleanAttribute], simple: ["simple", "simple", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], multiple: ["multiple", "multiple", booleanAttribute], index: ["index", "index", numberAttribute], primary: ["primary", "primary", booleanAttribute], accent: ["accent", "accent", booleanAttribute], warn: ["warn", "warn", booleanAttribute], customTextColor: ["color", "customTextColor", colorThemeAttribute], customBgColor: ["backgroundColor", "customBgColor", colorAttribute], keepCustomTextColor: ["keepCustomTextColor", "keepCustomTextColor", booleanAttribute], keepCustomBgColor: ["keepCustomBgColor", "keepCustomBgColor", booleanAttribute], customToggleUnselectedColor: ["unselectedBgColor", "customToggleUnselectedColor", colorAttribute], customToggleUnselectedTextColor: ["unselectedTextColor", "customToggleUnselectedTextColor", colorAttribute], customToggleSelectedColor: ["selectedBgColor", "customToggleSelectedColor", colorAttribute], customToggleSelectedTextColor: ["selectedTextColor", "customToggleSelectedTextColor", colorAttribute], minHeight: ["minHeight", "minHeight", sizeAttribute], fontSize: ["fontSize", "fontSize", sizeAttribute], borderRadius: ["borderRadius", "borderRadius", sizeAttribute], value: "value" }, outputs: { valueChange: "valueChange", indexChange: "indexChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c0$z, decls: 2, vars: 0, consts: [[1, "flex", "flex-row", "justify-center"]], template: function MrdButtonToggleGroupComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵprojection(1);
             i0.ɵɵelementEnd();
         } }, styles: ["[_nghost-%COMP%]{width:calc(100% - 48px);margin:8px 24px}[_nghost-%COMP%]     mrd-button[toggle-button]:first-of-type{margin:0 -16px 0 -32px!important}[_nghost-%COMP%]     mrd-button[toggle-button]:last-of-type{margin:0 -32px 0 -16px!important}.simple[_nghost-%COMP%]{width:100%;margin:8px 0}.simple[_nghost-%COMP%]     mrd-button[toggle-button]{margin:0!important}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonToggleGroupComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonToggleGroupComponent, [{
         type: Component,
         args: [{ selector: 'mrd-button-toggle-group', host: {
                     '[class.simple]': 'simple'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"flex flex-row justify-center\">\r\n  <ng-content></ng-content>\r\n</div>\r\n", styles: [":host{width:calc(100% - 48px);margin:8px 24px}:host ::ng-deep mrd-button[toggle-button]:first-of-type{margin:0 -16px 0 -32px!important}:host ::ng-deep mrd-button[toggle-button]:last-of-type{margin:0 -32px 0 -16px!important}:host(.simple){width:100%;margin:8px 0}:host(.simple) ::ng-deep mrd-button[toggle-button]{margin:0!important}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { buttons: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"flex flex-row justify-center\">\r\n  <ng-content></ng-content>\r\n</div>\r\n", styles: [":host{width:calc(100% - 48px);margin:8px 24px}:host ::ng-deep mrd-button[toggle-button]:first-of-type{margin:0 -16px 0 -32px!important}:host ::ng-deep mrd-button[toggle-button]:last-of-type{margin:0 -32px 0 -16px!important}:host(.simple){width:100%;margin:8px 0}:host(.simple) ::ng-deep mrd-button[toggle-button]{margin:0!important}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { buttons: [{
             type: ContentChildren,
             args: [MrdButtonComponent]
         }], rounded: [{
@@ -6051,15 +6107,14 @@ class MrdButtonToggleGroupComponent extends BaseObject {
         }], indexChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdButtonToggleGroupComponent, { className: "MrdButtonToggleGroupComponent", filePath: "lib/modules/mrd-button-toggle/components/mrd-button-toggle-group/mrd-button-toggle-group.component.ts", lineNumber: 21 }); })();
 
 class MrdButtonToggleModule {
-    /** @nocollapse */ static ɵfac = function MrdButtonToggleModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdButtonToggleModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdButtonToggleModule_Factory(t) { return new (t || MrdButtonToggleModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdButtonToggleModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdButtonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonToggleModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdButtonToggleModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -6107,12 +6162,6 @@ function controlBeobachten(control, beiWert, beiSperre) {
 }
 
 const _c0$y = ["checkboxlabel"];
-const _c1$k = ["*", [["", "icon-checked", ""]], [["", "icon-unchecked", ""]], [["", "icon-checked-hover", ""]], [["", "icon-unchecked-hover", ""]]];
-const _c2$a = ["*", "[icon-checked]", "[icon-unchecked]", "[icon-checked-hover]", "[icon-unchecked-hover]"];
-const _c3$7 = ["*ngIf", "checked"];
-const _c4$5 = ["*ngIf", "!checked"];
-const _c5$4 = a0 => ({ "mrd-checkbox-disabled": a0 });
-const _c6$2 = a0 => ({ "isHover": a0 });
 function MrdCheckboxComponent_span_1_span_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "span", 9);
 } }
@@ -6130,50 +6179,57 @@ function MrdCheckboxComponent_span_1_ng_container_2_Template(rf, ctx) { if (rf &
 } }
 function MrdCheckboxComponent_span_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 6);
-    i0.ɵɵtemplate(1, MrdCheckboxComponent_span_1_span_1_Template, 1, 0, "span", 7)(2, MrdCheckboxComponent_span_1_ng_container_2_Template, 8, 0, "ng-container", 8);
+    i0.ɵɵtemplate(1, MrdCheckboxComponent_span_1_span_1_Template, 1, 0, "span", 7);
+    i0.ɵɵtemplate(2, MrdCheckboxComponent_span_1_ng_container_2_Template, 8, 0, "ng-container", 8);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("ngIf", ctx_r0.indeterminate);
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("ngIf", ctx_r0.checked && !ctx_r0.indeterminate);
 } }
 function MrdCheckboxComponent_div_2_ng_content_1_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵprojection(0, 1, _c3$7);
+    i0.ɵɵprojection(0, 1, ["*ngIf", "checked"]);
 } }
 function MrdCheckboxComponent_div_2_ng_content_2_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵprojection(0, 2, _c4$5);
+    i0.ɵɵprojection(0, 2, ["*ngIf", "!checked"]);
 } }
+const _c1$k = function (a0) { return { "isHover": a0 }; };
 function MrdCheckboxComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 15);
-    i0.ɵɵtemplate(1, MrdCheckboxComponent_div_2_ng_content_1_Template, 1, 0, "ng-content", 8)(2, MrdCheckboxComponent_div_2_ng_content_2_Template, 1, 0, "ng-content", 8);
+    i0.ɵɵtemplate(1, MrdCheckboxComponent_div_2_ng_content_1_Template, 1, 0, "ng-content", 8);
+    i0.ɵɵtemplate(2, MrdCheckboxComponent_div_2_ng_content_2_Template, 1, 0, "ng-content", 8);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(3, _c6$2, !ctx_r0.customHoverIcons));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r0.checked);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r0.checked);
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(3, _c1$k, !ctx_r1.customHoverIcons));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r1.checked);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r1.checked);
 } }
 function MrdCheckboxComponent_div_3_ng_content_1_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵprojection(0, 3, _c3$7);
+    i0.ɵɵprojection(0, 3, ["*ngIf", "checked"]);
 } }
 function MrdCheckboxComponent_div_3_ng_content_2_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵprojection(0, 4, _c4$5);
+    i0.ɵɵprojection(0, 4, ["*ngIf", "!checked"]);
 } }
 function MrdCheckboxComponent_div_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 16);
-    i0.ɵɵtemplate(1, MrdCheckboxComponent_div_3_ng_content_1_Template, 1, 0, "ng-content", 8)(2, MrdCheckboxComponent_div_3_ng_content_2_Template, 1, 0, "ng-content", 8);
+    i0.ɵɵtemplate(1, MrdCheckboxComponent_div_3_ng_content_1_Template, 1, 0, "ng-content", 8);
+    i0.ɵɵtemplate(2, MrdCheckboxComponent_div_3_ng_content_2_Template, 1, 0, "ng-content", 8);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r0.checked);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r0.checked);
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r2.checked);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r2.checked);
 } }
+const _c2$a = ["*", [["", "icon-checked", ""]], [["", "icon-unchecked", ""]], [["", "icon-checked-hover", ""]], [["", "icon-unchecked-hover", ""]]];
+const _c3$7 = function (a0) { return { "mrd-checkbox-disabled": a0 }; };
+const _c4$5 = ["*", "[icon-checked]", "[icon-unchecked]", "[icon-checked-hover]", "[icon-unchecked-hover]"];
 class MrdCheckboxComponent extends BaseObject {
     cdr;
     static INTERAKTIVE_ELEMENTE = 'a, button, input, select, textarea, [role="button"], [role="link"]';
@@ -6266,6 +6322,8 @@ class MrdCheckboxComponent extends BaseObject {
      * angezeigt wird allein `checked`. Fuer Listen, die selbst entscheiden, ob ein Klick zaehlt. Nicht mit `mrdFormControl` kombinieren.
      */
     controlled = false;
+    /** Nicht per Tab erreichbar, z. B. als reine Anzeige in einer Auswahl-Option, die selbst bedient wird */
+    ohneTabStopp = false;
     /** Klick nicht an umgebende Elemente weitergeben (auch wenn deaktiviert), z. B. in einer klickbaren Zeile */
     stopPropagation = false;
     checkedChange = new EventEmitter();
@@ -6326,6 +6384,18 @@ class MrdCheckboxComponent extends BaseObject {
         }
         return this.checked ? 'true' : 'false';
     }
+    get istDeaktiviert() {
+        return this.disabled || !!this.formControl?.disabled;
+    }
+    /** Leertaste schaltet um. Tasten auf Links oder Buttons im Label behalten ihre eigene Aufgabe. */
+    taste(event) {
+        if (event.key !== ' ' || event.target !== event.currentTarget) {
+            return;
+        }
+        // Ohne preventDefault würde die Seite scrollen
+        event.preventDefault();
+        this.toggle(event);
+    }
     toggle(event) {
         // Ein Link oder Button im Text (z. B. "Allgemeine Geschaeftsbedingungen") hat eine eigene Aufgabe und schaltet nicht um
         if (this.klickAufInteraktivesElement(event)) {
@@ -6334,7 +6404,7 @@ class MrdCheckboxComponent extends BaseObject {
         if (this.stopPropagation) {
             event?.stopPropagation();
         }
-        if (this.disabled || (Util.isDefined(this.formControl) && this.formControl.disabled)) {
+        if (this.istDeaktiviert) {
             return;
         }
         if (this.controlled) {
@@ -6364,7 +6434,7 @@ class MrdCheckboxComponent extends BaseObject {
         const interaktiv = ziel.closest(MrdCheckboxComponent.INTERAKTIVE_ELEMENTE);
         return interaktiv !== null && this.label.nativeElement.contains(interaktiv);
     }
-    /** @nocollapse */ static ɵfac = function MrdCheckboxComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdCheckboxComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdCheckboxComponent_Factory(t) { return new (t || MrdCheckboxComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdCheckboxComponent, selectors: [["mrd-checkbox"]], viewQuery: function MrdCheckboxComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(_c0$y, 5);
         } if (rf & 2) {
@@ -6372,36 +6442,38 @@ class MrdCheckboxComponent extends BaseObject {
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.label = _t.first);
         } }, hostVars: 2, hostBindings: function MrdCheckboxComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("max-width", ctx.fitContent ? "fit-content" : "100%");
-        } }, inputs: { formControl: [0, "mrdFormControl", "formControl"], rounded: [2, "rounded", "rounded", booleanAttribute], color: [2, "color", "color", colorAttribute], colorHover: [2, "colorHover", "colorHover", colorAttribute], colorChecked: [2, "colorChecked", "colorChecked", colorAttribute], colorCheckedHover: [2, "colorCheckedHover", "colorCheckedHover", colorAttribute], bgColor: [2, "bgColor", "bgColor", colorAttribute], bgColorHover: [2, "bgColorHover", "bgColorHover", colorAttribute], bgColorChecked: [2, "bgColorChecked", "bgColorChecked", colorAttribute], bgColorCheckedHover: [2, "bgColorCheckedHover", "bgColorCheckedHover", colorAttribute], boxColorChecked: [2, "boxColorChecked", "boxColorChecked", colorAttribute], border: "border", borderHover: "borderHover", borderChecked: "borderChecked", borderCheckedHover: "borderCheckedHover", checked: [2, "checked", "checked", booleanAttribute], indeterminate: [2, "indeterminate", "indeterminate", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], customIcons: [2, "customIcons", "customIcons", booleanAttribute], customHoverIcons: [2, "customHoverIcons", "customHoverIcons", booleanAttribute], checkboxSize: [2, "checkboxSize", "checkboxSize", sizeAttribute], checkboxHeight: [2, "checkboxHeight", "checkboxHeight", sizeAttribute], checkboxWidth: [2, "checkboxWidth", "checkboxWidth", sizeAttribute], singleLine: [2, "single-line", "singleLine", booleanAttribute], fitContent: [2, "fit-content", "fitContent", booleanAttribute], ellipsis: [2, "ellipsis", "ellipsis", booleanAttribute], tooltip: [2, "tooltip", "tooltip", booleanAttribute], tooltipIfTruncated: [2, "tooltipIfTruncated", "tooltipIfTruncated", booleanAttribute], tooltipText: "tooltipText", tooltipPosition: "tooltipPosition", tooltipDisabled: [2, "tooltipDisabled", "tooltipDisabled", booleanAttribute], controlled: [2, "controlled", "controlled", booleanAttribute], stopPropagation: [2, "stopPropagation", "stopPropagation", booleanAttribute] }, outputs: { checkedChange: "checkedChange", indeterminateChange: "indeterminateChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c2$a, decls: 7, vars: 52, consts: [["checkboxlabel", ""], ["role", "checkbox", 1, "mrd-checkbox-container", 3, "click", "ngClass", "mrdToolTip", "showToolTip", "position", "showOnTruncatedElement"], ["class", "mrd-checkbox-box", 4, "ngIf"], ["class", "mrd-checkbox-custom", 3, "ngClass", 4, "ngIf"], ["class", "mrd-checkbox-custom-hover", 4, "ngIf"], [1, "mrd-checkbox-label"], [1, "mrd-checkbox-box"], ["class", "mrd-checkbox-strich", 4, "ngIf"], [4, "ngIf"], [1, "mrd-checkbox-strich"], ["fill", "#ffffff", "width", "16px", "height", "16px", "viewBox", "-4 0 32 32", "version", "1.1", "xmlns", "http://www.w3.org/2000/svg", "stroke", "#000000", "stroke-width", "0.00032"], ["id", "SVGRepo_bgCarrier", "stroke-width", "0"], ["id", "SVGRepo_tracerCarrier", "stroke-linecap", "round", "stroke-linejoin", "round"], ["id", "SVGRepo_iconCarrier"], ["d", "M19.375 5.063l-9.5 13.625-6.563-4.875-3.313 4.594 11.188 8.531 12.813-18.375z"], [1, "mrd-checkbox-custom", 3, "ngClass"], [1, "mrd-checkbox-custom-hover"]], template: function MrdCheckboxComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵprojectionDef(_c1$k);
-            i0.ɵɵelementStart(0, "div", 1);
-            i0.ɵɵlistener("click", function MrdCheckboxComponent_Template_div_click_0_listener($event) { return ctx.toggle($event); });
-            i0.ɵɵtemplate(1, MrdCheckboxComponent_span_1_Template, 3, 2, "span", 2)(2, MrdCheckboxComponent_div_2_Template, 3, 5, "div", 3)(3, MrdCheckboxComponent_div_3_Template, 3, 2, "div", 4);
-            i0.ɵɵelementStart(4, "span", 5, 0);
+        } }, inputs: { formControl: ["mrdFormControl", "formControl"], rounded: ["rounded", "rounded", booleanAttribute], color: ["color", "color", colorAttribute], colorHover: ["colorHover", "colorHover", colorAttribute], colorChecked: ["colorChecked", "colorChecked", colorAttribute], colorCheckedHover: ["colorCheckedHover", "colorCheckedHover", colorAttribute], bgColor: ["bgColor", "bgColor", colorAttribute], bgColorHover: ["bgColorHover", "bgColorHover", colorAttribute], bgColorChecked: ["bgColorChecked", "bgColorChecked", colorAttribute], bgColorCheckedHover: ["bgColorCheckedHover", "bgColorCheckedHover", colorAttribute], boxColorChecked: ["boxColorChecked", "boxColorChecked", colorAttribute], border: "border", borderHover: "borderHover", borderChecked: "borderChecked", borderCheckedHover: "borderCheckedHover", checked: ["checked", "checked", booleanAttribute], indeterminate: ["indeterminate", "indeterminate", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], customIcons: ["customIcons", "customIcons", booleanAttribute], customHoverIcons: ["customHoverIcons", "customHoverIcons", booleanAttribute], checkboxSize: ["checkboxSize", "checkboxSize", sizeAttribute], checkboxHeight: ["checkboxHeight", "checkboxHeight", sizeAttribute], checkboxWidth: ["checkboxWidth", "checkboxWidth", sizeAttribute], singleLine: ["single-line", "singleLine", booleanAttribute], fitContent: ["fit-content", "fitContent", booleanAttribute], ellipsis: ["ellipsis", "ellipsis", booleanAttribute], tooltip: ["tooltip", "tooltip", booleanAttribute], tooltipIfTruncated: ["tooltipIfTruncated", "tooltipIfTruncated", booleanAttribute], tooltipText: "tooltipText", tooltipPosition: "tooltipPosition", tooltipDisabled: ["tooltipDisabled", "tooltipDisabled", booleanAttribute], controlled: ["controlled", "controlled", booleanAttribute], ohneTabStopp: ["ohneTabStopp", "ohneTabStopp", booleanAttribute], stopPropagation: ["stopPropagation", "stopPropagation", booleanAttribute] }, outputs: { checkedChange: "checkedChange", indeterminateChange: "indeterminateChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c4$5, decls: 7, vars: 53, consts: [["role", "checkbox", 1, "mrd-checkbox-container", 3, "ngClass", "mrdToolTip", "showToolTip", "position", "showOnTruncatedElement", "click", "keydown"], ["class", "mrd-checkbox-box", 4, "ngIf"], ["class", "mrd-checkbox-custom", 3, "ngClass", 4, "ngIf"], ["class", "mrd-checkbox-custom-hover", 4, "ngIf"], [1, "mrd-checkbox-label"], ["checkboxlabel", ""], [1, "mrd-checkbox-box"], ["class", "mrd-checkbox-strich", 4, "ngIf"], [4, "ngIf"], [1, "mrd-checkbox-strich"], ["fill", "#ffffff", "width", "16px", "height", "16px", "viewBox", "-4 0 32 32", "version", "1.1", "xmlns", "http://www.w3.org/2000/svg", "stroke", "#000000", "stroke-width", "0.00032"], ["id", "SVGRepo_bgCarrier", "stroke-width", "0"], ["id", "SVGRepo_tracerCarrier", "stroke-linecap", "round", "stroke-linejoin", "round"], ["id", "SVGRepo_iconCarrier"], ["d", "M19.375 5.063l-9.5 13.625-6.563-4.875-3.313 4.594 11.188 8.531 12.813-18.375z"], [1, "mrd-checkbox-custom", 3, "ngClass"], [1, "mrd-checkbox-custom-hover"]], template: function MrdCheckboxComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵprojectionDef(_c2$a);
+            i0.ɵɵelementStart(0, "div", 0);
+            i0.ɵɵlistener("click", function MrdCheckboxComponent_Template_div_click_0_listener($event) { return ctx.toggle($event); })("keydown", function MrdCheckboxComponent_Template_div_keydown_0_listener($event) { return ctx.taste($event); });
+            i0.ɵɵtemplate(1, MrdCheckboxComponent_span_1_Template, 3, 2, "span", 1);
+            i0.ɵɵtemplate(2, MrdCheckboxComponent_div_2_Template, 3, 5, "div", 2);
+            i0.ɵɵtemplate(3, MrdCheckboxComponent_div_3_Template, 3, 2, "div", 3);
+            i0.ɵɵelementStart(4, "span", 4, 5);
             i0.ɵɵprojection(6);
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
-            const checkboxlabel_r2 = i0.ɵɵreference(5);
+            const _r3 = i0.ɵɵreference(5);
             i0.ɵɵstyleProp("--box-height", ctx.checkboxHeight)("--box-width", ctx.checkboxWidth)("--bg-color", ctx.bgColor)("--bg-color-hover", ctx.bgColorHover)("--bg-color-checked", ctx.bgColorChecked)("--bg-color-checked-hover", ctx.bgColorCheckedHover)("--color", ctx.color)("--color-hover", ctx.colorHover)("--color-checked", ctx.colorChecked)("--color-checked-hover", ctx.colorCheckedHover)("--mrd-checkbox-checked-background", ctx.boxColorChecked)("--border", ctx.border)("--border-hover", ctx.borderHover)("--border-checked", ctx.borderChecked)("--border-checked-hover", ctx.borderCheckedHover);
             i0.ɵɵclassProp("rounded", ctx.rounded)("checked", ctx.checked && !ctx.indeterminate)("indeterminate", ctx.indeterminate);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(50, _c5$4, (ctx.formControl == null ? null : ctx.formControl.disabled) || ctx.disabled))("mrdToolTip", ctx.tooltipText)("showToolTip", ctx.tooltip && !ctx.tooltipDisabled)("position", ctx.tooltipPosition)("showOnTruncatedElement", ctx.tooltipIfTruncated ? checkboxlabel_r2 : undefined);
-            i0.ɵɵattribute("aria-checked", ctx.ariaChecked)("aria-disabled", (ctx.formControl == null ? null : ctx.formControl.disabled) || ctx.disabled);
-            i0.ɵɵadvance();
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(51, _c3$7, (ctx.formControl == null ? null : ctx.formControl.disabled) || ctx.disabled))("mrdToolTip", ctx.tooltipText)("showToolTip", ctx.tooltip && !ctx.tooltipDisabled)("position", ctx.tooltipPosition)("showOnTruncatedElement", ctx.tooltipIfTruncated ? _r3 : undefined);
+            i0.ɵɵattribute("aria-checked", ctx.ariaChecked)("aria-disabled", (ctx.formControl == null ? null : ctx.formControl.disabled) || ctx.disabled)("tabindex", ctx.istDeaktiviert || ctx.ohneTabStopp ? null : 0);
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.customIcons);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.customIcons);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.customHoverIcons);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵclassProp("singleLine", ctx.singleLine)("ellipsis", ctx.ellipsis);
-        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:block;width:fit-content}.mrd-checkbox-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;cursor:pointer;color:var(--color);background-color:var(--bg-color);border:var(--border);padding:4px 8px 4px 4px;line-height:1.25em}.mrd-checkbox-container.rounded[_ngcontent-%COMP%]{border-radius:999999px}.mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-checked], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-unchecked], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-checked-hover], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-unchecked-hover]{margin-right:0}.mrd-checkbox-container[_ngcontent-%COMP%]     [icon-checked], .mrd-checkbox-container[_ngcontent-%COMP%]     [icon-unchecked], .mrd-checkbox-container[_ngcontent-%COMP%]     [icon-checked-hover], .mrd-checkbox-container[_ngcontent-%COMP%]     [icon-unchecked-hover]{display:block;max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-height);min-height:var(--box-width);margin-right:6px}.mrd-checkbox-container.indeterminate[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{display:inline-flex;align-items:center;justify-content:center;background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-strich[_ngcontent-%COMP%]{width:60%;height:2px;background-color:#fff}.mrd-checkbox-container.checked[_ngcontent-%COMP%]{color:var(--color-checked);background-color:var(--bg-color-checked);border:var(--border-checked)}.mrd-checkbox-container.checked[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-width);min-height:var(--box-height);display:inline-block;border:2px solid rgba(0,0,0,.54);border-radius:2px;text-align:center;margin-right:6px}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-label[_ngcontent-%COMP%]{overflow:hidden}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-label.singleLine[_ngcontent-%COMP%]{white-space:nowrap}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-label.ellipsis[_ngcontent-%COMP%]{white-space:nowrap;text-overflow:ellipsis}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]{cursor:inherit}.mrd-checkbox-container.mrd-checkbox-disabled.indeterminate[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{border-color:#afa6a6}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]   .mrd-checkbox-box.checked[_ngcontent-%COMP%]{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]   .mrd-checkbox-label[_ngcontent-%COMP%]{color:#afa6a6}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled){color:var(--color-hover);background-color:var(--bg-color-hover);border:var(--border-hover)}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled).checked{color:var(--color-checked-hover);background-color:var(--bg-color-checked-hover);border:var(--border-checked-hover)}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled)   .mrd-checkbox-custom[_ngcontent-%COMP%]:not(.isHover){display:none}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled)   .mrd-checkbox-custom-hover[_ngcontent-%COMP%]{display:flex}.mrd-checkbox-custom[_ngcontent-%COMP%]{display:flex;flex-direction:column;justify-content:center;align-items:center}.mrd-checkbox-custom-hover[_ngcontent-%COMP%]{display:none;flex-direction:column;justify-content:center;align-items:center}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:block;width:-moz-fit-content;width:fit-content}.mrd-checkbox-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;cursor:pointer;color:var(--color);background-color:var(--bg-color);border:var(--border);padding:4px 8px 4px 4px;line-height:1.25em}.mrd-checkbox-container.rounded[_ngcontent-%COMP%]{border-radius:999999px}.mrd-checkbox-container[_ngcontent-%COMP%]:focus-visible{outline:none;box-shadow:0 0 0 2px currentColor}.mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-checked], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-unchecked], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-checked-hover], .mrd-checkbox-container.ohne-text[_ngcontent-%COMP%]     [icon-unchecked-hover]{margin-right:0}.mrd-checkbox-container[_ngcontent-%COMP%]     [icon-checked], .mrd-checkbox-container[_ngcontent-%COMP%]     [icon-unchecked], .mrd-checkbox-container[_ngcontent-%COMP%]     [icon-checked-hover], .mrd-checkbox-container[_ngcontent-%COMP%]     [icon-unchecked-hover]{display:block;max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-height);min-height:var(--box-width);margin-right:6px}.mrd-checkbox-container.indeterminate[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{display:inline-flex;align-items:center;justify-content:center;background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-strich[_ngcontent-%COMP%]{width:60%;height:2px;background-color:#fff}.mrd-checkbox-container.checked[_ngcontent-%COMP%]{color:var(--color-checked);background-color:var(--bg-color-checked);border:var(--border-checked)}.mrd-checkbox-container.checked[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-width);min-height:var(--box-height);display:inline-block;border:2px solid rgba(0,0,0,.54);border-radius:2px;text-align:center;margin-right:6px}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-label[_ngcontent-%COMP%]{overflow:hidden}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-label.singleLine[_ngcontent-%COMP%]{white-space:nowrap}.mrd-checkbox-container[_ngcontent-%COMP%]   .mrd-checkbox-label.ellipsis[_ngcontent-%COMP%]{white-space:nowrap;text-overflow:ellipsis}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]{cursor:inherit}.mrd-checkbox-container.mrd-checkbox-disabled.indeterminate[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]   .mrd-checkbox-box[_ngcontent-%COMP%]{border-color:#afa6a6}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]   .mrd-checkbox-box.checked[_ngcontent-%COMP%]{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled[_ngcontent-%COMP%]   .mrd-checkbox-label[_ngcontent-%COMP%]{color:#afa6a6}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled){color:var(--color-hover);background-color:var(--bg-color-hover);border:var(--border-hover)}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled).checked{color:var(--color-checked-hover);background-color:var(--bg-color-checked-hover);border:var(--border-checked-hover)}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled)   .mrd-checkbox-custom[_ngcontent-%COMP%]:not(.isHover){display:none}.mrd-checkbox-container[_ngcontent-%COMP%]:hover:not(.mrd-checkbox-disabled)   .mrd-checkbox-custom-hover[_ngcontent-%COMP%]{display:flex}.mrd-checkbox-custom[_ngcontent-%COMP%]{display:flex;flex-direction:column;justify-content:center;align-items:center}.mrd-checkbox-custom-hover[_ngcontent-%COMP%]{display:none;flex-direction:column;justify-content:center;align-items:center}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCheckboxComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCheckboxComponent, [{
         type: Component,
         args: [{ selector: 'mrd-checkbox', host: {
                     "[style.max-width]": "fitContent ? 'fit-content' : '100%'",
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-checkbox-container\" [ngClass]=\"{'mrd-checkbox-disabled': formControl?.disabled || disabled}\" (click)=\"toggle($event)\"\r\n  role=\"checkbox\" [attr.aria-checked]=\"ariaChecked\" [attr.aria-disabled]=\"formControl?.disabled || disabled\"\r\n  [mrdToolTip]=\"tooltipText\" [showToolTip]=\"tooltip && !tooltipDisabled\" [position]=\"tooltipPosition\" [showOnTruncatedElement]=\"tooltipIfTruncated ? checkboxlabel : undefined\"\r\n  [style.--box-height]=\"checkboxHeight\"\r\n  [style.--box-width]=\"checkboxWidth\"\r\n  [style.--bg-color]=\"bgColor\"\r\n  [style.--bg-color-hover]=\"bgColorHover\"\r\n  [style.--bg-color-checked]=\"bgColorChecked\"\r\n  [style.--bg-color-checked-hover]=\"bgColorCheckedHover\"\r\n  [style.--color]=\"color\"\r\n  [style.--color-hover]=\"colorHover\"\r\n  [style.--color-checked]=\"colorChecked\"\r\n  [style.--color-checked-hover]=\"colorCheckedHover\"\r\n  [style.--mrd-checkbox-checked-background]=\"boxColorChecked\"\r\n  [style.--border]=\"border\"\r\n  [style.--border-hover]=\"borderHover\"\r\n  [style.--border-checked]=\"borderChecked\"\r\n  [style.--border-checked-hover]=\"borderCheckedHover\"\r\n  [class.rounded]=\"rounded\"\r\n  [class.checked]=\"checked && !indeterminate\"\r\n  [class.indeterminate]=\"indeterminate\"\r\n  >\r\n  <span class=\"mrd-checkbox-box\" *ngIf=\"!customIcons\">\r\n    <span class=\"mrd-checkbox-strich\" *ngIf=\"indeterminate\"></span>\r\n    <ng-container *ngIf=\"checked && !indeterminate\">\r\n      <svg fill=\"#ffffff\" width=\"16px\" height=\"16px\" viewBox=\"-4 0 32 32\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" stroke=\"#000000\" stroke-width=\"0.00032\">\r\n        <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\r\n        <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g>\r\n        <g id=\"SVGRepo_iconCarrier\"> <title>check</title> <path d=\"M19.375 5.063l-9.5 13.625-6.563-4.875-3.313 4.594 11.188 8.531 12.813-18.375z\"></path></g>\r\n      </svg>\r\n    </ng-container>\r\n  </span>\r\n  <div class=\"mrd-checkbox-custom\" [ngClass]=\"{'isHover': !customHoverIcons}\" *ngIf=\"customIcons\">\r\n    <ng-content *ngIf=\"checked\" select=\"[icon-checked]\"></ng-content>\r\n    <ng-content *ngIf=\"!checked\" select=\"[icon-unchecked]\"></ng-content>\r\n  </div>\r\n  <div class=\"mrd-checkbox-custom-hover\" *ngIf=\"customHoverIcons\">\r\n    <ng-content *ngIf=\"checked\" select=\"[icon-checked-hover]\"></ng-content>\r\n    <ng-content *ngIf=\"!checked\" select=\"[icon-unchecked-hover]\"></ng-content>\r\n  </div>\r\n  \r\n  \r\n  <span #checkboxlabel class=\"mrd-checkbox-label\"\r\n    [class.singleLine]=\"singleLine\"\r\n    [class.ellipsis]=\"ellipsis\"\r\n    ><ng-content></ng-content></span>\r\n  </div>\r\n", styles: [":host{display:block;width:fit-content}.mrd-checkbox-container{display:flex;flex-direction:row;align-items:center;cursor:pointer;color:var(--color);background-color:var(--bg-color);border:var(--border);padding:4px 8px 4px 4px;line-height:1.25em}.mrd-checkbox-container.rounded{border-radius:999999px}.mrd-checkbox-container.ohne-text .mrd-checkbox-box,.mrd-checkbox-container.ohne-text ::ng-deep [icon-checked],.mrd-checkbox-container.ohne-text ::ng-deep [icon-unchecked],.mrd-checkbox-container.ohne-text ::ng-deep [icon-checked-hover],.mrd-checkbox-container.ohne-text ::ng-deep [icon-unchecked-hover]{margin-right:0}.mrd-checkbox-container ::ng-deep [icon-checked],.mrd-checkbox-container ::ng-deep [icon-unchecked],.mrd-checkbox-container ::ng-deep [icon-checked-hover],.mrd-checkbox-container ::ng-deep [icon-unchecked-hover]{display:block;max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-height);min-height:var(--box-width);margin-right:6px}.mrd-checkbox-container.indeterminate .mrd-checkbox-box{display:inline-flex;align-items:center;justify-content:center;background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container .mrd-checkbox-strich{width:60%;height:2px;background-color:#fff}.mrd-checkbox-container.checked{color:var(--color-checked);background-color:var(--bg-color-checked);border:var(--border-checked)}.mrd-checkbox-container.checked .mrd-checkbox-box{background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container .mrd-checkbox-box{max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-width);min-height:var(--box-height);display:inline-block;border:2px solid rgba(0,0,0,.54);border-radius:2px;text-align:center;margin-right:6px}.mrd-checkbox-container .mrd-checkbox-label{overflow:hidden}.mrd-checkbox-container .mrd-checkbox-label.singleLine{white-space:nowrap}.mrd-checkbox-container .mrd-checkbox-label.ellipsis{white-space:nowrap;text-overflow:ellipsis}.mrd-checkbox-container.mrd-checkbox-disabled{cursor:inherit}.mrd-checkbox-container.mrd-checkbox-disabled.indeterminate .mrd-checkbox-box{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled .mrd-checkbox-box{border-color:#afa6a6}.mrd-checkbox-container.mrd-checkbox-disabled .mrd-checkbox-box.checked{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled .mrd-checkbox-label{color:#afa6a6}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled){color:var(--color-hover);background-color:var(--bg-color-hover);border:var(--border-hover)}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled).checked{color:var(--color-checked-hover);background-color:var(--bg-color-checked-hover);border:var(--border-checked-hover)}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled) .mrd-checkbox-custom:not(.isHover){display:none}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled) .mrd-checkbox-custom-hover{display:flex}.mrd-checkbox-custom{display:flex;flex-direction:column;justify-content:center;align-items:center}.mrd-checkbox-custom-hover{display:none;flex-direction:column;justify-content:center;align-items:center}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { label: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-checkbox-container\" [ngClass]=\"{'mrd-checkbox-disabled': formControl?.disabled || disabled}\" (click)=\"toggle($event)\"\r\n  role=\"checkbox\" [attr.aria-checked]=\"ariaChecked\" [attr.aria-disabled]=\"formControl?.disabled || disabled\"\r\n  [attr.tabindex]=\"istDeaktiviert || ohneTabStopp ? null : 0\" (keydown)=\"taste($event)\"\r\n  [mrdToolTip]=\"tooltipText\" [showToolTip]=\"tooltip && !tooltipDisabled\" [position]=\"tooltipPosition\" [showOnTruncatedElement]=\"tooltipIfTruncated ? checkboxlabel : undefined\"\r\n  [style.--box-height]=\"checkboxHeight\" \r\n  [style.--box-width]=\"checkboxWidth\"\r\n  [style.--bg-color]=\"bgColor\"\r\n  [style.--bg-color-hover]=\"bgColorHover\"\r\n  [style.--bg-color-checked]=\"bgColorChecked\"\r\n  [style.--bg-color-checked-hover]=\"bgColorCheckedHover\"\r\n  [style.--color]=\"color\"\r\n  [style.--color-hover]=\"colorHover\"\r\n  [style.--color-checked]=\"colorChecked\"\r\n  [style.--color-checked-hover]=\"colorCheckedHover\"\r\n  [style.--mrd-checkbox-checked-background]=\"boxColorChecked\"\r\n  [style.--border]=\"border\"\r\n  [style.--border-hover]=\"borderHover\"\r\n  [style.--border-checked]=\"borderChecked\"\r\n  [style.--border-checked-hover]=\"borderCheckedHover\"\r\n  [class.rounded]=\"rounded\"\r\n  [class.checked]=\"checked && !indeterminate\"\r\n  [class.indeterminate]=\"indeterminate\"\r\n  >\r\n  <span class=\"mrd-checkbox-box\" *ngIf=\"!customIcons\">\r\n    <span class=\"mrd-checkbox-strich\" *ngIf=\"indeterminate\"></span>\r\n    <ng-container *ngIf=\"checked && !indeterminate\">\r\n      <svg fill=\"#ffffff\" width=\"16px\" height=\"16px\" viewBox=\"-4 0 32 32\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" stroke=\"#000000\" stroke-width=\"0.00032\">\r\n        <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\r\n        <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g>\r\n        <g id=\"SVGRepo_iconCarrier\"> <title>check</title> <path d=\"M19.375 5.063l-9.5 13.625-6.563-4.875-3.313 4.594 11.188 8.531 12.813-18.375z\"></path></g>\r\n      </svg>\r\n    </ng-container>\r\n  </span>\r\n  <div class=\"mrd-checkbox-custom\" [ngClass]=\"{'isHover': !customHoverIcons}\" *ngIf=\"customIcons\">\r\n    <ng-content *ngIf=\"checked\" select=\"[icon-checked]\"></ng-content>\r\n    <ng-content *ngIf=\"!checked\" select=\"[icon-unchecked]\"></ng-content>\r\n  </div>\r\n  <div class=\"mrd-checkbox-custom-hover\" *ngIf=\"customHoverIcons\">\r\n    <ng-content *ngIf=\"checked\" select=\"[icon-checked-hover]\"></ng-content>\r\n    <ng-content *ngIf=\"!checked\" select=\"[icon-unchecked-hover]\"></ng-content>\r\n  </div>\r\n  \r\n  \r\n  <span #checkboxlabel class=\"mrd-checkbox-label\"\r\n    [class.singleLine]=\"singleLine\"\r\n    [class.ellipsis]=\"ellipsis\"\r\n  ><ng-content></ng-content></span>\r\n</div>\r\n", styles: [":host{display:block;width:-moz-fit-content;width:fit-content}.mrd-checkbox-container{display:flex;flex-direction:row;align-items:center;cursor:pointer;color:var(--color);background-color:var(--bg-color);border:var(--border);padding:4px 8px 4px 4px;line-height:1.25em}.mrd-checkbox-container.rounded{border-radius:999999px}.mrd-checkbox-container:focus-visible{outline:none;box-shadow:0 0 0 2px currentColor}.mrd-checkbox-container.ohne-text .mrd-checkbox-box,.mrd-checkbox-container.ohne-text ::ng-deep [icon-checked],.mrd-checkbox-container.ohne-text ::ng-deep [icon-unchecked],.mrd-checkbox-container.ohne-text ::ng-deep [icon-checked-hover],.mrd-checkbox-container.ohne-text ::ng-deep [icon-unchecked-hover]{margin-right:0}.mrd-checkbox-container ::ng-deep [icon-checked],.mrd-checkbox-container ::ng-deep [icon-unchecked],.mrd-checkbox-container ::ng-deep [icon-checked-hover],.mrd-checkbox-container ::ng-deep [icon-unchecked-hover]{display:block;max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-height);min-height:var(--box-width);margin-right:6px}.mrd-checkbox-container.indeterminate .mrd-checkbox-box{display:inline-flex;align-items:center;justify-content:center;background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container .mrd-checkbox-strich{width:60%;height:2px;background-color:#fff}.mrd-checkbox-container.checked{color:var(--color-checked);background-color:var(--bg-color-checked);border:var(--border-checked)}.mrd-checkbox-container.checked .mrd-checkbox-box{background-color:var(--mrd-checkbox-checked-background, #65B32E);border:none}.mrd-checkbox-container .mrd-checkbox-box{max-height:var(--box-height);max-width:var(--box-width);height:var(--box-height);width:var(--box-width);min-width:var(--box-width);min-height:var(--box-height);display:inline-block;border:2px solid rgba(0,0,0,.54);border-radius:2px;text-align:center;margin-right:6px}.mrd-checkbox-container .mrd-checkbox-label{overflow:hidden}.mrd-checkbox-container .mrd-checkbox-label.singleLine{white-space:nowrap}.mrd-checkbox-container .mrd-checkbox-label.ellipsis{white-space:nowrap;text-overflow:ellipsis}.mrd-checkbox-container.mrd-checkbox-disabled{cursor:inherit}.mrd-checkbox-container.mrd-checkbox-disabled.indeterminate .mrd-checkbox-box{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled .mrd-checkbox-box{border-color:#afa6a6}.mrd-checkbox-container.mrd-checkbox-disabled .mrd-checkbox-box.checked{background-color:#afa6a6af}.mrd-checkbox-container.mrd-checkbox-disabled .mrd-checkbox-label{color:#afa6a6}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled){color:var(--color-hover);background-color:var(--bg-color-hover);border:var(--border-hover)}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled).checked{color:var(--color-checked-hover);background-color:var(--bg-color-checked-hover);border:var(--border-checked-hover)}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled) .mrd-checkbox-custom:not(.isHover){display:none}.mrd-checkbox-container:hover:not(.mrd-checkbox-disabled) .mrd-checkbox-custom-hover{display:flex}.mrd-checkbox-custom{display:flex;flex-direction:column;justify-content:center;align-items:center}.mrd-checkbox-custom-hover{display:none;flex-direction:column;justify-content:center;align-items:center}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { label: [{
             type: ViewChild,
             args: ['checkboxlabel']
         }], formControl: [{
@@ -6494,6 +6566,9 @@ class MrdCheckboxComponent extends BaseObject {
         }], controlled: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
+        }], ohneTabStopp: [{
+            type: Input,
+            args: [{ transform: booleanAttribute }]
         }], stopPropagation: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
@@ -6502,7 +6577,6 @@ class MrdCheckboxComponent extends BaseObject {
         }], indeterminateChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdCheckboxComponent, { className: "MrdCheckboxComponent", filePath: "lib/modules/mrd-checkbox/components/mrd-checkbox/mrd-checkbox.component.ts", lineNumber: 21 }); })();
 
 /**
  * Dieses Modul stellt den Mrd-Checkbox zur Verfügung.
@@ -6511,12 +6585,12 @@ class MrdCheckboxComponent extends BaseObject {
  * @class MrdCheckboxModule
  */
 class MrdCheckboxModule {
-    /** @nocollapse */ static ɵfac = function MrdCheckboxModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdCheckboxModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdCheckboxModule_Factory(t) { return new (t || MrdCheckboxModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdCheckboxModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdTooltipModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCheckboxModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCheckboxModule, [{
         type: NgModule,
         args: [{
                 declarations: [MrdCheckboxComponent],
@@ -6531,9 +6605,6 @@ class MrdCheckboxModule {
         MrdTooltipModule], exports: [MrdCheckboxComponent] }); })();
 
 const _c0$x = ["chipText"];
-const _c1$j = ["*"];
-const _c2$9 = a0 => ({ "cursor": a0 });
-const _c3$6 = a0 => ({ "pointer-events": a0 });
 function MrdChipComponent_mrd_icon_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon", 6);
 } if (rf & 2) {
@@ -6543,24 +6614,27 @@ function MrdChipComponent_mrd_icon_2_Template(rf, ctx) { if (rf & 1) {
 function MrdChipComponent_mrd_icon_6_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon", 6);
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("svgIcon", ctx_r0.suffixIcon);
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("svgIcon", ctx_r2.suffixIcon);
 } }
 function MrdChipComponent_mrd_button_7_Template(rf, ctx) { if (rf & 1) {
-    const _r2 = i0.ɵɵgetCurrentView();
+    const _r5 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-button", 7);
-    i0.ɵɵlistener("click", function MrdChipComponent_mrd_button_7_Template_mrd_button_click_0_listener($event) { i0.ɵɵrestoreView(_r2); const ctx_r0 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r0.closeClicked($event)); });
+    i0.ɵɵlistener("click", function MrdChipComponent_mrd_button_7_Template_mrd_button_click_0_listener($event) { i0.ɵɵrestoreView(_r5); const ctx_r4 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r4.closeClicked($event)); });
     i0.ɵɵelementStart(1, "span", 8);
     i0.ɵɵnamespaceSVG();
     i0.ɵɵelementStart(2, "svg", 9)(3, "g", 10)(4, "g", 11);
     i0.ɵɵelement(5, "path", 12)(6, "path", 13);
     i0.ɵɵelementEnd()()()()();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("disabled", ctx_r0.disabled);
-    i0.ɵɵadvance();
-    i0.ɵɵstyleProp("--chip-close-icon-color", ctx_r0.closeIconColor)("--chip-close-icon-cross-color", ctx_r0.closeIconCrossColor);
+    const ctx_r3 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("disabled", ctx_r3.disabled);
+    i0.ɵɵadvance(1);
+    i0.ɵɵstyleProp("--chip-close-icon-color", ctx_r3.closeIconColor)("--chip-close-icon-cross-color", ctx_r3.closeIconCrossColor);
 } }
+const _c1$j = function (a0) { return { "cursor": a0 }; };
+const _c2$9 = function (a0) { return { "pointer-events": a0 }; };
+const _c3$6 = ["*"];
 /** Hintergrund eines nicht gewaehlten bzw. deaktivierten Chips */
 const NEUTRALER_HINTERGRUND = '#ced9dd';
 const DEAKTIVIERTE_SCHRIFT = '#a6a6a6';
@@ -6716,45 +6790,45 @@ class MrdChipComponent {
             ? ColorUtil.shouldTextBeDark(this.closeIconColor) ? '#000000' : '#ffffff'
             : iconBgDark ? '#ffffff' : '#000000';
     }
-    /** @nocollapse */ static ɵfac = function MrdChipComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdChipComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdChipComponent_Factory(t) { return new (t || MrdChipComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdChipComponent, selectors: [["mrd-chip"]], viewQuery: function MrdChipComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(_c0$x, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.chipText = _t.first);
-        } }, inputs: { primary: [2, "primary", "primary", booleanAttribute], accent: [2, "accent", "accent", booleanAttribute], warn: [2, "warn", "warn", booleanAttribute], color: [2, "color", "color", colorThemeAttribute], backgroundColor: [2, "backgroundColor", "backgroundColor", colorAttribute], clickable: [2, "clickable", "clickable", booleanAttribute], closeable: [2, "closeable", "closeable", booleanAttribute], prefixIcon: "prefixIcon", suffixIcon: "suffixIcon", disabled: [2, "disabled", "disabled", booleanAttribute], selectable: [2, "selectable", "selectable", booleanAttribute], selected: [2, "selected", "selected", booleanAttribute], controlled: [2, "controlled", "controlled", booleanAttribute], closeIconColor: [2, "closeIconColor", "closeIconColor", colorAttribute], closeIconCrossColor: [2, "closeIconCrossColor", "closeIconCrossColor", colorAttribute] }, outputs: { close: "close", selectedChange: "selectedChange" }, standalone: false, ngContentSelectors: _c1$j, decls: 8, vars: 16, consts: [["chipText", ""], [1, "mrd-chip-container", 3, "click", "ngStyle"], [1, "mrd-chip-content", 3, "ngStyle"], [3, "svgIcon", 4, "ngIf"], ["showIfTruncated", "", 1, "mrd-chip-text", 3, "mrdToolTip"], ["icon-button", "", "fullIcon", "", "diameter", "1em", 3, "disabled", "click", 4, "ngIf"], [3, "svgIcon"], ["icon-button", "", "fullIcon", "", "diameter", "1em", 3, "click", "disabled"], ["mrd-icon", "", 1, "chip-close-icon"], ["xmlns", "http://www.w3.org/2000/svg", "width", "100%", "height", "100%", "viewBox", "0 0 36 36", "fit", "", "preserveAspectRatio", "xMidYMid meet", "focusable", "false"], ["transform", "translate(0 0.001)"], ["id", "X-gross-hellgrau", "transform", "translate(0 -0.001)"], ["d", "M195.722,2783.271a18,18,0,1,1-25.456,0A18,18,0,0,1,195.722,2783.271Z", "transform", "translate(-164.994 -2778)", 1, "kreis"], ["d", "M-184.391-11.15l-2.953-2.953L-190.3-11.15a1.581,1.581,0,0,1-1.12.464,1.581,1.581,0,0,1-1.12-.464,1.585,1.585,0,0,1,0-2.241l2.953-2.953-2.953-2.953a1.584,1.584,0,0,1,0-2.24,1.584,1.584,0,0,1,2.24,0l2.953,2.953,2.953-2.953a1.584,1.584,0,0,1,2.24,0,1.584,1.584,0,0,1,0,2.24l-2.953,2.953,2.953,2.953a1.585,1.585,0,0,1,0,2.241,1.579,1.579,0,0,1-1.12.464A1.579,1.579,0,0,1-184.391-11.15Z", "transform", "translate(205.343 34.343)", 1, "x"]], template: function MrdChipComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { primary: ["primary", "primary", booleanAttribute], accent: ["accent", "accent", booleanAttribute], warn: ["warn", "warn", booleanAttribute], color: ["color", "color", colorThemeAttribute], backgroundColor: ["backgroundColor", "backgroundColor", colorAttribute], clickable: ["clickable", "clickable", booleanAttribute], closeable: ["closeable", "closeable", booleanAttribute], prefixIcon: "prefixIcon", suffixIcon: "suffixIcon", disabled: ["disabled", "disabled", booleanAttribute], selectable: ["selectable", "selectable", booleanAttribute], selected: ["selected", "selected", booleanAttribute], controlled: ["controlled", "controlled", booleanAttribute], closeIconColor: ["closeIconColor", "closeIconColor", colorAttribute], closeIconCrossColor: ["closeIconCrossColor", "closeIconCrossColor", colorAttribute] }, outputs: { close: "close", selectedChange: "selectedChange" }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c3$6, decls: 8, vars: 16, consts: [[1, "mrd-chip-container", 3, "ngStyle", "click"], [1, "mrd-chip-content", 3, "ngStyle"], [3, "svgIcon", 4, "ngIf"], ["showIfTruncated", "", 1, "mrd-chip-text", 3, "mrdToolTip"], ["chipText", ""], ["icon-button", "", "fullIcon", "", "diameter", "1em", 3, "disabled", "click", 4, "ngIf"], [3, "svgIcon"], ["icon-button", "", "fullIcon", "", "diameter", "1em", 3, "disabled", "click"], ["mrd-icon", "", 1, "chip-close-icon"], ["xmlns", "http://www.w3.org/2000/svg", "width", "100%", "height", "100%", "viewBox", "0 0 36 36", "fit", "", "preserveAspectRatio", "xMidYMid meet", "focusable", "false"], ["transform", "translate(0 0.001)"], ["id", "X-gross-hellgrau", "transform", "translate(0 -0.001)"], ["d", "M195.722,2783.271a18,18,0,1,1-25.456,0A18,18,0,0,1,195.722,2783.271Z", "transform", "translate(-164.994 -2778)", 1, "kreis"], ["d", "M-184.391-11.15l-2.953-2.953L-190.3-11.15a1.581,1.581,0,0,1-1.12.464,1.581,1.581,0,0,1-1.12-.464,1.585,1.585,0,0,1,0-2.241l2.953-2.953-2.953-2.953a1.584,1.584,0,0,1,0-2.24,1.584,1.584,0,0,1,2.24,0l2.953,2.953,2.953-2.953a1.584,1.584,0,0,1,2.24,0,1.584,1.584,0,0,1,0,2.24l-2.953,2.953,2.953,2.953a1.585,1.585,0,0,1,0,2.241,1.579,1.579,0,0,1-1.12.464A1.579,1.579,0,0,1-184.391-11.15Z", "transform", "translate(205.343 34.343)", 1, "x"]], template: function MrdChipComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
-            i0.ɵɵelementStart(0, "div", 1);
+            i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵlistener("click", function MrdChipComponent_Template_div_click_0_listener() { return ctx.chipGeklickt(); });
-            i0.ɵɵelementStart(1, "div", 2);
-            i0.ɵɵtemplate(2, MrdChipComponent_mrd_icon_2_Template, 1, 1, "mrd-icon", 3);
-            i0.ɵɵelementStart(3, "div", 4, 0);
+            i0.ɵɵelementStart(1, "div", 1);
+            i0.ɵɵtemplate(2, MrdChipComponent_mrd_icon_2_Template, 1, 1, "mrd-icon", 2);
+            i0.ɵɵelementStart(3, "div", 3, 4);
             i0.ɵɵprojection(5);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(6, MrdChipComponent_mrd_icon_6_Template, 1, 1, "mrd-icon", 3);
+            i0.ɵɵtemplate(6, MrdChipComponent_mrd_icon_6_Template, 1, 1, "mrd-icon", 2);
             i0.ɵɵelementEnd();
             i0.ɵɵtemplate(7, MrdChipComponent_mrd_button_7_Template, 7, 5, "mrd-button", 5);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
             i0.ɵɵstyleProp("--chip-color", ctx.color)("--chip-background-color", ctx.backgroundColor);
-            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(12, _c2$9, ctx.istKlickbar ? "pointer" : "default"));
+            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(12, _c1$j, ctx.istKlickbar ? "pointer" : "default"));
             i0.ɵɵattribute("role", ctx.selectable ? "option" : null)("aria-selected", ctx.selectable ? ctx.selected : null);
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(14, _c3$6, ctx.disabled ? "none" : "auto"));
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(14, _c2$9, ctx.disabled ? "none" : "auto"));
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.prefixIcon);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("mrdToolTip", ctx.chipTextValue);
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", ctx.suffixIcon);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.closeable);
-        } }, dependencies: [i1$1.NgIf, i1$1.NgStyle, MrdIconComponent, MrdButtonComponent, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;justify-content:center;align-items:center;width:fit-content;max-width:100%}.mrd-chip-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;padding:.125em .7em;gap:1em;border-radius:2em;background-color:var(--chip-background-color);max-width:100%}.mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;width:100%;gap:.5em;line-height:1.5em;max-width:100%;min-width:calc(100% - 2em)}.mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-content[_ngcontent-%COMP%]   .mrd-chip-text[_ngcontent-%COMP%]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--chip-color)}.mrd-chip-container[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%], .mrd-chip-container[_ngcontent-%COMP%]   span[mrd-icon].chip-close-icon[_ngcontent-%COMP%]{display:block;min-width:1em;width:1em;height:1em}.mrd-chip-container[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.kreis[_ngcontent-%COMP%], .mrd-chip-container[_ngcontent-%COMP%]   span[mrd-icon].chip-close-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.kreis[_ngcontent-%COMP%]{fill:var(--chip-close-icon-color)}.mrd-chip-container[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.x[_ngcontent-%COMP%], .mrd-chip-container[_ngcontent-%COMP%]   span[mrd-icon].chip-close-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.x[_ngcontent-%COMP%]{fill:var(--chip-close-icon-cross-color)}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgIf, i1$1.NgStyle, MrdIconComponent, MrdButtonComponent, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;justify-content:center;align-items:center;width:-moz-fit-content;width:fit-content;max-width:100%}.mrd-chip-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;padding:.125em .7em;gap:1em;border-radius:2em;background-color:var(--chip-background-color);max-width:100%}.mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;width:100%;gap:.5em;line-height:1.5em;max-width:100%;min-width:calc(100% - 2em)}.mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-content[_ngcontent-%COMP%]   .mrd-chip-text[_ngcontent-%COMP%]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--chip-color)}.mrd-chip-container[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%], .mrd-chip-container[_ngcontent-%COMP%]   span[mrd-icon].chip-close-icon[_ngcontent-%COMP%]{display:block;min-width:1em;width:1em;height:1em}.mrd-chip-container[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.kreis[_ngcontent-%COMP%], .mrd-chip-container[_ngcontent-%COMP%]   span[mrd-icon].chip-close-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.kreis[_ngcontent-%COMP%]{fill:var(--chip-close-icon-color)}.mrd-chip-container[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.x[_ngcontent-%COMP%], .mrd-chip-container[_ngcontent-%COMP%]   span[mrd-icon].chip-close-icon[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%]   path.x[_ngcontent-%COMP%]{fill:var(--chip-close-icon-cross-color)}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdChipComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdChipComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-chip', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-chip-container\"\r\n  [ngStyle]=\"{ 'cursor': istKlickbar ? 'pointer' : 'default' }\"\r\n  [attr.role]=\"selectable ? 'option' : null\"\r\n  [attr.aria-selected]=\"selectable ? selected : null\"\r\n  (click)=\"chipGeklickt()\"\r\n  [style.--chip-color]=\"color\"\r\n  [style.--chip-background-color]=\"backgroundColor\"\r\n  >\r\n  <div class=\"mrd-chip-content\" [ngStyle]=\"{'pointer-events': disabled ? 'none' : 'auto'}\">\r\n    <mrd-icon *ngIf=\"prefixIcon\" [svgIcon]=\"prefixIcon\"></mrd-icon>\r\n    <div #chipText class=\"mrd-chip-text\" [mrdToolTip]=\"chipTextValue\" showIfTruncated>\r\n      <ng-content></ng-content>\r\n    </div>\r\n    <mrd-icon *ngIf=\"suffixIcon\" [svgIcon]=\"suffixIcon\"></mrd-icon>\r\n  </div>\r\n\r\n  <mrd-button icon-button fullIcon diameter=\"1em\" (click)=\"closeClicked($event)\" [disabled]=\"disabled\" *ngIf=\"closeable\">\r\n    <!-- <mrd-icon svgIcon=\"mrd_close_grey\"></mrd-icon> -->\r\n     <span mrd-icon [style.--chip-close-icon-color]=\"closeIconColor\" [style.--chip-close-icon-cross-color]=\"closeIconCrossColor\" class=\"chip-close-icon\">\r\n      <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 36 36\" fit=\"\" preserveAspectRatio=\"xMidYMid meet\" focusable=\"false\">\r\n        <g transform=\"translate(0 0.001)\">\r\n          <g id=\"X-gross-hellgrau\" transform=\"translate(0 -0.001)\">\r\n            <path class=\"kreis\" d=\"M195.722,2783.271a18,18,0,1,1-25.456,0A18,18,0,0,1,195.722,2783.271Z\" transform=\"translate(-164.994 -2778)\"></path>\r\n            <path class=\"x\" d=\"M-184.391-11.15l-2.953-2.953L-190.3-11.15a1.581,1.581,0,0,1-1.12.464,1.581,1.581,0,0,1-1.12-.464,1.585,1.585,0,0,1,0-2.241l2.953-2.953-2.953-2.953a1.584,1.584,0,0,1,0-2.24,1.584,1.584,0,0,1,2.24,0l2.953,2.953,2.953-2.953a1.584,1.584,0,0,1,2.24,0,1.584,1.584,0,0,1,0,2.24l-2.953,2.953,2.953,2.953a1.585,1.585,0,0,1,0,2.241,1.579,1.579,0,0,1-1.12.464A1.579,1.579,0,0,1-184.391-11.15Z\" transform=\"translate(205.343 34.343)\"></path>\r\n          </g>\r\n        </g>\r\n      </svg>\r\n     </span>\r\n  </mrd-button>\r\n</div>\r\n", styles: [":host{display:flex;flex-direction:column;justify-content:center;align-items:center;width:fit-content;max-width:100%}.mrd-chip-container{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;padding:.125em .7em;gap:1em;border-radius:2em;background-color:var(--chip-background-color);max-width:100%}.mrd-chip-container .mrd-chip-content{display:flex;flex-direction:row;align-items:center;width:100%;gap:.5em;line-height:1.5em;max-width:100%;min-width:calc(100% - 2em)}.mrd-chip-container .mrd-chip-content .mrd-chip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--chip-color)}.mrd-chip-container mrd-icon,.mrd-chip-container span[mrd-icon].chip-close-icon{display:block;min-width:1em;width:1em;height:1em}.mrd-chip-container mrd-icon svg path.kreis,.mrd-chip-container span[mrd-icon].chip-close-icon svg path.kreis{fill:var(--chip-close-icon-color)}.mrd-chip-container mrd-icon svg path.x,.mrd-chip-container span[mrd-icon].chip-close-icon svg path.x{fill:var(--chip-close-icon-cross-color)}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { chipText: [{
+        args: [{ selector: 'mrd-chip', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-chip-container\"\r\n  [ngStyle]=\"{ 'cursor': istKlickbar ? 'pointer' : 'default' }\"\r\n  [attr.role]=\"selectable ? 'option' : null\"\r\n  [attr.aria-selected]=\"selectable ? selected : null\"\r\n  (click)=\"chipGeklickt()\"\r\n  [style.--chip-color]=\"color\"\r\n  [style.--chip-background-color]=\"backgroundColor\"\r\n>\r\n  <div class=\"mrd-chip-content\" [ngStyle]=\"{'pointer-events': disabled ? 'none' : 'auto'}\">\r\n    <mrd-icon *ngIf=\"prefixIcon\" [svgIcon]=\"prefixIcon\"></mrd-icon>\r\n    <div #chipText class=\"mrd-chip-text\" [mrdToolTip]=\"chipTextValue\" showIfTruncated>\r\n      <ng-content></ng-content>\r\n    </div>\r\n    <mrd-icon *ngIf=\"suffixIcon\" [svgIcon]=\"suffixIcon\"></mrd-icon>\r\n  </div>\r\n\r\n  <mrd-button icon-button fullIcon diameter=\"1em\" (click)=\"closeClicked($event)\" [disabled]=\"disabled\" *ngIf=\"closeable\">\r\n    <!-- <mrd-icon svgIcon=\"mrd_close_grey\"></mrd-icon> -->\r\n     <span mrd-icon [style.--chip-close-icon-color]=\"closeIconColor\" [style.--chip-close-icon-cross-color]=\"closeIconCrossColor\" class=\"chip-close-icon\">\r\n      <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 36 36\" fit=\"\" preserveAspectRatio=\"xMidYMid meet\" focusable=\"false\">\r\n        <g transform=\"translate(0 0.001)\">\r\n          <g id=\"X-gross-hellgrau\" transform=\"translate(0 -0.001)\">\r\n            <path class=\"kreis\" d=\"M195.722,2783.271a18,18,0,1,1-25.456,0A18,18,0,0,1,195.722,2783.271Z\" transform=\"translate(-164.994 -2778)\"></path>\r\n            <path class=\"x\" d=\"M-184.391-11.15l-2.953-2.953L-190.3-11.15a1.581,1.581,0,0,1-1.12.464,1.581,1.581,0,0,1-1.12-.464,1.585,1.585,0,0,1,0-2.241l2.953-2.953-2.953-2.953a1.584,1.584,0,0,1,0-2.24,1.584,1.584,0,0,1,2.24,0l2.953,2.953,2.953-2.953a1.584,1.584,0,0,1,2.24,0,1.584,1.584,0,0,1,0,2.24l-2.953,2.953,2.953,2.953a1.585,1.585,0,0,1,0,2.241,1.579,1.579,0,0,1-1.12.464A1.579,1.579,0,0,1-184.391-11.15Z\" transform=\"translate(205.343 34.343)\"></path>\r\n          </g>\r\n        </g>\r\n      </svg>\r\n     </span>\r\n  </mrd-button>\r\n</div>\r\n", styles: [":host{display:flex;flex-direction:column;justify-content:center;align-items:center;width:-moz-fit-content;width:fit-content;max-width:100%}.mrd-chip-container{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;padding:.125em .7em;gap:1em;border-radius:2em;background-color:var(--chip-background-color);max-width:100%}.mrd-chip-container .mrd-chip-content{display:flex;flex-direction:row;align-items:center;width:100%;gap:.5em;line-height:1.5em;max-width:100%;min-width:calc(100% - 2em)}.mrd-chip-container .mrd-chip-content .mrd-chip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--chip-color)}.mrd-chip-container mrd-icon,.mrd-chip-container span[mrd-icon].chip-close-icon{display:block;min-width:1em;width:1em;height:1em}.mrd-chip-container mrd-icon svg path.kreis,.mrd-chip-container span[mrd-icon].chip-close-icon svg path.kreis{fill:var(--chip-close-icon-color)}.mrd-chip-container mrd-icon svg path.x,.mrd-chip-container span[mrd-icon].chip-close-icon svg path.x{fill:var(--chip-close-icon-cross-color)}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { chipText: [{
             type: ViewChild,
             args: ['chipText']
         }], primary: [{
@@ -6807,7 +6881,6 @@ class MrdChipComponent {
         }], selectedChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdChipComponent, { className: "MrdChipComponent", filePath: "lib/modules/mrd-chip/components/mrd-chip/mrd-chip.component.ts", lineNumber: 18 }); })();
 
 /**
  * Dieses Modul stellt den Mrd-Chip zur Verfügung.
@@ -6816,14 +6889,14 @@ class MrdChipComponent {
  * @class MrdChipModule
  */
 class MrdChipModule {
-    /** @nocollapse */ static ɵfac = function MrdChipModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdChipModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdChipModule_Factory(t) { return new (t || MrdChipModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdChipModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdIconModule,
             MrdButtonModule,
             MrdTooltipModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdChipModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdChipModule, [{
         type: NgModule,
         args: [{
                 declarations: [MrdChipComponent],
@@ -6900,17 +6973,17 @@ class MrdRadioButtonComponent extends BaseObject {
     fokussieren() {
         this.kreis?.nativeElement.focus();
     }
-    /** @nocollapse */ static ɵfac = function MrdRadioButtonComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdRadioButtonComponent)(i0.ɵɵdirectiveInject(MRD_RADIO_GROUP), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdRadioButtonComponent_Factory(t) { return new (t || MrdRadioButtonComponent)(i0.ɵɵdirectiveInject(MRD_RADIO_GROUP), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdRadioButtonComponent, selectors: [["mrd-radio-button"]], viewQuery: function MrdRadioButtonComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(_c0$w, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.kreis = _t.first);
-        } }, inputs: { value: "value", disabled: [2, "disabled", "disabled", booleanAttribute] }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c1$i, decls: 6, vars: 7, consts: [["kreis", ""], [1, "mrd-radio-container", 3, "click"], ["role", "radio", 1, "mrd-radio-kreis", 3, "keydown", "tabIndex"], [1, "mrd-radio-punkt"], [1, "mrd-radio-label"]], template: function MrdRadioButtonComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { value: "value", disabled: ["disabled", "disabled", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c1$i, decls: 6, vars: 7, consts: [[1, "mrd-radio-container", 3, "click"], ["role", "radio", 1, "mrd-radio-kreis", 3, "tabIndex", "keydown"], ["kreis", ""], [1, "mrd-radio-punkt"], [1, "mrd-radio-label"]], template: function MrdRadioButtonComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
-            i0.ɵɵelementStart(0, "div", 1);
+            i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵlistener("click", function MrdRadioButtonComponent_Template_div_click_0_listener() { return ctx.geklickt(); });
-            i0.ɵɵelementStart(1, "span", 2, 0);
+            i0.ɵɵelementStart(1, "span", 1, 2);
             i0.ɵɵlistener("keydown", function MrdRadioButtonComponent_Template_span_keydown_1_listener($event) { return ctx.taste($event); });
             i0.ɵɵelement(3, "span", 3);
             i0.ɵɵelementEnd();
@@ -6919,18 +6992,18 @@ class MrdRadioButtonComponent extends BaseObject {
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
             i0.ɵɵclassProp("ausgewaehlt", ctx.ausgewaehlt)("deaktiviert", ctx.disabled);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("tabIndex", ctx.tabIndex);
             i0.ɵɵattribute("aria-checked", ctx.ausgewaehlt)("aria-disabled", ctx.disabled);
-        } }, styles: ["[_nghost-%COMP%]{display:block;width:fit-content}.mrd-radio-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:8px;padding:4px 0;line-height:1.25em;cursor:pointer}.mrd-radio-kreis[_ngcontent-%COMP%]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:18px;min-width:18px;height:18px;border:2px solid rgba(0,0,0,.54);border-radius:50%;outline:none;transition:border-color .15s}.mrd-radio-kreis[_ngcontent-%COMP%]:focus-visible{box-shadow:0 0 0 3px #e0f0d4}.mrd-radio-punkt[_ngcontent-%COMP%]{width:8px;height:8px;border-radius:50%;background-color:#65b32e;transform:scale(0);transition:transform .15s}.mrd-radio-container.ausgewaehlt[_ngcontent-%COMP%]   .mrd-radio-kreis[_ngcontent-%COMP%]{border-color:#65b32e}.mrd-radio-container.ausgewaehlt[_ngcontent-%COMP%]   .mrd-radio-punkt[_ngcontent-%COMP%]{transform:scale(1)}.mrd-radio-container[_ngcontent-%COMP%]:hover:not(.deaktiviert):not(.ausgewaehlt)   .mrd-radio-kreis[_ngcontent-%COMP%]{border-color:#293d4f}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]{cursor:default}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]   .mrd-radio-kreis[_ngcontent-%COMP%]{border-color:#afa6a6}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]   .mrd-radio-punkt[_ngcontent-%COMP%]{background-color:#afa6a6}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]   .mrd-radio-label[_ngcontent-%COMP%]{color:#afa6a6}"], changeDetection: 0 });
+        } }, styles: ["[_nghost-%COMP%]{display:block;width:-moz-fit-content;width:fit-content}.mrd-radio-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:8px;padding:4px 0;line-height:1.25em;cursor:pointer}.mrd-radio-kreis[_ngcontent-%COMP%]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:18px;min-width:18px;height:18px;border:2px solid rgba(0,0,0,.54);border-radius:50%;outline:none;transition:border-color .15s}.mrd-radio-kreis[_ngcontent-%COMP%]:focus-visible{box-shadow:0 0 0 3px #e0f0d4}.mrd-radio-punkt[_ngcontent-%COMP%]{width:8px;height:8px;border-radius:50%;background-color:#65b32e;transform:scale(0);transition:transform .15s}.mrd-radio-container.ausgewaehlt[_ngcontent-%COMP%]   .mrd-radio-kreis[_ngcontent-%COMP%]{border-color:#65b32e}.mrd-radio-container.ausgewaehlt[_ngcontent-%COMP%]   .mrd-radio-punkt[_ngcontent-%COMP%]{transform:scale(1)}.mrd-radio-container[_ngcontent-%COMP%]:hover:not(.deaktiviert):not(.ausgewaehlt)   .mrd-radio-kreis[_ngcontent-%COMP%]{border-color:#293d4f}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]{cursor:default}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]   .mrd-radio-kreis[_ngcontent-%COMP%]{border-color:#afa6a6}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]   .mrd-radio-punkt[_ngcontent-%COMP%]{background-color:#afa6a6}.mrd-radio-container.deaktiviert[_ngcontent-%COMP%]   .mrd-radio-label[_ngcontent-%COMP%]{color:#afa6a6}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRadioButtonComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRadioButtonComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-radio-button', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-radio-container\"\r\n  [class.ausgewaehlt]=\"ausgewaehlt\"\r\n  [class.deaktiviert]=\"disabled\"\r\n  (click)=\"geklickt()\">\r\n  <span #kreis class=\"mrd-radio-kreis\"\r\n    role=\"radio\"\r\n    [attr.aria-checked]=\"ausgewaehlt\"\r\n    [attr.aria-disabled]=\"disabled\"\r\n    [tabIndex]=\"tabIndex\"\r\n    (keydown)=\"taste($event)\">\r\n    <span class=\"mrd-radio-punkt\"></span>\r\n  </span>\r\n  <span class=\"mrd-radio-label\"><ng-content></ng-content></span>\r\n</div>\r\n", styles: [":host{display:block;width:fit-content}.mrd-radio-container{display:flex;flex-direction:row;align-items:center;gap:8px;padding:4px 0;line-height:1.25em;cursor:pointer}.mrd-radio-kreis{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:18px;min-width:18px;height:18px;border:2px solid rgba(0,0,0,.54);border-radius:50%;outline:none;transition:border-color .15s}.mrd-radio-kreis:focus-visible{box-shadow:0 0 0 3px #e0f0d4}.mrd-radio-punkt{width:8px;height:8px;border-radius:50%;background-color:#65b32e;transform:scale(0);transition:transform .15s}.mrd-radio-container.ausgewaehlt .mrd-radio-kreis{border-color:#65b32e}.mrd-radio-container.ausgewaehlt .mrd-radio-punkt{transform:scale(1)}.mrd-radio-container:hover:not(.deaktiviert):not(.ausgewaehlt) .mrd-radio-kreis{border-color:#293d4f}.mrd-radio-container.deaktiviert{cursor:default}.mrd-radio-container.deaktiviert .mrd-radio-kreis{border-color:#afa6a6}.mrd-radio-container.deaktiviert .mrd-radio-punkt{background-color:#afa6a6}.mrd-radio-container.deaktiviert .mrd-radio-label{color:#afa6a6}\n"] }]
-    }], () => [{ type: undefined, decorators: [{
+        args: [{ selector: 'mrd-radio-button', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-radio-container\"\r\n  [class.ausgewaehlt]=\"ausgewaehlt\"\r\n  [class.deaktiviert]=\"disabled\"\r\n  (click)=\"geklickt()\">\r\n  <span #kreis class=\"mrd-radio-kreis\"\r\n    role=\"radio\"\r\n    [attr.aria-checked]=\"ausgewaehlt\"\r\n    [attr.aria-disabled]=\"disabled\"\r\n    [tabIndex]=\"tabIndex\"\r\n    (keydown)=\"taste($event)\">\r\n    <span class=\"mrd-radio-punkt\"></span>\r\n  </span>\r\n  <span class=\"mrd-radio-label\"><ng-content></ng-content></span>\r\n</div>\r\n", styles: [":host{display:block;width:-moz-fit-content;width:fit-content}.mrd-radio-container{display:flex;flex-direction:row;align-items:center;gap:8px;padding:4px 0;line-height:1.25em;cursor:pointer}.mrd-radio-kreis{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:18px;min-width:18px;height:18px;border:2px solid rgba(0,0,0,.54);border-radius:50%;outline:none;transition:border-color .15s}.mrd-radio-kreis:focus-visible{box-shadow:0 0 0 3px #e0f0d4}.mrd-radio-punkt{width:8px;height:8px;border-radius:50%;background-color:#65b32e;transform:scale(0);transition:transform .15s}.mrd-radio-container.ausgewaehlt .mrd-radio-kreis{border-color:#65b32e}.mrd-radio-container.ausgewaehlt .mrd-radio-punkt{transform:scale(1)}.mrd-radio-container:hover:not(.deaktiviert):not(.ausgewaehlt) .mrd-radio-kreis{border-color:#293d4f}.mrd-radio-container.deaktiviert{cursor:default}.mrd-radio-container.deaktiviert .mrd-radio-kreis{border-color:#afa6a6}.mrd-radio-container.deaktiviert .mrd-radio-punkt{background-color:#afa6a6}.mrd-radio-container.deaktiviert .mrd-radio-label{color:#afa6a6}\n"] }]
+    }], function () { return [{ type: undefined, decorators: [{
                 type: Inject,
                 args: [MRD_RADIO_GROUP]
-            }] }, { type: i0.ChangeDetectorRef }], { kreis: [{
+            }] }, { type: i0.ChangeDetectorRef }]; }, { kreis: [{
             type: ViewChild,
             args: ['kreis']
         }], value: [{
@@ -6939,7 +7012,6 @@ class MrdRadioButtonComponent extends BaseObject {
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdRadioButtonComponent, { className: "MrdRadioButtonComponent", filePath: "lib/modules/mrd-radio/components/mrd-radio-button/mrd-radio-button.component.ts", lineNumber: 13 }); })();
 
 const _c0$v = ["*"];
 /**
@@ -7032,7 +7104,7 @@ class MrdRadioGroupComponent extends BaseObject {
         this.geaendert$.next();
         this.cdr.markForCheck();
     }
-    /** @nocollapse */ static ɵfac = function MrdRadioGroupComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdRadioGroupComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdRadioGroupComponent_Factory(t) { return new (t || MrdRadioGroupComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdRadioGroupComponent, selectors: [["mrd-radio-group"]], contentQueries: function MrdRadioGroupComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdRadioButtonComponent, 5);
         } if (rf & 2) {
@@ -7041,19 +7113,19 @@ class MrdRadioGroupComponent extends BaseObject {
         } }, hostAttrs: ["role", "radiogroup"], hostVars: 3, hostBindings: function MrdRadioGroupComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵattribute("aria-disabled", ctx.disabled);
             i0.ɵɵclassProp("vertical", ctx.vertical);
-        } }, inputs: { formControl: [0, "mrdFormControl", "formControl"], value: "value", disabled: [2, "disabled", "disabled", booleanAttribute], vertical: [2, "vertical", "vertical", booleanAttribute] }, outputs: { valueChange: "valueChange" }, standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: MRD_RADIO_GROUP, useExisting: forwardRef((() => MrdRadioGroupComponent)) }]), i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c0$v, decls: 1, vars: 0, template: function MrdRadioGroupComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { formControl: ["mrdFormControl", "formControl"], value: "value", disabled: ["disabled", "disabled", booleanAttribute], vertical: ["vertical", "vertical", booleanAttribute] }, outputs: { valueChange: "valueChange" }, features: [i0.ɵɵProvidersFeature([{ provide: MRD_RADIO_GROUP, useExisting: forwardRef((() => MrdRadioGroupComponent)) }]), i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c0$v, decls: 1, vars: 0, template: function MrdRadioGroupComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
-        } }, styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:1.5em;row-gap:.25em}.vertical[_nghost-%COMP%]{flex-direction:column;align-items:flex-start}"], changeDetection: 0 });
+        } }, styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;-moz-column-gap:1.5em;column-gap:1.5em;row-gap:.25em}.vertical[_nghost-%COMP%]{flex-direction:column;align-items:flex-start}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRadioGroupComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRadioGroupComponent, [{
         type: Component,
         args: [{ selector: 'mrd-radio-group', host: {
                     'role': 'radiogroup',
                     '[class.vertical]': 'vertical',
                     '[attr.aria-disabled]': 'disabled'
-                }, providers: [{ provide: MRD_RADIO_GROUP, useExisting: forwardRef((() => MrdRadioGroupComponent)) }], changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:1.5em;row-gap:.25em}:host.vertical{flex-direction:column;align-items:flex-start}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { buttons: [{
+                }, providers: [{ provide: MRD_RADIO_GROUP, useExisting: forwardRef((() => MrdRadioGroupComponent)) }], changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;-moz-column-gap:1.5em;column-gap:1.5em;row-gap:.25em}:host.vertical{flex-direction:column;align-items:flex-start}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { buttons: [{
             type: ContentChildren,
             args: [MrdRadioButtonComponent, { descendants: true }]
         }], formControl: [{
@@ -7070,7 +7142,6 @@ class MrdRadioGroupComponent extends BaseObject {
         }], valueChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdRadioGroupComponent, { className: "MrdRadioGroupComponent", filePath: "lib/modules/mrd-radio/components/mrd-radio-group/mrd-radio-group.component.ts", lineNumber: 31 }); })();
 
 /**
  * Dieses Modul stellt die Mrd-Radio-Buttons zur Verfügung.
@@ -7079,11 +7150,11 @@ class MrdRadioGroupComponent extends BaseObject {
  * @class MrdRadioModule
  */
 class MrdRadioModule {
-    /** @nocollapse */ static ɵfac = function MrdRadioModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdRadioModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdRadioModule_Factory(t) { return new (t || MrdRadioModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdRadioModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRadioModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRadioModule, [{
         type: NgModule,
         args: [{
                 declarations: [MrdRadioGroupComponent, MrdRadioButtonComponent],
@@ -7093,55 +7164,54 @@ class MrdRadioModule {
     }], null, null); })();
 (function () { (typeof ngJitMode === "undefined" || ngJitMode) && i0.ɵɵsetNgModuleScope(MrdRadioModule, { declarations: [MrdRadioGroupComponent, MrdRadioButtonComponent], imports: [CommonModule], exports: [MrdRadioGroupComponent, MrdRadioButtonComponent] }); })();
 
-const _c0$u = (a0, a1) => ({ "today": a0, "selected": a1 });
-const _c1$h = a0 => ({ "selected": a0 });
 function MrdDatepickerComponent_ng_container_10_div_17_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "div", 8);
 } }
+const _c0$u = function (a0, a1) { return { "today": a0, "selected": a1 }; };
 function MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r10 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-button", 12);
-    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Template_mrd_button_click_0_listener() { const d_r2 = i0.ɵɵrestoreView(_r1).$implicit; const ctx_r2 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r2.dateSelected(d_r2)); });
+    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Template_mrd_button_click_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r10); const d_r8 = restoredCtx.$implicit; const ctx_r9 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r9.dateSelected(d_r8)); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const d_r2 = ctx.$implicit;
-    i0.ɵɵclassMap(i0.ɵɵpureFunction2(4, _c0$u, d_r2.isToday && !d_r2.isSelected.value, d_r2.isSelected.value));
-    i0.ɵɵproperty("disabled", d_r2.isDisabled.value);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", d_r2.day, " ");
+    const d_r8 = ctx.$implicit;
+    i0.ɵɵclassMap(i0.ɵɵpureFunction2(4, _c0$u, d_r8.isToday && !d_r8.isSelected.value, d_r8.isSelected.value));
+    i0.ɵɵproperty("disabled", d_r8.isDisabled.value);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", d_r8.day, " ");
 } }
 function MrdDatepickerComponent_ng_container_10_ng_container_18_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵtemplate(1, MrdDatepickerComponent_ng_container_10_ng_container_18_mrd_button_1_Template, 2, 7, "mrd-button", 11);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r2.days);
+    const ctx_r4 = i0.ɵɵnextContext(2);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r4.days);
 } }
 function MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template(rf, ctx) { if (rf & 1) {
-    const _r4 = i0.ɵɵgetCurrentView();
+    const _r14 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-button", 14);
-    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template_mrd_button_click_0_listener() { const d_r5 = i0.ɵɵrestoreView(_r4).$implicit; const ctx_r2 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r2.dateSelected(d_r5)); })("isHovering", function MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template_mrd_button_isHovering_0_listener($event) { i0.ɵɵrestoreView(_r4); const ctx_r2 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r2.endHoverDate = $event); });
+    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template_mrd_button_click_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r14); const d_r12 = restoredCtx.$implicit; const ctx_r13 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r13.dateSelected(d_r12)); })("isHovering", function MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template_mrd_button_isHovering_0_listener($event) { i0.ɵɵrestoreView(_r14); const ctx_r15 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r15.endHoverDate = $event); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const d_r5 = ctx.$implicit;
-    const ctx_r2 = i0.ɵɵnextContext(3);
-    i0.ɵɵclassProp("today", d_r5.isToday && !d_r5.isSelected.value)("selected", d_r5.isSelected.value)("rangeSelected", d_r5.rangeSelected.value)("betweenRange", d_r5.betweenRange.value)("rangeHover", d_r5.rangeHover.value)("rangeHoverBetween", d_r5.rangeHoverBetween.value);
-    i0.ɵɵproperty("disabled", d_r5.isDisabled.value)("mrdDateRangeIndicator", d_r5)("startDate", ctx_r2.startDate)("endDate", ctx_r2.endDate)("hoverEndDate", ctx_r2.endHoverDate);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", d_r5.day, " ");
+    const d_r12 = ctx.$implicit;
+    const ctx_r11 = i0.ɵɵnextContext(3);
+    i0.ɵɵclassProp("today", d_r12.isToday && !d_r12.isSelected.value)("selected", d_r12.isSelected.value)("rangeSelected", d_r12.rangeSelected.value)("betweenRange", d_r12.betweenRange.value)("rangeHover", d_r12.rangeHover.value)("rangeHoverBetween", d_r12.rangeHoverBetween.value);
+    i0.ɵɵproperty("disabled", d_r12.isDisabled.value)("mrdDateRangeIndicator", d_r12)("startDate", ctx_r11.startDate)("endDate", ctx_r11.endDate)("hoverEndDate", ctx_r11.endHoverDate);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", d_r12.day, " ");
 } }
 function MrdDatepickerComponent_ng_container_10_ng_container_19_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵtemplate(1, MrdDatepickerComponent_ng_container_10_ng_container_19_mrd_button_1_Template, 2, 18, "mrd-button", 13);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r2.days)("ngForTrackBy", ctx_r2.trackById);
+    const ctx_r5 = i0.ɵɵnextContext(2);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r5.days)("ngForTrackBy", ctx_r5.trackById);
 } }
 function MrdDatepickerComponent_ng_container_10_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
@@ -7167,31 +7237,34 @@ function MrdDatepickerComponent_ng_container_10_Template(rf, ctx) { if (rf & 1) 
     i0.ɵɵtext(15, "So");
     i0.ɵɵelementEnd()();
     i0.ɵɵelementStart(16, "div", 9);
-    i0.ɵɵtemplate(17, MrdDatepickerComponent_ng_container_10_div_17_Template, 1, 0, "div", 10)(18, MrdDatepickerComponent_ng_container_10_ng_container_18_Template, 2, 1, "ng-container", 6)(19, MrdDatepickerComponent_ng_container_10_ng_container_19_Template, 2, 2, "ng-container", 6);
+    i0.ɵɵtemplate(17, MrdDatepickerComponent_ng_container_10_div_17_Template, 1, 0, "div", 10);
+    i0.ɵɵtemplate(18, MrdDatepickerComponent_ng_container_10_ng_container_18_Template, 2, 1, "ng-container", 6);
+    i0.ɵɵtemplate(19, MrdDatepickerComponent_ng_container_10_ng_container_19_Template, 2, 2, "ng-container", 6);
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext();
+    const ctx_r0 = i0.ɵɵnextContext();
     i0.ɵɵadvance(17);
-    i0.ɵɵproperty("ngForOf", ctx_r2.placeholder);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r2.range);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r2.range);
+    i0.ɵɵproperty("ngForOf", ctx_r0.placeholder);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r0.range);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r0.range);
 } }
+const _c1$h = function (a0) { return { "selected": a0 }; };
 function MrdDatepickerComponent_ng_container_11_mrd_button_2_Template(rf, ctx) { if (rf & 1) {
-    const _r6 = i0.ɵɵgetCurrentView();
+    const _r19 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-button", 17);
-    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_11_mrd_button_2_Template_mrd_button_click_0_listener() { const y_r7 = i0.ɵɵrestoreView(_r6).$implicit; const ctx_r2 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r2.yearSelected(y_r7)); });
+    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_11_mrd_button_2_Template_mrd_button_click_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r19); const y_r17 = restoredCtx.$implicit; const ctx_r18 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r18.yearSelected(y_r17)); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const y_r7 = ctx.$implicit;
-    const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵclassMap(i0.ɵɵpureFunction1(4, _c1$h, y_r7 === ctx_r2.year));
-    i0.ɵɵproperty("disabled", ctx_r2.jahrGesperrt(y_r7));
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", y_r7, " ");
+    const y_r17 = ctx.$implicit;
+    const ctx_r16 = i0.ɵɵnextContext(2);
+    i0.ɵɵclassMap(i0.ɵɵpureFunction1(4, _c1$h, y_r17 === ctx_r16.year));
+    i0.ɵɵproperty("disabled", ctx_r16.jahrGesperrt(y_r17));
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", y_r17, " ");
 } }
 function MrdDatepickerComponent_ng_container_11_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
@@ -7200,24 +7273,24 @@ function MrdDatepickerComponent_ng_container_11_Template(rf, ctx) { if (rf & 1) 
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext();
+    const ctx_r1 = i0.ɵɵnextContext();
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("ngForOf", ctx_r2.yearRange);
+    i0.ɵɵproperty("ngForOf", ctx_r1.yearRange);
 } }
 function MrdDatepickerComponent_ng_container_12_mrd_button_2_Template(rf, ctx) { if (rf & 1) {
-    const _r8 = i0.ɵɵgetCurrentView();
+    const _r24 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-button", 17);
-    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_12_mrd_button_2_Template_mrd_button_click_0_listener() { const i_r9 = i0.ɵɵrestoreView(_r8).index; const ctx_r2 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r2.monthSelected(i_r9)); });
+    i0.ɵɵlistener("click", function MrdDatepickerComponent_ng_container_12_mrd_button_2_Template_mrd_button_click_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r24); const i_r22 = restoredCtx.index; const ctx_r23 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r23.monthSelected(i_r22)); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const m_r10 = ctx.$implicit;
-    const i_r9 = ctx.index;
-    const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵclassMap(i0.ɵɵpureFunction1(4, _c1$h, i_r9 === ctx_r2.monthIndex));
-    i0.ɵɵproperty("disabled", ctx_r2.monatGesperrt(i_r9));
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", m_r10, " ");
+    const m_r21 = ctx.$implicit;
+    const i_r22 = ctx.index;
+    const ctx_r20 = i0.ɵɵnextContext(2);
+    i0.ɵɵclassMap(i0.ɵɵpureFunction1(4, _c1$h, i_r22 === ctx_r20.monthIndex));
+    i0.ɵɵproperty("disabled", ctx_r20.monatGesperrt(i_r22));
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", m_r21, " ");
 } }
 function MrdDatepickerComponent_ng_container_12_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
@@ -7552,8 +7625,8 @@ class MrdDatepickerComponent {
             this.cdr.markForCheck();
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdDatepickerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDatepickerComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatepickerComponent, selectors: [["mrd-datepicker"]], inputs: { date: "date", range: [2, "range-picker", "range", booleanAttribute], startDate: "startDate", endDate: "endDate", min: "min", max: "max", startView: "startView" }, outputs: { dateChanged: "dateChanged", dateRangeChanged: "dateRangeChanged" }, standalone: false, decls: 13, vars: 7, consts: [[1, "mrd-datepicker-container"], [1, "mrd-datepicker-header"], [3, "click"], [1, "mrd-datepicker-header-navigation"], ["icon-button", "", 3, "click", "disabled"], [1, "mrd-datepicker-content"], [4, "ngIf"], [1, "mrd-datepicker-weekdays"], [1, "mrd-datepicker-weekday"], [1, "mrd-datepicker-weekdays", "wrap"], ["class", "mrd-datepicker-weekday", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "class", "disabled", "click", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "click", "disabled"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "today", "selected", "rangeSelected", "betweenRange", "rangeHover", "rangeHoverBetween", "disabled", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering", 4, "ngFor", "ngForOf", "ngForTrackBy"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "click", "isHovering", "disabled", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate"], [1, "mrd-datepicker-years"], ["outline-button", "", "diameter", "2em", 3, "class", "disabled", "click", 4, "ngFor", "ngForOf"], ["outline-button", "", "diameter", "2em", 3, "click", "disabled"], [1, "mrd-datepicker-months"]], template: function MrdDatepickerComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdDatepickerComponent_Factory(t) { return new (t || MrdDatepickerComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatepickerComponent, selectors: [["mrd-datepicker"]], inputs: { date: "date", range: ["range-picker", "range", booleanAttribute], startDate: "startDate", endDate: "endDate", min: "min", max: "max", startView: "startView" }, outputs: { dateChanged: "dateChanged", dateRangeChanged: "dateRangeChanged" }, features: [i0.ɵɵInputTransformsFeature], decls: 13, vars: 7, consts: [[1, "mrd-datepicker-container"], [1, "mrd-datepicker-header"], [3, "click"], [1, "mrd-datepicker-header-navigation"], ["icon-button", "", 3, "disabled", "click"], [1, "mrd-datepicker-content"], [4, "ngIf"], [1, "mrd-datepicker-weekdays"], [1, "mrd-datepicker-weekday"], [1, "mrd-datepicker-weekdays", "wrap"], ["class", "mrd-datepicker-weekday", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "class", "disabled", "click", 4, "ngFor", "ngForOf"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "disabled", "click"], ["icon-button", "", "fullIcon", "", "diameter", "2em", "class", "mrd-datepicker-weekday", 3, "today", "selected", "rangeSelected", "betweenRange", "rangeHover", "rangeHoverBetween", "disabled", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering", 4, "ngFor", "ngForOf", "ngForTrackBy"], ["icon-button", "", "fullIcon", "", "diameter", "2em", 1, "mrd-datepicker-weekday", 3, "disabled", "mrdDateRangeIndicator", "startDate", "endDate", "hoverEndDate", "click", "isHovering"], [1, "mrd-datepicker-years"], ["outline-button", "", "diameter", "2em", 3, "class", "disabled", "click", 4, "ngFor", "ngForOf"], ["outline-button", "", "diameter", "2em", 3, "disabled", "click"], [1, "mrd-datepicker-months"]], template: function MrdDatepickerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "div", 0)(1, "div", 1)(2, "mrd-button", 2);
             i0.ɵɵlistener("click", function MrdDatepickerComponent_Template_mrd_button_click_2_listener() { return ctx.changeView(); });
             i0.ɵɵtext(3);
@@ -7567,27 +7640,29 @@ class MrdDatepickerComponent {
             i0.ɵɵtext(8, ">");
             i0.ɵɵelementEnd()()();
             i0.ɵɵelementStart(9, "div", 5);
-            i0.ɵɵtemplate(10, MrdDatepickerComponent_ng_container_10_Template, 20, 3, "ng-container", 6)(11, MrdDatepickerComponent_ng_container_11_Template, 3, 1, "ng-container", 6)(12, MrdDatepickerComponent_ng_container_12_Template, 3, 1, "ng-container", 6);
+            i0.ɵɵtemplate(10, MrdDatepickerComponent_ng_container_10_Template, 20, 3, "ng-container", 6);
+            i0.ɵɵtemplate(11, MrdDatepickerComponent_ng_container_11_Template, 3, 1, "ng-container", 6);
+            i0.ɵɵtemplate(12, MrdDatepickerComponent_ng_container_12_Template, 3, 1, "ng-container", 6);
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
             i0.ɵɵadvance(3);
-            i0.ɵɵtextInterpolate2("", ctx.months[ctx.monthIndex], " ", ctx.year);
+            i0.ɵɵtextInterpolate2("", ctx.months[ctx.monthIndex], " ", ctx.year, "");
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("disabled", ctx.zurueckGesperrt);
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("disabled", ctx.weiterGesperrt);
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", ctx.showDays);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.showYears);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.showMonths);
         } }, styles: ["[_nghost-%COMP%]{height:300px}.mrd-datepicker-container[_ngcontent-%COMP%]{width:275px;min-height:272px;max-height:312px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-header[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-header[_ngcontent-%COMP%]   .mrd-datepicker-header-navigation[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]{padding:12px}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]{display:flex;flex-direction:row;gap:4px}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays.wrap[_ngcontent-%COMP%]{flex-wrap:wrap}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday[_ngcontent-%COMP%]{width:30px;height:30px;text-align:center;font-weight:700;color:#666;border-radius:50%}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday.today[_ngcontent-%COMP%]{border:1px solid #000}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday.betweenRange[_ngcontent-%COMP%]{background:#69b02288}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday.rangeHover[_ngcontent-%COMP%]{border:1px dotted #666}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday.rangeHover.rangeHoverBetween[_ngcontent-%COMP%]{border-radius:0}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday.selected[_ngcontent-%COMP%], .mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]   .mrd-datepicker-weekday.rangeSelected[_ngcontent-%COMP%]{background:#68b022}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]     .mrd-datepicker-weekday.selected .mrd-button-text-content, .mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]     .mrd-datepicker-weekday.rangeSelected .mrd-button-text-content, .mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-weekdays[_ngcontent-%COMP%]     .mrd-datepicker-weekday.betweenRange .mrd-button-text-content{color:#fff}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-years[_ngcontent-%COMP%], .mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-months[_ngcontent-%COMP%]{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]   .mrd-datepicker-months[_ngcontent-%COMP%]   mrd-button[_ngcontent-%COMP%]{width:105px}.mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]     .mrd-datepicker-years .selected .mrd-button-container, .mrd-datepicker-container[_ngcontent-%COMP%]   .mrd-datepicker-content[_ngcontent-%COMP%]     .mrd-datepicker-months .selected .mrd-button-container{border-color:#68b022;border-width:2px}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatepickerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatepickerComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-datepicker', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-datepicker-container\">\r\n    <div class=\"mrd-datepicker-header\">\r\n        <mrd-button (click)=\"changeView()\">{{months[monthIndex]}} {{year}}</mrd-button>\r\n        <div class=\"mrd-datepicker-header-navigation\">\r\n            <mrd-button icon-button [disabled]=\"zurueckGesperrt\" (click)=\"previous()\"><</mrd-button>\r\n            <mrd-button icon-button [disabled]=\"weiterGesperrt\" (click)=\"next()\">></mrd-button>\r\n        </div>\r\n    </div>\r\n    <div class=\"mrd-datepicker-content\">\r\n        <ng-container *ngIf=\"showDays\">\r\n            <div class=\"mrd-datepicker-weekdays\">\r\n                <div class=\"mrd-datepicker-weekday\">Mo</div>\r\n                <div class=\"mrd-datepicker-weekday\">Di</div>\r\n                <div class=\"mrd-datepicker-weekday\">Mi</div>\r\n                <div class=\"mrd-datepicker-weekday\">Do</div>\r\n                <div class=\"mrd-datepicker-weekday\">Fr</div>\r\n                <div class=\"mrd-datepicker-weekday\">Sa</div>\r\n                <div class=\"mrd-datepicker-weekday\">So</div>\r\n            </div>\r\n            <div class=\"mrd-datepicker-weekdays wrap\">\r\n                <div class=\"mrd-datepicker-weekday\" *ngFor=\"let p of placeholder\"></div>\r\n                <ng-container *ngIf=\"!range\">\r\n                    <mrd-button icon-button fullIcon diameter=\"2em\" [class]=\"{'today': d.isToday && !d.isSelected.value, 'selected': d.isSelected.value}\"\r\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days\" [disabled]=\"d.isDisabled.value\" (click)=\"dateSelected(d)\">\r\n                        {{d.day}}\r\n                    </mrd-button>\r\n                </ng-container>\r\n                <ng-container *ngIf=\"range\">\r\n                    <mrd-button icon-button fullIcon diameter=\"2em\" \r\n                    [class.today]=\"d.isToday && !d.isSelected.value\" \r\n                    [class.selected]=\"d.isSelected.value\" \r\n                    [class.rangeSelected]=\"d.rangeSelected.value\"\r\n                    [class.betweenRange]=\"d.betweenRange.value\"\r\n                    [class.rangeHover]=\"d.rangeHover.value\"\r\n                    [class.rangeHoverBetween]=\"d.rangeHoverBetween.value\"\r\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days; trackBy: trackById\" [disabled]=\"d.isDisabled.value\" (click)=\"dateSelected(d)\"\r\n                        [mrdDateRangeIndicator]=\"d\" [startDate]=\"startDate\" [endDate]=\"endDate\" [hoverEndDate]=\"endHoverDate\" (isHovering)=\"endHoverDate = $event\">\r\n                        {{d.day}}\r\n                    </mrd-button>\r\n                </ng-container>\r\n            </div>\r\n        </ng-container>\r\n        <ng-container *ngIf=\"showYears\">\r\n            <div class=\"mrd-datepicker-years\">\r\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': y === year}\" *ngFor=\"let y of yearRange;\" [disabled]=\"jahrGesperrt(y)\"\r\n                    (click)=\"yearSelected(y)\">\r\n                    {{y}}\r\n                </mrd-button>\r\n            </div>\r\n        </ng-container>\r\n        <ng-container *ngIf=\"showMonths\">\r\n            <div class=\"mrd-datepicker-months\">\r\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': i === monthIndex}\" *ngFor=\"let m of fullMonths; let i = index\" [disabled]=\"monatGesperrt(i)\"\r\n                    (click)=\"monthSelected(i)\">\r\n                    {{m}}\r\n                </mrd-button>\r\n            </div>\r\n        </ng-container>\r\n    </div>\r\n</div>", styles: [":host{height:300px}.mrd-datepicker-container{width:275px;min-height:272px;max-height:312px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-datepicker-container .mrd-datepicker-header{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-datepicker-container .mrd-datepicker-header .mrd-datepicker-header-navigation{display:flex;flex-direction:row;align-items:center}.mrd-datepicker-container .mrd-datepicker-content{padding:12px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays{display:flex;flex-direction:row;gap:4px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays.wrap{flex-wrap:wrap}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday{width:30px;height:30px;text-align:center;font-weight:700;color:#666;border-radius:50%}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.today{border:1px solid #000}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.betweenRange{background:#69b02288}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover{border:1px dotted #666}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover.rangeHoverBetween{border-radius:0}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.selected,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeSelected{background:#68b022}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.selected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.rangeSelected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.betweenRange .mrd-button-text-content{color:#fff}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-years,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months mrd-button{width:105px}.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-years .selected .mrd-button-container,.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-months .selected .mrd-button-container{border-color:#68b022;border-width:2px}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { date: [{
+        args: [{ selector: 'mrd-datepicker', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-datepicker-container\">\r\n    <div class=\"mrd-datepicker-header\">\r\n        <mrd-button (click)=\"changeView()\">{{months[monthIndex]}} {{year}}</mrd-button>\r\n        <div class=\"mrd-datepicker-header-navigation\">\r\n            <mrd-button icon-button [disabled]=\"zurueckGesperrt\" (click)=\"previous()\"><</mrd-button>\r\n            <mrd-button icon-button [disabled]=\"weiterGesperrt\" (click)=\"next()\">></mrd-button>\r\n        </div>\r\n    </div>\r\n    <div class=\"mrd-datepicker-content\">\r\n        <ng-container *ngIf=\"showDays\">\r\n            <div class=\"mrd-datepicker-weekdays\">\r\n                <div class=\"mrd-datepicker-weekday\">Mo</div>\r\n                <div class=\"mrd-datepicker-weekday\">Di</div>\r\n                <div class=\"mrd-datepicker-weekday\">Mi</div>\r\n                <div class=\"mrd-datepicker-weekday\">Do</div>\r\n                <div class=\"mrd-datepicker-weekday\">Fr</div>\r\n                <div class=\"mrd-datepicker-weekday\">Sa</div>\r\n                <div class=\"mrd-datepicker-weekday\">So</div>\r\n            </div>\r\n            <div class=\"mrd-datepicker-weekdays wrap\">\r\n                <div class=\"mrd-datepicker-weekday\" *ngFor=\"let p of placeholder\"></div>\r\n                <ng-container *ngIf=\"!range\">\r\n                    <mrd-button icon-button fullIcon diameter=\"2em\" [class]=\"{'today': d.isToday && !d.isSelected.value, 'selected': d.isSelected.value}\"\r\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days\" [disabled]=\"d.isDisabled.value\" (click)=\"dateSelected(d)\">\r\n                        {{d.day}}\r\n                    </mrd-button>\r\n                </ng-container>\r\n                <ng-container *ngIf=\"range\">\r\n                    <mrd-button icon-button fullIcon diameter=\"2em\" \r\n                    [class.today]=\"d.isToday && !d.isSelected.value\" \r\n                    [class.selected]=\"d.isSelected.value\" \r\n                    [class.rangeSelected]=\"d.rangeSelected.value\"\r\n                    [class.betweenRange]=\"d.betweenRange.value\"\r\n                    [class.rangeHover]=\"d.rangeHover.value\"\r\n                    [class.rangeHoverBetween]=\"d.rangeHoverBetween.value\"\r\n                        class=\"mrd-datepicker-weekday\" *ngFor=\"let d of days; trackBy: trackById\" [disabled]=\"d.isDisabled.value\" (click)=\"dateSelected(d)\"\r\n                        [mrdDateRangeIndicator]=\"d\" [startDate]=\"startDate\" [endDate]=\"endDate\" [hoverEndDate]=\"endHoverDate\" (isHovering)=\"endHoverDate = $event\">\r\n                        {{d.day}}\r\n                    </mrd-button>\r\n                </ng-container>\r\n            </div>\r\n        </ng-container>\r\n        <ng-container *ngIf=\"showYears\">\r\n            <div class=\"mrd-datepicker-years\">\r\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': y === year}\" *ngFor=\"let y of yearRange;\" [disabled]=\"jahrGesperrt(y)\"\r\n                    (click)=\"yearSelected(y)\">\r\n                    {{y}}\r\n                </mrd-button>\r\n            </div>\r\n        </ng-container>\r\n        <ng-container *ngIf=\"showMonths\">\r\n            <div class=\"mrd-datepicker-months\">\r\n                <mrd-button outline-button diameter=\"2em\" [class]=\"{'selected': i === monthIndex}\" *ngFor=\"let m of fullMonths; let i = index\" [disabled]=\"monatGesperrt(i)\"\r\n                    (click)=\"monthSelected(i)\">\r\n                    {{m}}\r\n                </mrd-button>\r\n            </div>\r\n        </ng-container>\r\n    </div>\r\n</div>", styles: [":host{height:300px}.mrd-datepicker-container{width:275px;min-height:272px;max-height:312px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-datepicker-container .mrd-datepicker-header{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-datepicker-container .mrd-datepicker-header .mrd-datepicker-header-navigation{display:flex;flex-direction:row;align-items:center}.mrd-datepicker-container .mrd-datepicker-content{padding:12px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays{display:flex;flex-direction:row;gap:4px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays.wrap{flex-wrap:wrap}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday{width:30px;height:30px;text-align:center;font-weight:700;color:#666;border-radius:50%}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.today{border:1px solid #000}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.betweenRange{background:#69b02288}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover{border:1px dotted #666}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeHover.rangeHoverBetween{border-radius:0}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.selected,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays .mrd-datepicker-weekday.rangeSelected{background:#68b022}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.selected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.rangeSelected .mrd-button-text-content,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-weekdays ::ng-deep .mrd-datepicker-weekday.betweenRange .mrd-button-text-content{color:#fff}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-years,.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px}.mrd-datepicker-container .mrd-datepicker-content .mrd-datepicker-months mrd-button{width:105px}.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-years .selected .mrd-button-container,.mrd-datepicker-container .mrd-datepicker-content ::ng-deep .mrd-datepicker-months .selected .mrd-button-container{border-color:#68b022;border-width:2px}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { date: [{
             type: Input
         }], range: [{
             type: Input,
@@ -7607,27 +7682,26 @@ class MrdDatepickerComponent {
         }], dateRangeChanged: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdDatepickerComponent, { className: "MrdDatepickerComponent", filePath: "lib/modules/mrd-form-field/components/mrd-datepicker/mrd-datepicker.component.ts", lineNumber: 13 }); })();
 
 function MrdTimepickerComponent_mrd_select_option_9_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "mrd-select-option", 15);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const h_r1 = ctx.$implicit;
-    i0.ɵɵproperty("value", h_r1);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(h_r1);
+    const h_r2 = ctx.$implicit;
+    i0.ɵɵproperty("value", h_r2);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(h_r2);
 } }
 function MrdTimepickerComponent_mrd_select_option_23_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "mrd-select-option", 15);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const m_r2 = ctx.$implicit;
-    i0.ɵɵproperty("value", m_r2);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(m_r2);
+    const m_r3 = ctx.$implicit;
+    i0.ɵɵproperty("value", m_r3);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(m_r3);
 } }
 class MrdTimepickerComponent {
     time = null;
@@ -7670,8 +7744,8 @@ class MrdTimepickerComponent {
         const newTime = moment().year(2020).month(0).day(1).hour(this.hour).minute(this.minute).utc(true);
         this.timeChanged.emit(newTime);
     }
-    /** @nocollapse */ static ɵfac = function MrdTimepickerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTimepickerComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTimepickerComponent, selectors: [["mrd-timepicker"]], inputs: { time: "time" }, outputs: { timeChanged: "timeChanged" }, standalone: false, decls: 33, vars: 4, consts: [[1, "mrd-timepicker-container"], [1, "mrd-timepicker-content"], [1, "mrd-timepicker-picker"], ["raised-button", "", 3, "click"], ["mrd-icon", "", 1, "mrd-timepicker-icon-add"], ["width", "24", "height", "25", "viewBox", "0 0 24 25", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z", "fill", "#000"], [3, "valueChange", "value"], [3, "value", 4, "ngFor", "ngForOf"], ["mrd-icon", "", 1, "mrd-timepicker-icon-sub"], ["width", "24", "height", "25", "viewBox", "0 0 24 25", "fill", "none", "transform", "rotate(180)", "xmlns", "http://www.w3.org/2000/svg"], [1, "mrd-timepicker-separator"], [1, "mrd-timepicker-actions"], ["flat-button", "", "warn", "", 3, "click"], ["flat-button", "", "primary", "", 3, "click"], [3, "value"]], template: function MrdTimepickerComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdTimepickerComponent_Factory(t) { return new (t || MrdTimepickerComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTimepickerComponent, selectors: [["mrd-timepicker"]], inputs: { time: "time" }, outputs: { timeChanged: "timeChanged" }, decls: 33, vars: 4, consts: [[1, "mrd-timepicker-container"], [1, "mrd-timepicker-content"], [1, "mrd-timepicker-picker"], ["raised-button", "", 3, "click"], ["mrd-icon", "", 1, "mrd-timepicker-icon-add"], ["width", "24", "height", "25", "viewBox", "0 0 24 25", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z", "fill", "#000"], [3, "value", "valueChange"], [3, "value", 4, "ngFor", "ngForOf"], ["mrd-icon", "", 1, "mrd-timepicker-icon-sub"], ["width", "24", "height", "25", "viewBox", "0 0 24 25", "fill", "none", "transform", "rotate(180)", "xmlns", "http://www.w3.org/2000/svg"], [1, "mrd-timepicker-separator"], [1, "mrd-timepicker-actions"], ["flat-button", "", "warn", "", 3, "click"], ["flat-button", "", "primary", "", 3, "click"], [3, "value"]], template: function MrdTimepickerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "div", 0)(1, "div", 1)(2, "div", 2)(3, "mrd-button", 3);
             i0.ɵɵlistener("click", function MrdTimepickerComponent_Template_mrd_button_click_3_listener() { return ctx.hour = (ctx.hour + 1) % 24; });
             i0.ɵɵelementStart(4, "span", 4);
@@ -7681,7 +7755,7 @@ class MrdTimepickerComponent {
             i0.ɵɵelementEnd()()();
             i0.ɵɵnamespaceHTML();
             i0.ɵɵelementStart(7, "mrd-form-field")(8, "mrd-select", 7);
-            i0.ɵɵtwoWayListener("valueChange", function MrdTimepickerComponent_Template_mrd_select_valueChange_8_listener($event) { i0.ɵɵtwoWayBindingSet(ctx.hour, $event) || (ctx.hour = $event); return $event; });
+            i0.ɵɵlistener("valueChange", function MrdTimepickerComponent_Template_mrd_select_valueChange_8_listener($event) { return ctx.hour = $event; });
             i0.ɵɵtemplate(9, MrdTimepickerComponent_mrd_select_option_9_Template, 2, 2, "mrd-select-option", 8);
             i0.ɵɵelementEnd()();
             i0.ɵɵelementStart(10, "mrd-button", 3);
@@ -7704,7 +7778,7 @@ class MrdTimepickerComponent {
             i0.ɵɵelementEnd()()();
             i0.ɵɵnamespaceHTML();
             i0.ɵɵelementStart(21, "mrd-form-field")(22, "mrd-select", 7);
-            i0.ɵɵtwoWayListener("valueChange", function MrdTimepickerComponent_Template_mrd_select_valueChange_22_listener($event) { i0.ɵɵtwoWayBindingSet(ctx.minute, $event) || (ctx.minute = $event); return $event; });
+            i0.ɵɵlistener("valueChange", function MrdTimepickerComponent_Template_mrd_select_valueChange_22_listener($event) { return ctx.minute = $event; });
             i0.ɵɵtemplate(23, MrdTimepickerComponent_mrd_select_option_23_Template, 2, 2, "mrd-select-option", 8);
             i0.ɵɵelementEnd()();
             i0.ɵɵelementStart(24, "mrd-button", 3);
@@ -7725,83 +7799,82 @@ class MrdTimepickerComponent {
             i0.ɵɵelementEnd()()();
         } if (rf & 2) {
             i0.ɵɵadvance(8);
-            i0.ɵɵtwoWayProperty("value", ctx.hour);
-            i0.ɵɵadvance();
+            i0.ɵɵproperty("value", ctx.hour);
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngForOf", ctx.hours);
             i0.ɵɵadvance(13);
-            i0.ɵɵtwoWayProperty("value", ctx.minute);
-            i0.ɵɵadvance();
+            i0.ɵɵproperty("value", ctx.minute);
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngForOf", ctx.minutes);
         } }, styles: ["[_nghost-%COMP%]{height:224px}.mrd-timepicker-container[_ngcontent-%COMP%]{width:200px;min-height:224px;max-height:224px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-timepicker-container[_ngcontent-%COMP%]   .mrd-timepicker-content[_ngcontent-%COMP%]{padding:12px;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px}.mrd-timepicker-container[_ngcontent-%COMP%]   .mrd-timepicker-content[_ngcontent-%COMP%]   .mrd-timepicker-picker[_ngcontent-%COMP%]{width:50%;display:flex;flex-direction:column}.mrd-timepicker-container[_ngcontent-%COMP%]   .mrd-timepicker-content[_ngcontent-%COMP%]   .mrd-timepicker-picker[_ngcontent-%COMP%]   mrd-form-field[_ngcontent-%COMP%]{width:100%}.mrd-timepicker-container[_ngcontent-%COMP%]   .mrd-timepicker-content[_ngcontent-%COMP%]   .mrd-timepicker-separator[_ngcontent-%COMP%]{font-size:24px}.mrd-timepicker-container[_ngcontent-%COMP%]   .mrd-timepicker-actions[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;padding:8px}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTimepickerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTimepickerComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-timepicker', standalone: false, template: "<div class=\"mrd-timepicker-container\">\n    <div class=\"mrd-timepicker-content\">\n        <div class=\"mrd-timepicker-picker\">\n            <mrd-button raised-button (click)=\"hour = (hour + 1) % 24\">\n                <span mrd-icon class=\"mrd-timepicker-icon-add\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n            <mrd-form-field>\n                <mrd-select [(value)]=\"hour\">\n                    <mrd-select-option *ngFor=\"let h of hours\" [value]=\"h\">{{h}}</mrd-select-option>\n                </mrd-select>\n            </mrd-form-field>\n            <mrd-button raised-button (click)=\"hour = (hour - 1 + 24) % 24\">\n                <span mrd-icon class=\"mrd-timepicker-icon-sub\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" transform=\"rotate(180)\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n        </div>\n        <span class=\"mrd-timepicker-separator\">:</span>\n        <div class=\"mrd-timepicker-picker\">\n            <mrd-button raised-button (click)=\"minute = (minute + 1) % 60\">\n                <span mrd-icon class=\"mrd-timepicker-icon-add\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n            <mrd-form-field>\n                <mrd-select [(value)]=\"minute\">\n                    <mrd-select-option *ngFor=\"let m of minutes\" [value]=\"m\">{{m}}</mrd-select-option>\n                </mrd-select>\n            </mrd-form-field>\n            <mrd-button raised-button (click)=\"minute = (minute - 1 + 60) % 60\">\n                <span mrd-icon class=\"mrd-timepicker-icon-sub\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" transform=\"rotate(180)\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n        </div>\n    </div>\n    <div class=\"mrd-timepicker-actions\">\n        <mrd-button flat-button warn (click)=\"timeChanged.emit(null)\">Abbrechen</mrd-button>\n        <mrd-button flat-button primary (click)=\"save()\">OK</mrd-button>\n    </div>\n</div>", styles: [":host{height:224px}.mrd-timepicker-container{width:200px;min-height:224px;max-height:224px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-timepicker-container .mrd-timepicker-content{padding:12px;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px}.mrd-timepicker-container .mrd-timepicker-content .mrd-timepicker-picker{width:50%;display:flex;flex-direction:column}.mrd-timepicker-container .mrd-timepicker-content .mrd-timepicker-picker mrd-form-field{width:100%}.mrd-timepicker-container .mrd-timepicker-content .mrd-timepicker-separator{font-size:24px}.mrd-timepicker-container .mrd-timepicker-actions{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;padding:8px}\n"] }]
-    }], () => [], { time: [{
+        args: [{ selector: 'mrd-timepicker', template: "<div class=\"mrd-timepicker-container\">\n    <div class=\"mrd-timepicker-content\">\n        <div class=\"mrd-timepicker-picker\">\n            <mrd-button raised-button (click)=\"hour = (hour + 1) % 24\">\n                <span mrd-icon class=\"mrd-timepicker-icon-add\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n            <mrd-form-field>\n                <mrd-select [(value)]=\"hour\">\n                    <mrd-select-option *ngFor=\"let h of hours\" [value]=\"h\">{{h}}</mrd-select-option>\n                </mrd-select>\n            </mrd-form-field>\n            <mrd-button raised-button (click)=\"hour = (hour - 1 + 24) % 24\">\n                <span mrd-icon class=\"mrd-timepicker-icon-sub\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" transform=\"rotate(180)\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n        </div>\n        <span class=\"mrd-timepicker-separator\">:</span>\n        <div class=\"mrd-timepicker-picker\">\n            <mrd-button raised-button (click)=\"minute = (minute + 1) % 60\">\n                <span mrd-icon class=\"mrd-timepicker-icon-add\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n            <mrd-form-field>\n                <mrd-select [(value)]=\"minute\">\n                    <mrd-select-option *ngFor=\"let m of minutes\" [value]=\"m\">{{m}}</mrd-select-option>\n                </mrd-select>\n            </mrd-form-field>\n            <mrd-button raised-button (click)=\"minute = (minute - 1 + 60) % 60\">\n                <span mrd-icon class=\"mrd-timepicker-icon-sub\">\n                    <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" transform=\"rotate(180)\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M7.10045 15.4855C7.32184 15.696 7.61781 15.81 7.92323 15.8024C8.22866 15.7947 8.51853 15.666 8.72908 15.4446L12.0006 12.0048L15.2721 15.4446C15.4826 15.666 15.7725 15.7947 16.0779 15.8024C16.3833 15.81 16.6793 15.696 16.9007 15.4855C17.1221 15.275 17.2508 14.9851 17.2584 14.6797C17.2661 14.3742 17.1521 14.0783 16.9416 13.8569L12.8364 9.54065C12.7708 9.47202 12.6968 9.4118 12.6163 9.36139H12.6133C12.5833 9.34264 12.5529 9.32389 12.5218 9.30927L12.5128 9.30476C12.4832 9.29014 12.4536 9.27664 12.4232 9.26464L12.4071 9.25864C12.3786 9.24814 12.3501 9.23802 12.3212 9.22939L12.2965 9.22339C12.2698 9.21627 12.2428 9.20951 12.2158 9.20426C12.2038 9.20201 12.1915 9.20088 12.1783 9.19863C12.1547 9.19488 12.1314 9.19075 12.1078 9.18888C12.0842 9.187 12.0564 9.18587 12.0309 9.18512C12.0208 9.18512 12.0107 9.18512 12.0006 9.18512H11.9987C11.9886 9.18512 11.9785 9.18512 11.9683 9.18512C11.9428 9.18512 11.9169 9.18513 11.8914 9.18888C11.8659 9.19263 11.8442 9.19527 11.8206 9.19902C11.8086 9.19902 11.7962 9.20201 11.7831 9.20426C11.7561 9.20951 11.7291 9.21627 11.7024 9.22339L11.6781 9.22939C11.6488 9.23764 11.6203 9.24777 11.5922 9.25864L11.5761 9.26464C11.5457 9.27664 11.5157 9.29014 11.4865 9.30476L11.4778 9.30888C11.4467 9.32463 11.4159 9.34227 11.3859 9.36102H11.3833C11.3027 9.41141 11.2286 9.47161 11.1628 9.54026L7.0577 13.8565C6.95352 13.9663 6.87197 14.0955 6.81773 14.2367C6.76349 14.378 6.73761 14.5286 6.74158 14.6799C6.74555 14.8311 6.77929 14.9801 6.84086 15.1184C6.90244 15.2566 6.99065 15.3814 7.10045 15.4855Z\" fill=\"#000\"/>\n                    </svg>\n                </span>\n            </mrd-button>\n        </div>\n    </div>\n    <div class=\"mrd-timepicker-actions\">\n        <mrd-button flat-button warn (click)=\"timeChanged.emit(null)\">Abbrechen</mrd-button>\n        <mrd-button flat-button primary (click)=\"save()\">OK</mrd-button>\n    </div>\n</div>", styles: [":host{height:224px}.mrd-timepicker-container{width:200px;min-height:224px;max-height:224px;background:#fff;border-radius:12px;padding:8px;box-shadow:5px 5px 20px -5px #00000052;-webkit-box-shadow:5px 5px 20px -5px rgba(0,0,0,.3215686275)}.mrd-timepicker-container .mrd-timepicker-content{padding:12px;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px}.mrd-timepicker-container .mrd-timepicker-content .mrd-timepicker-picker{width:50%;display:flex;flex-direction:column}.mrd-timepicker-container .mrd-timepicker-content .mrd-timepicker-picker mrd-form-field{width:100%}.mrd-timepicker-container .mrd-timepicker-content .mrd-timepicker-separator{font-size:24px}.mrd-timepicker-container .mrd-timepicker-actions{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;padding:8px}\n"] }]
+    }], function () { return []; }, { time: [{
             type: Input
         }], timeChanged: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdTimepickerComponent, { className: "MrdTimepickerComponent", filePath: "lib/modules/mrd-form-field/components/mrd-timepicker/mrd-timepicker.component.ts", lineNumber: 11 }); })();
 
 const _c0$t = ["baseInput"];
 const _c1$g = ["textArea"];
 const _c2$8 = ["dateInput"];
 const _c3$5 = ["timeInput"];
-const _c4$4 = [[["", "unfocusedOverlay", ""]]];
-const _c5$3 = ["[unfocusedOverlay]"];
-const _c6$1 = a0 => ({ "line-height": a0 });
 function MrdInputComponent_input_0_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "input", 9, 0);
-    i0.ɵɵlistener("click", function MrdInputComponent_input_0_Template_input_click_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.inputClicked($event)); })("focus", function MrdInputComponent_input_0_Template_input_focus_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.focus($event)); })("blur", function MrdInputComponent_input_0_Template_input_blur_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.blur($event)); })("input", function MrdInputComponent_input_0_Template_input_input_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.input($event)); });
+    const _r11 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "input", 5, 6);
+    i0.ɵɵlistener("click", function MrdInputComponent_input_0_Template_input_click_0_listener($event) { i0.ɵɵrestoreView(_r11); const ctx_r10 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r10.inputClicked($event)); })("focus", function MrdInputComponent_input_0_Template_input_focus_0_listener($event) { i0.ɵɵrestoreView(_r11); const ctx_r12 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r12.focus($event)); })("blur", function MrdInputComponent_input_0_Template_input_blur_0_listener($event) { i0.ɵɵrestoreView(_r11); const ctx_r13 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r13.blur($event)); })("input", function MrdInputComponent_input_0_Template_input_input_0_listener($event) { i0.ɵɵrestoreView(_r11); const ctx_r14 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r14.input($event)); });
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵstyleProp("pointer-events", ctx_r1.readonly ? "none" : "auto")("text-align", ctx_r1.textEnd ? "end" : ctx_r1.centered ? "center" : "start");
-    i0.ɵɵproperty("value", ctx_r1.value)("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || ctx_r1.disabled)("placeholder", !ctx_r1.labelPresent || ctx_r1.isFocused || ctx_r1.labelOben ? ctx_r1.placeholder : "")("decimalNumber", ctx_r1.number || ctx_r1.maxDigits || ctx_r1.maxDigits === 0)("nachkommastellen", ctx_r1.nachkommastellen)("timeInput", ctx_r1.time);
-    i0.ɵɵattribute("maxlength", ctx_r1.maxLength ?? null)("inputmode", ctx_r1.number ? ctx_r1.nachkommastellen === 0 ? "numeric" : "decimal" : null);
+    const ctx_r0 = i0.ɵɵnextContext();
+    let tmp_8_0;
+    i0.ɵɵstyleProp("pointer-events", ctx_r0.readonly ? "none" : "auto")("text-align", ctx_r0.textEnd ? "end" : ctx_r0.centered ? "center" : "start");
+    i0.ɵɵproperty("value", ctx_r0.value)("disabled", (ctx_r0.formControl == null ? null : ctx_r0.formControl.disabled) || ctx_r0.disabled)("placeholder", !ctx_r0.labelPresent || ctx_r0.isFocused || ctx_r0.labelOben ? ctx_r0.placeholder : "")("decimalNumber", ctx_r0.number || ctx_r0.maxDigits || ctx_r0.maxDigits === 0)("nachkommastellen", ctx_r0.nachkommastellen)("timeInput", ctx_r0.time);
+    i0.ɵɵattribute("maxlength", (tmp_8_0 = ctx_r0.maxLength) !== null && tmp_8_0 !== undefined ? tmp_8_0 : null)("inputmode", ctx_r0.number ? ctx_r0.nachkommastellen === 0 ? "numeric" : "decimal" : null);
 } }
+const _c4$4 = function (a0) { return { "line-height": a0 }; };
 function MrdInputComponent_textarea_1_Template(rf, ctx) { if (rf & 1) {
-    const _r3 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "textarea", 10, 1);
-    i0.ɵɵlistener("click", function MrdInputComponent_textarea_1_Template_textarea_click_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.inputClicked($event)); })("focus", function MrdInputComponent_textarea_1_Template_textarea_focus_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.focus($event)); })("blur", function MrdInputComponent_textarea_1_Template_textarea_blur_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.blur($event)); })("input", function MrdInputComponent_textarea_1_Template_textarea_input_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.input($event)); });
+    const _r17 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "textarea", 7, 8);
+    i0.ɵɵlistener("click", function MrdInputComponent_textarea_1_Template_textarea_click_0_listener($event) { i0.ɵɵrestoreView(_r17); const ctx_r16 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r16.inputClicked($event)); })("focus", function MrdInputComponent_textarea_1_Template_textarea_focus_0_listener($event) { i0.ɵɵrestoreView(_r17); const ctx_r18 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r18.focus($event)); })("blur", function MrdInputComponent_textarea_1_Template_textarea_blur_0_listener($event) { i0.ɵɵrestoreView(_r17); const ctx_r19 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r19.blur($event)); })("input", function MrdInputComponent_textarea_1_Template_textarea_input_0_listener($event) { i0.ɵɵrestoreView(_r17); const ctx_r20 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r20.input($event)); });
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r1 = i0.ɵɵnextContext();
+    let tmp_5_0;
     i0.ɵɵstyleProp("pointer-events", ctx_r1.readonly ? "none" : "auto");
-    i0.ɵɵproperty("value", ctx_r1.value)("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || ctx_r1.disabled)("placeholder", !ctx_r1.labelPresent || ctx_r1.isFocused || ctx_r1.labelOben ? ctx_r1.placeholder : "")("ngStyle", i0.ɵɵpureFunction1(7, _c6$1, ctx_r1.lineHeight + "px"));
-    i0.ɵɵattribute("maxlength", ctx_r1.maxLength ?? null);
+    i0.ɵɵproperty("value", ctx_r1.value)("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || ctx_r1.disabled)("placeholder", !ctx_r1.labelPresent || ctx_r1.isFocused || ctx_r1.labelOben ? ctx_r1.placeholder : "")("ngStyle", i0.ɵɵpureFunction1(7, _c4$4, ctx_r1.lineHeight + "px"));
+    i0.ɵɵattribute("maxlength", (tmp_5_0 = ctx_r1.maxLength) !== null && tmp_5_0 !== undefined ? tmp_5_0 : null);
 } }
 function MrdInputComponent_div_2_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelement(0, "div", null, 2);
+    i0.ɵɵelement(0, "div", null, 9);
 } }
 function MrdInputComponent_div_3_Template(rf, ctx) { if (rf & 1) {
-    const _r4 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "div")(1, "mrd-button", 11);
-    i0.ɵɵlistener("click", function MrdInputComponent_div_3_Template_mrd_button_click_1_listener() { i0.ɵɵrestoreView(_r4); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.toggleClicked()); });
-    i0.ɵɵelement(2, "mrd-icon", 12);
+    const _r23 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "div")(1, "mrd-button", 10);
+    i0.ɵɵlistener("click", function MrdInputComponent_div_3_Template_mrd_button_click_1_listener() { i0.ɵɵrestoreView(_r23); const ctx_r22 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r22.toggleClicked()); });
+    i0.ɵɵelement(2, "mrd-icon", 11);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || ctx_r1.disabled);
+    const ctx_r3 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("buttonTabIndex", ctx_r3.toggleTabStopp ? null : -1)("disabled", (ctx_r3.formControl == null ? null : ctx_r3.formControl.disabled) || ctx_r3.disabled);
 } }
 function MrdInputComponent_div_4_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelement(0, "div", null, 3);
+    i0.ɵɵelement(0, "div", null, 12);
 } }
 function MrdInputComponent_div_5_Template(rf, ctx) { if (rf & 1) {
-    const _r5 = i0.ɵɵgetCurrentView();
+    const _r26 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "div")(1, "mrd-button", 13);
-    i0.ɵɵlistener("click", function MrdInputComponent_div_5_Template_mrd_button_click_1_listener() { i0.ɵɵrestoreView(_r5); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.toggleClicked()); });
+    i0.ɵɵlistener("click", function MrdInputComponent_div_5_Template_mrd_button_click_1_listener() { i0.ɵɵrestoreView(_r26); const ctx_r25 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r25.toggleClicked()); });
     i0.ɵɵnamespaceSVG();
     i0.ɵɵelementStart(2, "svg", 14);
     i0.ɵɵelement(3, "path", 15)(4, "path", 16)(5, "path", 17);
     i0.ɵɵelementEnd()()();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || ctx_r1.disabled);
+    const ctx_r5 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("buttonTabIndex", ctx_r5.toggleTabStopp ? null : -1)("disabled", (ctx_r5.formControl == null ? null : ctx_r5.formControl.disabled) || ctx_r5.disabled);
 } }
 function MrdInputComponent_span_6_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 18);
@@ -7809,23 +7882,25 @@ function MrdInputComponent_span_6_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementEnd();
 } }
 function MrdInputComponent_ng_template_7_Template(rf, ctx) { if (rf & 1) {
-    const _r6 = i0.ɵɵgetCurrentView();
+    const _r28 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-datepicker", 19);
-    i0.ɵɵlistener("dateChanged", function MrdInputComponent_ng_template_7_Template_mrd_datepicker_dateChanged_0_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.dateChanged($event)); });
+    i0.ɵɵlistener("dateChanged", function MrdInputComponent_ng_template_7_Template_mrd_datepicker_dateChanged_0_listener($event) { i0.ɵɵrestoreView(_r28); const ctx_r27 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r27.dateChanged($event)); });
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("date", ctx_r1.value)("min", ctx_r1.min)("max", ctx_r1.max)("startView", ctx_r1.startView);
+    const ctx_r7 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("date", ctx_r7.value)("min", ctx_r7.min)("max", ctx_r7.max)("startView", ctx_r7.startView);
 } }
 function MrdInputComponent_ng_template_8_Template(rf, ctx) { if (rf & 1) {
-    const _r7 = i0.ɵɵgetCurrentView();
+    const _r30 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-timepicker", 20);
-    i0.ɵɵlistener("timeChanged", function MrdInputComponent_ng_template_8_Template_mrd_timepicker_timeChanged_0_listener($event) { i0.ɵɵrestoreView(_r7); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.timeChanged($event)); });
+    i0.ɵɵlistener("timeChanged", function MrdInputComponent_ng_template_8_Template_mrd_timepicker_timeChanged_0_listener($event) { i0.ɵɵrestoreView(_r30); const ctx_r29 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r29.timeChanged($event)); });
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("time", ctx_r1.value);
+    const ctx_r8 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("time", ctx_r8.value);
 } }
+const _c5$3 = [[["", "unfocusedOverlay", ""]]];
+const _c6$2 = ["[unfocusedOverlay]"];
 const STANDARD_MAX_LENGTH = 512;
 /** Ein ungueltiger Wert (z. B. das Attribut ohne Wert) ergibt die Standardlaenge */
 function maxLengthUmwandeln(wert) {
@@ -7898,6 +7973,11 @@ class MrdInputComponent extends BaseObject {
     time = false;
     number = false;
     customDateTimeToggle = false;
+    /**
+     * Kalender-/Uhr-Button als eigener Tab-Stopp. Standardmäßig nicht: Datum und Uhrzeit lassen sich tippen,
+     * der Button ist ein Zusatz für die Maus.
+     */
+    toggleTabStopp = false;
     validateOnBlur = false;
     formControlChangeOnBlur = false;
     set color(value) {
@@ -8330,45 +8410,55 @@ class MrdInputComponent extends BaseObject {
         }
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdInputComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdInputComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdInputComponent_Factory(t) { return new (t || MrdInputComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdInputComponent, selectors: [["mrd-input"]], viewQuery: function MrdInputComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(_c0$t, 5)(_c1$g, 5)(_c2$8, 5)(_c3$5, 5);
+            i0.ɵɵviewQuery(_c0$t, 5);
+            i0.ɵɵviewQuery(_c1$g, 5);
+            i0.ɵɵviewQuery(_c2$8, 5);
+            i0.ɵɵviewQuery(_c3$5, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.baseInputElement = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.textAreaElement = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.dateInputElement = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.timeInputElement = _t.first);
-        } }, inputs: { formControl: [0, "mrdFormControl", "formControl"], placeholder: "placeholder", value: "value", maxLength: [2, "maxLength", "maxLength", maxLengthUmwandeln], minRows: [2, "minRows", "minRows", numberAttribute], maxRows: [2, "maxRows", "maxRows", numberAttribute], lineHeight: [2, "lineHeight", "lineHeight", numberAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], readonly: [2, "readonly", "readonly", booleanAttribute], required: [2, "required", "required", booleanAttribute], textarea: [2, "textarea", "textarea", booleanAttribute], date: [2, "date", "date", booleanAttribute], rangeStart: [2, "rangeStart", "rangeStart", booleanAttribute], rangeEnd: [2, "rangeEnd", "rangeEnd", booleanAttribute], time: [2, "time", "time", booleanAttribute], number: [2, "number", "number", booleanAttribute], customDateTimeToggle: [2, "customDateTimeToggle", "customDateTimeToggle", booleanAttribute], validateOnBlur: [2, "validateOnBlur", "validateOnBlur", booleanAttribute], formControlChangeOnBlur: [2, "formControlChangeOnBlur", "formControlChangeOnBlur", booleanAttribute], color: [2, "color", "color", colorAttribute], centered: [2, "text-centered", "centered", booleanAttribute], textEnd: [2, "text-end", "textEnd", booleanAttribute], min: "min", max: "max", startView: "startView", datePickerToggle: "datePickerToggle", maxDigits: "maxDigits", autofocus: [2, "autofocus", "autofocus", booleanAttribute] }, outputs: { touched: "touched", focused: "focused", blurred: "blurred", valueChange: "valueChange", inputChange: "inputChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c5$3, decls: 9, vars: 15, consts: [["baseInput", ""], ["textArea", ""], ["dateInput", ""], ["timeInput", ""], [3, "value", "disabled", "placeholder", "pointer-events", "text-align", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input", 4, "ngIf"], ["rows", "1", 3, "value", "disabled", "placeholder", "pointer-events", "ngStyle", "click", "focus", "blur", "input", 4, "ngIf"], [4, "ngIf"], ["class", "unfocusedOverlay", 4, "ngIf"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "backdropClick", "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions"], [3, "click", "focus", "blur", "input", "value", "disabled", "placeholder", "decimalNumber", "nachkommastellen", "timeInput"], ["rows", "1", 3, "click", "focus", "blur", "input", "value", "disabled", "placeholder", "ngStyle"], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "click", "disabled"], ["icon", "kalender", "color", "#494949", "size", "16"], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "18", 3, "click", "disabled"], ["mrd-icon", "", "viewBox", "0 0 24 24", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M12 6V12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M16.24 16.24L12 12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "unfocusedOverlay"], [3, "dateChanged", "date", "min", "max", "startView"], [3, "timeChanged", "time"]], template: function MrdInputComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵprojectionDef(_c4$4);
-            i0.ɵɵtemplate(0, MrdInputComponent_input_0_Template, 2, 12, "input", 4)(1, MrdInputComponent_textarea_1_Template, 2, 9, "textarea", 5)(2, MrdInputComponent_div_2_Template, 2, 0, "div", 6)(3, MrdInputComponent_div_3_Template, 3, 1, "div", 6)(4, MrdInputComponent_div_4_Template, 2, 0, "div", 6)(5, MrdInputComponent_div_5_Template, 6, 1, "div", 6)(6, MrdInputComponent_span_6_Template, 2, 0, "span", 7)(7, MrdInputComponent_ng_template_7_Template, 1, 4, "ng-template", 8);
+        } }, inputs: { formControl: ["mrdFormControl", "formControl"], placeholder: "placeholder", value: "value", maxLength: ["maxLength", "maxLength", maxLengthUmwandeln], minRows: ["minRows", "minRows", numberAttribute], maxRows: ["maxRows", "maxRows", numberAttribute], lineHeight: ["lineHeight", "lineHeight", numberAttribute], disabled: ["disabled", "disabled", booleanAttribute], readonly: ["readonly", "readonly", booleanAttribute], required: ["required", "required", booleanAttribute], textarea: ["textarea", "textarea", booleanAttribute], date: ["date", "date", booleanAttribute], rangeStart: ["rangeStart", "rangeStart", booleanAttribute], rangeEnd: ["rangeEnd", "rangeEnd", booleanAttribute], time: ["time", "time", booleanAttribute], number: ["number", "number", booleanAttribute], customDateTimeToggle: ["customDateTimeToggle", "customDateTimeToggle", booleanAttribute], toggleTabStopp: ["toggleTabStopp", "toggleTabStopp", booleanAttribute], validateOnBlur: ["validateOnBlur", "validateOnBlur", booleanAttribute], formControlChangeOnBlur: ["formControlChangeOnBlur", "formControlChangeOnBlur", booleanAttribute], color: ["color", "color", colorAttribute], centered: ["text-centered", "centered", booleanAttribute], textEnd: ["text-end", "textEnd", booleanAttribute], min: "min", max: "max", startView: "startView", datePickerToggle: "datePickerToggle", maxDigits: "maxDigits", autofocus: ["autofocus", "autofocus", booleanAttribute] }, outputs: { touched: "touched", focused: "focused", blurred: "blurred", valueChange: "valueChange", inputChange: "inputChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c6$2, decls: 9, vars: 15, consts: [[3, "value", "disabled", "placeholder", "pointer-events", "text-align", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input", 4, "ngIf"], ["rows", "1", 3, "value", "disabled", "placeholder", "pointer-events", "ngStyle", "click", "focus", "blur", "input", 4, "ngIf"], [4, "ngIf"], ["class", "unfocusedOverlay", 4, "ngIf"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "backdropClick"], [3, "value", "disabled", "placeholder", "decimalNumber", "nachkommastellen", "timeInput", "click", "focus", "blur", "input"], ["baseInput", ""], ["rows", "1", 3, "value", "disabled", "placeholder", "ngStyle", "click", "focus", "blur", "input"], ["textArea", ""], ["dateInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "buttonTabIndex", "disabled", "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["timeInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "18", 3, "buttonTabIndex", "disabled", "click"], ["mrd-icon", "", "viewBox", "0 0 24 24", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M12 6V12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], ["d", "M16.24 16.24L12 12", "stroke", "#000000", "stroke-width", "1.5", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "unfocusedOverlay"], [3, "date", "min", "max", "startView", "dateChanged"], [3, "time", "timeChanged"]], template: function MrdInputComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵprojectionDef(_c5$3);
+            i0.ɵɵtemplate(0, MrdInputComponent_input_0_Template, 2, 12, "input", 0);
+            i0.ɵɵtemplate(1, MrdInputComponent_textarea_1_Template, 2, 9, "textarea", 1);
+            i0.ɵɵtemplate(2, MrdInputComponent_div_2_Template, 2, 0, "div", 2);
+            i0.ɵɵtemplate(3, MrdInputComponent_div_3_Template, 3, 2, "div", 2);
+            i0.ɵɵtemplate(4, MrdInputComponent_div_4_Template, 2, 0, "div", 2);
+            i0.ɵɵtemplate(5, MrdInputComponent_div_5_Template, 6, 2, "div", 2);
+            i0.ɵɵtemplate(6, MrdInputComponent_span_6_Template, 2, 0, "span", 3);
+            i0.ɵɵtemplate(7, MrdInputComponent_ng_template_7_Template, 1, 4, "ng-template", 4);
             i0.ɵɵlistener("backdropClick", function MrdInputComponent_Template_ng_template_backdropClick_7_listener() { return ctx.showDatepicker.value = false; });
-            i0.ɵɵtemplate(8, MrdInputComponent_ng_template_8_Template, 1, 1, "ng-template", 8);
+            i0.ɵɵtemplate(8, MrdInputComponent_ng_template_8_Template, 1, 1, "ng-template", 4);
             i0.ɵɵlistener("backdropClick", function MrdInputComponent_Template_ng_template_backdropClick_8_listener() { return ctx.showTimepicker.value = false; });
         } if (rf & 2) {
             i0.ɵɵproperty("ngIf", !ctx.textarea);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.textarea);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.date);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.date && !ctx.customDateTimeToggle && !ctx.rangeStart && !ctx.rangeEnd);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.time);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.time && !ctx.customDateTimeToggle);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.isFocused);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("cdkConnectedOverlayHasBackdrop", true)("cdkConnectedOverlayOrigin", ctx.dateInputElement)("cdkConnectedOverlayOpen", ctx.showDatepicker.value)("cdkConnectedOverlayPositions", ctx._positions);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("cdkConnectedOverlayHasBackdrop", true)("cdkConnectedOverlayOrigin", ctx.timeInputElement)("cdkConnectedOverlayOpen", ctx.showTimepicker.value)("cdkConnectedOverlayPositions", ctx._positions);
         } }, dependencies: [i1$1.NgIf, i1$1.NgStyle, i1$2.CdkConnectedOverlay, MrdButtonComponent, MrdIconComponent, DecimalNumberDirective, TimeInputDirective, MrdDatepickerComponent, MrdTimepickerComponent], styles: ["@charset \"UTF-8\";[_nghost-%COMP%]{width:100%;display:flex;flex-direction:row;position:relative}input[_ngcontent-%COMP%]{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}input[disabled][_ngcontent-%COMP%]{color:#afa6a6}textarea[_ngcontent-%COMP%]{outline:unset;background-color:transparent;width:100%;padding:0 2px;line-height:1.5em}textarea[disabled][_ngcontent-%COMP%]{color:#afa6a6}textarea[_ngcontent-%COMP%]{scrollbar-color:#999 transparent}textarea[_ngcontent-%COMP%]::-webkit-scrollbar{width:10px;background:transparent}textarea[_ngcontent-%COMP%]::-webkit-scrollbar-thumb{background:#999;border-radius:5px}textarea[_ngcontent-%COMP%]::-webkit-scrollbar-corner{background:transparent}.unfocusedOverlay[_ngcontent-%COMP%]{position:absolute;width:100%;height:1.5em;outline:none;padding:1px 8px 0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdInputComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdInputComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-input', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<input #baseInput\r\n  (click)=\"inputClicked($event)\"\r\n  (focus)=\"focus($event)\"\r\n  (blur)=\"blur($event)\"\r\n  [value]=\"value\"\r\n  [attr.maxlength]=\"maxLength ?? null\"\r\n  (input)=\"input($event)\"\r\n  [disabled]=\"formControl?.disabled || disabled\"\r\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\r\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\r\n  [style.text-align]=\"textEnd ? 'end' : centered ? 'center' : 'start'\"\r\n  [decimalNumber]=\"number || maxDigits || maxDigits === 0\" [nachkommastellen]=\"nachkommastellen\"\r\n  [attr.inputmode]=\"number ? (nachkommastellen === 0 ? 'numeric' : 'decimal') : null\"\r\n  [timeInput]=\"time\"\r\n  *ngIf=\"!textarea\"\r\n  >\r\n\r\n<textarea #textArea\r\n  (click)=\"inputClicked($event)\"\r\n  (focus)=\"focus($event)\"\r\n  (blur)=\"blur($event)\"\r\n  [value]=\"value\"\r\n  [attr.maxlength]=\"maxLength ?? null\"\r\n  (input)=\"input($event)\"\r\n  [disabled]=\"formControl?.disabled || disabled\"\r\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\r\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\r\n  *ngIf=\"textarea\"\r\n  rows=\"1\"\r\n  [ngStyle]=\"{'line-height': lineHeight + 'px'}\"\r\n></textarea>\r\n\r\n\r\n<div #dateInput *ngIf=\"date\"></div>\r\n<div *ngIf=\"date && !customDateTimeToggle && !rangeStart && !rangeEnd\" >\r\n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\r\n    <mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon>\r\n  </mrd-button>\r\n</div>\r\n\r\n<div #timeInput *ngIf=\"time\"></div>\r\n<div *ngIf=\"time && !customDateTimeToggle\">  \r\n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"18\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\r\n    <svg mrd-icon viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\r\n      <path d=\"M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\r\n      <path d=\"M12 6V12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\r\n      <path d=\"M16.24 16.24L12 12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\r\n    </svg>\r\n  </mrd-button>\r\n</div>\r\n\r\n<span class=\"unfocusedOverlay\" *ngIf=\"!isFocused\">\r\n  <ng-content select=\"[unfocusedOverlay]\"></ng-content>\r\n</span>\r\n\r\n<ng-template\r\n  cdk-connected-overlay\r\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\r\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\r\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\r\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\r\n  [cdkConnectedOverlayPositions]=\"_positions\"\r\n  (backdropClick)=\"showDatepicker.value = false;\"\r\n  >\r\n  <mrd-datepicker\r\n    [date]=\"value\"\r\n    [min]=\"min\"\r\n    [max]=\"max\"\r\n    [startView]=\"startView\"\r\n    (dateChanged)=\"dateChanged($event)\"\r\n  ></mrd-datepicker>\r\n</ng-template>\r\n\r\n<ng-template\r\n  cdk-connected-overlay\r\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\r\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\r\n  [cdkConnectedOverlayOrigin]=\"timeInputElement\"\r\n  [cdkConnectedOverlayOpen]=\"showTimepicker.value\"\r\n  [cdkConnectedOverlayPositions]=\"_positions\"\r\n  (backdropClick)=\"showTimepicker.value = false;\"\r\n  >\r\n  <mrd-timepicker\r\n    [time]=\"value\"\r\n    (timeChanged)=\"timeChanged($event)\"\r\n  ></mrd-timepicker>\r\n</ng-template>", styles: ["@charset \"UTF-8\";:host{width:100%;display:flex;flex-direction:row;position:relative}input{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}input[disabled]{color:#afa6a6}textarea{outline:unset;background-color:transparent;width:100%;padding:0 2px;line-height:1.5em}textarea[disabled]{color:#afa6a6}textarea{scrollbar-color:#999 transparent}textarea::-webkit-scrollbar{width:10px;background:transparent}textarea::-webkit-scrollbar-thumb{background:#999;border-radius:5px}textarea::-webkit-scrollbar-corner{background:transparent}.unfocusedOverlay{position:absolute;width:100%;height:1.5em;outline:none;padding:1px 8px 0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { baseInputElement: [{
+        args: [{ selector: 'mrd-input', changeDetection: ChangeDetectionStrategy.OnPush, template: "<input #baseInput\n  (click)=\"inputClicked($event)\"\n  (focus)=\"focus($event)\"\n  (blur)=\"blur($event)\"\n  [value]=\"value\"\n  [attr.maxlength]=\"maxLength ?? null\"\n  (input)=\"input($event)\"\n  [disabled]=\"formControl?.disabled || disabled\"\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\n  [style.text-align]=\"textEnd ? 'end' : centered ? 'center' : 'start'\"\n  [decimalNumber]=\"number || maxDigits || maxDigits === 0\" [nachkommastellen]=\"nachkommastellen\"\n  [attr.inputmode]=\"number ? (nachkommastellen === 0 ? 'numeric' : 'decimal') : null\"\n  [timeInput]=\"time\"\n  *ngIf=\"!textarea\"\n  >\n\n<textarea #textArea\n  (click)=\"inputClicked($event)\"\n  (focus)=\"focus($event)\"\n  (blur)=\"blur($event)\"\n  [value]=\"value\"\n  [attr.maxlength]=\"maxLength ?? null\"\n  (input)=\"input($event)\"\n  [disabled]=\"formControl?.disabled || disabled\"\n  [placeholder]=\"!labelPresent || isFocused || labelOben ? placeholder : ''\"\n  [style.pointer-events]=\"readonly ? 'none' : 'auto'\"\n  *ngIf=\"textarea\"\n  rows=\"1\"\n  [ngStyle]=\"{'line-height': lineHeight + 'px'}\"\n></textarea>\n\n\n<div #dateInput *ngIf=\"date\"></div>\n<div *ngIf=\"date && !customDateTimeToggle && !rangeStart && !rangeEnd\" >\n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" [buttonTabIndex]=\"toggleTabStopp ? null : -1\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\n    <mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon>\n  </mrd-button>\n</div>\n\n<div #timeInput *ngIf=\"time\"></div>\n<div *ngIf=\"time && !customDateTimeToggle\">  \n  <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"18\" [buttonTabIndex]=\"toggleTabStopp ? null : -1\" (click)=\"toggleClicked()\" [disabled]=\"formControl?.disabled || disabled\">\n    <svg mrd-icon viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M12 6V12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M16.24 16.24L12 12\" stroke=\"#000000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </svg>\n  </mrd-button>\n</div>\n\n<span class=\"unfocusedOverlay\" *ngIf=\"!isFocused\">\n  <ng-content select=\"[unfocusedOverlay]\"></ng-content>\n</span>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showDatepicker.value = false;\"\n>\n  <mrd-datepicker\n    [date]=\"value\"\n    [min]=\"min\"\n    [max]=\"max\"\n    [startView]=\"startView\"\n    (dateChanged)=\"dateChanged($event)\"\n  ></mrd-datepicker>\n</ng-template>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"timeInputElement\"\n  [cdkConnectedOverlayOpen]=\"showTimepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showTimepicker.value = false;\"\n>\n  <mrd-timepicker\n    [time]=\"value\"\n    (timeChanged)=\"timeChanged($event)\"\n  ></mrd-timepicker>\n</ng-template>", styles: ["@charset \"UTF-8\";:host{width:100%;display:flex;flex-direction:row;position:relative}input{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}input[disabled]{color:#afa6a6}textarea{outline:unset;background-color:transparent;width:100%;padding:0 2px;line-height:1.5em}textarea[disabled]{color:#afa6a6}textarea{scrollbar-color:#999 transparent}textarea::-webkit-scrollbar{width:10px;background:transparent}textarea::-webkit-scrollbar-thumb{background:#999;border-radius:5px}textarea::-webkit-scrollbar-corner{background:transparent}.unfocusedOverlay{position:absolute;width:100%;height:1.5em;outline:none;padding:1px 8px 0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { baseInputElement: [{
             type: ViewChild,
             args: ['baseInput']
         }], textAreaElement: [{
@@ -8429,6 +8519,9 @@ class MrdInputComponent extends BaseObject {
         }], customDateTimeToggle: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
+        }], toggleTabStopp: [{
+            type: Input,
+            args: [{ transform: booleanAttribute }]
         }], validateOnBlur: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
@@ -8468,7 +8561,6 @@ class MrdInputComponent extends BaseObject {
         }], inputChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdInputComponent, { className: "MrdInputComponent", filePath: "lib/modules/mrd-form-field/components/mrd-input/mrd-input.component.ts", lineNumber: 31 }); })();
 class MrdDatePickerToggle {
     elementRef;
     mrdDateTimePickerToggle;
@@ -8487,18 +8579,17 @@ class MrdDatePickerToggle {
             this.mrdDateTimePickerToggle.toggleClicked();
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdDatePickerToggle_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDatePickerToggle)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function MrdDatePickerToggle_Factory(t) { return new (t || MrdDatePickerToggle)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdDatePickerToggle, selectors: [["", "mrdDateTimePickerToggle", ""]], hostBindings: function MrdDatePickerToggle_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("click", function MrdDatePickerToggle_click_HostBindingHandler($event) { return ctx.onClick($event); });
-        } }, inputs: { mrdDateTimePickerToggle: "mrdDateTimePickerToggle" }, standalone: false });
+        } }, inputs: { mrdDateTimePickerToggle: "mrdDateTimePickerToggle" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatePickerToggle, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatePickerToggle, [{
         type: Directive,
         args: [{
-                selector: '[mrdDateTimePickerToggle]',
-                standalone: false
+                selector: '[mrdDateTimePickerToggle]'
             }]
-    }], () => [{ type: i0.ElementRef }], { mrdDateTimePickerToggle: [{
+    }], function () { return [{ type: i0.ElementRef }]; }, { mrdDateTimePickerToggle: [{
             type: Input,
             args: ['mrdDateTimePickerToggle']
         }], onClick: [{
@@ -8506,13 +8597,13 @@ class MrdDatePickerToggle {
             args: ['click', ['$event']]
         }] }); })();
 
-const _c0$s = ["*"];
-const _c1$f = (a0, a1, a2) => ({ "mrd-label-floating": a0, "mrd-label-hidden": a1, "mrd-label-top": a2 });
 function MrdLabelComponent_ng_container_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵtext(1, "\u00A0*");
     i0.ɵɵelementContainerEnd();
 } }
+const _c0$s = function (a0, a1, a2) { return { "mrd-label-floating": a0, "mrd-label-hidden": a1, "mrd-label-top": a2 }; };
+const _c1$f = ["*"];
 class MrdLabelComponent extends BasePushStrategyObject {
     cdr;
     set labelTop(value) {
@@ -8534,8 +8625,8 @@ class MrdLabelComponent extends BasePushStrategyObject {
         this.watch(this.required.changed, new SubscriptionHandler(() => this.cdr.detectChanges()));
         this.watch(this._labelTop.changed, new SubscriptionHandler(() => this.cdr.detectChanges()));
     }
-    /** @nocollapse */ static ɵfac = function MrdLabelComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdLabelComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdLabelComponent, selectors: [["mrd-label"]], inputs: { labelTop: [2, "labelTop", "labelTop", booleanAttribute], float: "float" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c0$s, decls: 4, vars: 10, consts: [[1, "mrd-label-content", 3, "ngClass"], [1, "mrd-label-text"], [4, "ngIf"]], template: function MrdLabelComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdLabelComponent_Factory(t) { return new (t || MrdLabelComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdLabelComponent, selectors: [["mrd-label"]], inputs: { labelTop: ["labelTop", "labelTop", booleanAttribute], float: "float" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c1$f, decls: 4, vars: 10, consts: [[1, "mrd-label-content", 3, "ngClass"], [1, "mrd-label-text"], [4, "ngIf"]], template: function MrdLabelComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵelementStart(0, "div", 0)(1, "span", 1);
             i0.ɵɵprojection(2);
@@ -8543,23 +8634,22 @@ class MrdLabelComponent extends BasePushStrategyObject {
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
             i0.ɵɵstyleProp("--label-color", ctx.labelColor)("--label-floating-color", ctx.labelFloatingColor);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction3(6, _c1$f, ctx.float === "always" || ctx.floating.value, ctx.float === "never" && ctx.floating.value, ctx.labelTop));
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction3(6, _c0$s, ctx.float === "always" || ctx.floating.value, ctx.float === "never" && ctx.floating.value, ctx.labelTop));
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", ctx.required.value);
         } }, dependencies: [i1$1.NgClass, i1$1.NgIf], styles: [".mrd-label-content[_ngcontent-%COMP%]{position:absolute;top:0;left:2px;transition:top .3s,font-size .3s;color:var(--label-color);pointer-events:none;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}.mrd-label-content[_ngcontent-%COMP%]   .mrd-label-text[_ngcontent-%COMP%]{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-label-content.mrd-label-top[_ngcontent-%COMP%]{justify-content:flex-start}.mrd-label-content.mrd-label-floating[_ngcontent-%COMP%]{top:-1.25em;font-size:.75em;color:var(--label-floating-color);justify-content:flex-start;overflow:visible;line-height:20px}.mrd-label-content.mrd-label-hidden[_ngcontent-%COMP%]{display:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdLabelComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdLabelComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-label', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-label-content\" \r\n  [style.--label-color]=\"labelColor\"\r\n  [style.--label-floating-color]=\"labelFloatingColor\"\r\n  [ngClass]=\"{'mrd-label-floating': float === 'always' || floating.value, 'mrd-label-hidden': float === 'never' && floating.value, 'mrd-label-top': labelTop}\">\r\n  <span class=\"mrd-label-text\"><ng-content></ng-content><ng-container *ngIf=\"required.value\">&nbsp;*</ng-container></span>\r\n</div>\r\n", styles: [".mrd-label-content{position:absolute;top:0;left:2px;transition:top .3s,font-size .3s;color:var(--label-color);pointer-events:none;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}.mrd-label-content .mrd-label-text{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-label-content.mrd-label-top{justify-content:flex-start}.mrd-label-content.mrd-label-floating{top:-1.25em;font-size:.75em;color:var(--label-floating-color);justify-content:flex-start;overflow:visible;line-height:20px}.mrd-label-content.mrd-label-hidden{display:none}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { labelTop: [{
+        args: [{ selector: 'mrd-label', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-label-content\" \r\n  [style.--label-color]=\"labelColor\"\r\n  [style.--label-floating-color]=\"labelFloatingColor\"\r\n  [ngClass]=\"{'mrd-label-floating': float === 'always' || floating.value, 'mrd-label-hidden': float === 'never' && floating.value, 'mrd-label-top': labelTop}\">\r\n  <span class=\"mrd-label-text\"><ng-content></ng-content><ng-container *ngIf=\"required.value\">&nbsp;*</ng-container></span>\r\n</div>\r\n", styles: [".mrd-label-content{position:absolute;top:0;left:2px;transition:top .3s,font-size .3s;color:var(--label-color);pointer-events:none;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}.mrd-label-content .mrd-label-text{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrd-label-content.mrd-label-top{justify-content:flex-start}.mrd-label-content.mrd-label-floating{top:-1.25em;font-size:.75em;color:var(--label-floating-color);justify-content:flex-start;overflow:visible;line-height:20px}.mrd-label-content.mrd-label-hidden{display:none}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { labelTop: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }], float: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdLabelComponent, { className: "MrdLabelComponent", filePath: "lib/modules/mrd-form-field/components/mrd-label/mrd-label.component.ts", lineNumber: 12 }); })();
 
-const _c0$r = a0 => ({ "mrd-error-ellipsis": a0 });
+const _c0$r = function (a0) { return { "mrd-error-ellipsis": a0 }; };
 class MrdErrorComponent {
     cdr;
     ellipsis;
@@ -8580,39 +8670,38 @@ class MrdErrorComponent {
         }
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdErrorComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdErrorComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdErrorComponent, selectors: [["mrd-error"]], inputs: { ellipsis: [2, "ellipsis", "ellipsis", numberAttribute] }, standalone: false, decls: 2, vars: 6, consts: [["showIfTruncated", "", 1, "mrd-error-container", 3, "ngClass", "line-clamp", "mrdToolTip"]], template: function MrdErrorComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdErrorComponent_Factory(t) { return new (t || MrdErrorComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdErrorComponent, selectors: [["mrd-error"]], inputs: { ellipsis: ["ellipsis", "ellipsis", numberAttribute] }, features: [i0.ɵɵInputTransformsFeature], decls: 2, vars: 6, consts: [["showIfTruncated", "", 1, "mrd-error-container", 3, "ngClass", "line-clamp", "mrdToolTip"]], template: function MrdErrorComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "span", 0);
             i0.ɵɵtext(1);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(4, _c0$r, ctx.ellipsis > 0))("line-clamp", ctx.ellipsis > 0 ? ctx.ellipsis : null)("mrdToolTip", ctx.error);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵtextInterpolate1(" ", ctx.error, "\n");
-        } }, dependencies: [i1$1.NgClass, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{font-size:.75em;color:#da0000;display:flex;flex:0 1 fit-content}.mrd-error-container[_ngcontent-%COMP%]{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:fit-content}.mrd-error-container.mrd-error-ellipsis[_ngcontent-%COMP%]{white-space:nowrap;white-space:normal;display:-webkit-box}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{font-size:.75em;color:#da0000;display:flex;flex:0 1 fit-content}.mrd-error-container[_ngcontent-%COMP%]{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:-moz-fit-content;min-width:fit-content}.mrd-error-container.mrd-error-ellipsis[_ngcontent-%COMP%]{white-space:nowrap;white-space:normal;display:-webkit-box}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdErrorComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdErrorComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-error', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<span class=\"mrd-error-container\"\r\n  [ngClass]=\"{'mrd-error-ellipsis': ellipsis > 0}\"\r\n  [line-clamp]=\"ellipsis > 0 ? ellipsis : null\"\r\n  [mrdToolTip]=\"error\" showIfTruncated>\r\n  {{error}}\r\n</span>\r\n", styles: [":host{font-size:.75em;color:#da0000;display:flex;flex:0 1 fit-content}.mrd-error-container{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:fit-content}.mrd-error-container.mrd-error-ellipsis{white-space:nowrap;white-space:normal;display:-webkit-box}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { ellipsis: [{
+        args: [{ selector: 'mrd-error', changeDetection: ChangeDetectionStrategy.OnPush, template: "<span class=\"mrd-error-container\"\r\n  [ngClass]=\"{'mrd-error-ellipsis': ellipsis > 0}\"\r\n  [line-clamp]=\"ellipsis > 0 ? ellipsis : null\"\r\n  [mrdToolTip]=\"error\" showIfTruncated>\r\n  {{error}}\r\n</span>\r\n", styles: [":host{font-size:.75em;color:#da0000;display:flex;flex:0 1 fit-content}.mrd-error-container{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:-moz-fit-content;min-width:fit-content}.mrd-error-container.mrd-error-ellipsis{white-space:nowrap;white-space:normal;display:-webkit-box}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { ellipsis: [{
             type: Input,
             args: [{ transform: numberAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdErrorComponent, { className: "MrdErrorComponent", filePath: "lib/modules/mrd-form-field/components/mrd-error/mrd-error.component.ts", lineNumber: 10 }); })();
 
 const _c0$q = ["optionValue"];
-const _c1$e = [[["mrd-icon", 3, "icon-end", ""], ["", "mrd-icon", "", 3, "icon-end", ""]], "*", [["mrd-icon", "icon-end", ""], ["", "mrd-icon", "", "icon-end", ""]]];
-const _c2$7 = ["mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])", "*", "mrd-icon[icon-end], [mrd-icon][icon-end]"];
-const _c3$4 = (a0, a1, a2, a3) => ({ "selected": a0, "filtered": a1, "focused": a2, "disabled": a3 });
 function MrdSelectOptionComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 4);
     i0.ɵɵelement(1, "mrd-checkbox", 5);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("checked", ctx_r0.selected);
 } }
+const _c1$e = [[["mrd-icon", 3, "icon-end", ""], ["", "mrd-icon", "", 3, "icon-end", ""]], "*", [["mrd-icon", "icon-end", ""], ["", "mrd-icon", "", "icon-end", ""]]];
+const _c2$7 = function (a0, a1, a2, a3) { return { "selected": a0, "filtered": a1, "focused": a2, "disabled": a3 }; };
+const _c3$4 = ["mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])", "*", "mrd-icon[icon-end], [mrd-icon][icon-end]"];
 class MrdSelectOptionComponent {
     elementRef;
     select;
@@ -8669,36 +8758,36 @@ class MrdSelectOptionComponent {
     get focused() {
         return this._focused;
     }
-    /** @nocollapse */ static ɵfac = function MrdSelectOptionComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSelectOptionComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(MrdSelectComponent, 1), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdSelectOptionComponent_Factory(t) { return new (t || MrdSelectOptionComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(MrdSelectComponent, 1), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSelectOptionComponent, selectors: [["mrd-select-option"]], viewQuery: function MrdSelectOptionComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(_c0$q, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.optionValue = _t.first);
-        } }, inputs: { value: "value", noCheckbox: [2, "noCheckbox", "noCheckbox", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], selected: "selected", focused: "focused" }, outputs: { optionClicked: "optionClicked" }, standalone: false, ngContentSelectors: _c2$7, decls: 8, vars: 7, consts: [["optionValue", ""], [1, "mrd-select-option-item", 3, "click", "ngClass"], ["class", "mrd-select-option-checkbox-wrapper", 4, "ngIf"], [1, "mrd-select-option-value-text"], [1, "mrd-select-option-checkbox-wrapper"], [3, "checked"]], template: function MrdSelectOptionComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { value: "value", noCheckbox: ["noCheckbox", "noCheckbox", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], selected: "selected", focused: "focused" }, outputs: { optionClicked: "optionClicked" }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c3$4, decls: 8, vars: 7, consts: [[1, "mrd-select-option-item", 3, "ngClass", "click"], ["class", "mrd-select-option-checkbox-wrapper", 4, "ngIf"], [1, "mrd-select-option-value-text"], ["optionValue", ""], [1, "mrd-select-option-checkbox-wrapper"], ["ohneTabStopp", "", 3, "checked"]], template: function MrdSelectOptionComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c1$e);
-            i0.ɵɵelementStart(0, "div", 1);
+            i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵlistener("click", function MrdSelectOptionComponent_Template_div_click_0_listener() { return ctx.optionClick(); });
             i0.ɵɵelementStart(1, "span");
-            i0.ɵɵtemplate(2, MrdSelectOptionComponent_div_2_Template, 2, 1, "div", 2);
+            i0.ɵɵtemplate(2, MrdSelectOptionComponent_div_2_Template, 2, 1, "div", 1);
             i0.ɵɵprojection(3);
-            i0.ɵɵelementStart(4, "span", 3, 0);
+            i0.ɵɵelementStart(4, "span", 2, 3);
             i0.ɵɵprojection(6, 1);
             i0.ɵɵelementEnd();
             i0.ɵɵprojection(7, 2);
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction4(2, _c3$4, ctx.selected, ctx.filtered, ctx.focused, ctx.disabled));
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction4(2, _c2$7, ctx.selected, ctx.filtered, ctx.focused, ctx.disabled));
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngIf", ctx.multiple && !ctx.noCheckbox);
         } }, dependencies: [i1$1.NgClass, i1$1.NgIf, MrdCheckboxComponent], styles: ["[_nghost-%COMP%]{display:block;width:100%}.mrd-select-option-virtuell[_nghost-%COMP%]{height:100%}.mrd-select-option-virtuell[_nghost-%COMP%]   .mrd-select-option-item[_ngcontent-%COMP%]{height:100%;box-sizing:border-box}.mrd-select-search-option[_nghost-%COMP%]   .mrd-select-option-item[_ngcontent-%COMP%]:hover{background-color:inherit}.mrd-select-option-item[_ngcontent-%COMP%]{height:3em;border-bottom:1px solid #afafaf;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 16px;cursor:pointer}.mrd-select-option-item[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]{width:100%;display:flex;flex-direction:row;align-items:center}.mrd-select-option-item[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]   .mrd-select-option-value-text[_ngcontent-%COMP%]{display:flex;flex:1;align-items:center}.mrd-select-option-item[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]     .mat-icon{height:20px;width:20px;font-size:20px;margin-right:6px}.mrd-select-option-item[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]     .mat-icon.icon-end{margin-right:0;margin-left:6px}.mrd-select-option-item[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]   .mrd-select-option-checkbox-wrapper[_ngcontent-%COMP%]{display:flex;pointer-events:none}.mrd-select-option-item.selected[_ngcontent-%COMP%]{background-color:#3fb61a21}.mrd-select-option-item.filtered[_ngcontent-%COMP%]{display:none}.mrd-select-option-item.focused[_ngcontent-%COMP%], .mrd-select-option-item[_ngcontent-%COMP%]:hover{background-color:#f0f0f0}.mrd-select-option-item[_ngcontent-%COMP%]:last-of-type{border-bottom:none}.mrd-select-option-item.disabled[_ngcontent-%COMP%]{pointer-events:none;opacity:.5}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectOptionComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectOptionComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-select-option', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-select-option-item\" [ngClass]=\"{'selected': selected, 'filtered': filtered, 'focused': focused, 'disabled': disabled}\" (click)=\"optionClick()\">\n  <span>\n    <div *ngIf=\"multiple && !noCheckbox\" class=\"mrd-select-option-checkbox-wrapper\">\n      <!-- <span class=\"mrd-select-option-checkbox\" [ngClass]=\"{'selected': selected}\">\n        <ng-container *ngIf=\"selected\">\n          <svg fill=\"#ffffff\" width=\"16px\" height=\"16px\" viewBox=\"-4 0 32 32\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" stroke=\"#000000\" stroke-width=\"0.00032\">\n            <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\n            <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g>\n            <g id=\"SVGRepo_iconCarrier\"> <title>check</title> <path d=\"M19.375 5.063l-9.5 13.625-6.563-4.875-3.313 4.594 11.188 8.531 12.813-18.375z\"></path></g>\n          </svg>\n        </ng-container>\n      </span> -->\n      <mrd-checkbox [checked]=\"selected\"></mrd-checkbox>\n    </div>\n    <ng-content select=\"mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])\"></ng-content>\n    <span #optionValue class=\"mrd-select-option-value-text\"><ng-content></ng-content></span>\n    <ng-content select=\"mrd-icon[icon-end], [mrd-icon][icon-end]\"></ng-content>\n  </span>\n</div>\n", styles: [":host{display:block;width:100%}:host.mrd-select-option-virtuell{height:100%}:host.mrd-select-option-virtuell .mrd-select-option-item{height:100%;box-sizing:border-box}:host.mrd-select-search-option .mrd-select-option-item:hover{background-color:inherit}.mrd-select-option-item{height:3em;border-bottom:1px solid #afafaf;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 16px;cursor:pointer}.mrd-select-option-item>span{width:100%;display:flex;flex-direction:row;align-items:center}.mrd-select-option-item>span .mrd-select-option-value-text{display:flex;flex:1;align-items:center}.mrd-select-option-item>span ::ng-deep .mat-icon{height:20px;width:20px;font-size:20px;margin-right:6px}.mrd-select-option-item>span ::ng-deep .mat-icon.icon-end{margin-right:0;margin-left:6px}.mrd-select-option-item>span .mrd-select-option-checkbox-wrapper{display:flex;pointer-events:none}.mrd-select-option-item.selected{background-color:#3fb61a21}.mrd-select-option-item.filtered{display:none}.mrd-select-option-item.focused,.mrd-select-option-item:hover{background-color:#f0f0f0}.mrd-select-option-item:last-of-type{border-bottom:none}.mrd-select-option-item.disabled{pointer-events:none;opacity:.5}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: MrdSelectComponent, decorators: [{
+        args: [{ selector: 'mrd-select-option', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-select-option-item\" [ngClass]=\"{'selected': selected, 'filtered': filtered, 'focused': focused, 'disabled': disabled}\" (click)=\"optionClick()\">\n  <span>\n    <div *ngIf=\"multiple && !noCheckbox\" class=\"mrd-select-option-checkbox-wrapper\">\n      <!-- <span class=\"mrd-select-option-checkbox\" [ngClass]=\"{'selected': selected}\">\n        <ng-container *ngIf=\"selected\">\n          <svg fill=\"#ffffff\" width=\"16px\" height=\"16px\" viewBox=\"-4 0 32 32\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" stroke=\"#000000\" stroke-width=\"0.00032\">\n            <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\n            <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g>\n            <g id=\"SVGRepo_iconCarrier\"> <title>check</title> <path d=\"M19.375 5.063l-9.5 13.625-6.563-4.875-3.313 4.594 11.188 8.531 12.813-18.375z\"></path></g>\n          </svg>\n        </ng-container>\n      </span> -->\n      <mrd-checkbox [checked]=\"selected\" ohneTabStopp></mrd-checkbox>\n    </div>\n    <ng-content select=\"mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])\"></ng-content>\n    <span #optionValue class=\"mrd-select-option-value-text\"><ng-content></ng-content></span>\n    <ng-content select=\"mrd-icon[icon-end], [mrd-icon][icon-end]\"></ng-content>\n  </span>\n</div>\n", styles: [":host{display:block;width:100%}:host.mrd-select-option-virtuell{height:100%}:host.mrd-select-option-virtuell .mrd-select-option-item{height:100%;box-sizing:border-box}:host.mrd-select-search-option .mrd-select-option-item:hover{background-color:inherit}.mrd-select-option-item{height:3em;border-bottom:1px solid #afafaf;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 16px;cursor:pointer}.mrd-select-option-item>span{width:100%;display:flex;flex-direction:row;align-items:center}.mrd-select-option-item>span .mrd-select-option-value-text{display:flex;flex:1;align-items:center}.mrd-select-option-item>span ::ng-deep .mat-icon{height:20px;width:20px;font-size:20px;margin-right:6px}.mrd-select-option-item>span ::ng-deep .mat-icon.icon-end{margin-right:0;margin-left:6px}.mrd-select-option-item>span .mrd-select-option-checkbox-wrapper{display:flex;pointer-events:none}.mrd-select-option-item.selected{background-color:#3fb61a21}.mrd-select-option-item.filtered{display:none}.mrd-select-option-item.focused,.mrd-select-option-item:hover{background-color:#f0f0f0}.mrd-select-option-item:last-of-type{border-bottom:none}.mrd-select-option-item.disabled{pointer-events:none;opacity:.5}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: MrdSelectComponent, decorators: [{
                 type: Host
-            }] }, { type: i0.ChangeDetectorRef }], { optionValue: [{
+            }] }, { type: i0.ChangeDetectorRef }]; }, { optionValue: [{
             type: ViewChild,
             args: ['optionValue']
         }], value: [{
@@ -8716,7 +8805,6 @@ class MrdSelectOptionComponent {
         }], focused: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSelectOptionComponent, { className: "MrdSelectOptionComponent", filePath: "lib/modules/mrd-form-field/components/mrd-select-option/mrd-select-option.component.ts", lineNumber: 11 }); })();
 
 const _c0$p = ["*"];
 class MrdSelectCustomTriggerComponent {
@@ -8724,8 +8812,8 @@ class MrdSelectCustomTriggerComponent {
     triggerClicked() {
         this.triggerClick.emit();
     }
-    /** @nocollapse */ static ɵfac = function MrdSelectCustomTriggerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSelectCustomTriggerComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSelectCustomTriggerComponent, selectors: [["mrd-select-custom-trigger"]], outputs: { triggerClick: "triggerClick" }, standalone: false, ngContentSelectors: _c0$p, decls: 2, vars: 0, consts: [[3, "click"]], template: function MrdSelectCustomTriggerComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdSelectCustomTriggerComponent_Factory(t) { return new (t || MrdSelectCustomTriggerComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSelectCustomTriggerComponent, selectors: [["mrd-select-custom-trigger"]], outputs: { triggerClick: "triggerClick" }, ngContentSelectors: _c0$p, decls: 2, vars: 0, consts: [[3, "click"]], template: function MrdSelectCustomTriggerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵelementStart(0, "span", 0);
             i0.ɵɵlistener("click", function MrdSelectCustomTriggerComponent_Template_span_click_0_listener() { return ctx.triggerClicked(); });
@@ -8733,13 +8821,12 @@ class MrdSelectCustomTriggerComponent {
             i0.ɵɵelementEnd();
         } }, styles: ["[_nghost-%COMP%]{display:block;height:1.5em;width:100%;cursor:pointer;padding-left:2px}[_nghost-%COMP%] > span[_ngcontent-%COMP%]{width:100%;height:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectCustomTriggerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectCustomTriggerComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-select-custom-trigger', standalone: false, template: "<span (click)=\"triggerClicked()\"><ng-content></ng-content></span>\r\n", styles: [":host{display:block;height:1.5em;width:100%;cursor:pointer;padding-left:2px}:host>span{width:100%;height:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"] }]
+        args: [{ selector: 'mrd-select-custom-trigger', template: "<span (click)=\"triggerClicked()\"><ng-content></ng-content></span>\r\n", styles: [":host{display:block;height:1.5em;width:100%;cursor:pointer;padding-left:2px}:host>span{width:100%;height:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"] }]
     }], null, { triggerClick: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSelectCustomTriggerComponent, { className: "MrdSelectCustomTriggerComponent", filePath: "lib/modules/mrd-form-field/components/mrd-select-custom-trigger/mrd-select-custom-trigger.component.ts", lineNumber: 9 }); })();
 
 /**
  * Inhalt einer Option im `mrd-select` mit `virtualScroll`; ohne Template wird das Label angezeigt:
@@ -8755,16 +8842,15 @@ class MrdSelectOptionTemplateDirective {
     static ngTemplateContextGuard(dir, ctx) {
         return true;
     }
-    /** @nocollapse */ static ɵfac = function MrdSelectOptionTemplateDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSelectOptionTemplateDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdSelectOptionTemplateDirective, selectors: [["ng-template", "mrdSelectOption", ""]], inputs: { mrdSelectOption: "mrdSelectOption" }, standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdSelectOptionTemplateDirective_Factory(t) { return new (t || MrdSelectOptionTemplateDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdSelectOptionTemplateDirective, selectors: [["ng-template", "mrdSelectOption", ""]], inputs: { mrdSelectOption: "mrdSelectOption" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectOptionTemplateDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectOptionTemplateDirective, [{
         type: Directive,
         args: [{
-                selector: 'ng-template[mrdSelectOption]',
-                standalone: false
+                selector: 'ng-template[mrdSelectOption]'
             }]
-    }], () => [{ type: i0.TemplateRef }], { mrdSelectOption: [{
+    }], function () { return [{ type: i0.TemplateRef }]; }, { mrdSelectOption: [{
             type: Input
         }] }); })();
 
@@ -8782,16 +8868,15 @@ class MrdVirtualScrollItemDirective {
     static ngTemplateContextGuard(dir, ctx) {
         return true;
     }
-    /** @nocollapse */ static ɵfac = function MrdVirtualScrollItemDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdVirtualScrollItemDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdVirtualScrollItemDirective, selectors: [["ng-template", "mrdVirtualScrollItem", ""]], inputs: { mrdVirtualScrollItem: "mrdVirtualScrollItem" }, standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdVirtualScrollItemDirective_Factory(t) { return new (t || MrdVirtualScrollItemDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdVirtualScrollItemDirective, selectors: [["ng-template", "mrdVirtualScrollItem", ""]], inputs: { mrdVirtualScrollItem: "mrdVirtualScrollItem" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdVirtualScrollItemDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdVirtualScrollItemDirective, [{
         type: Directive,
         args: [{
-                selector: 'ng-template[mrdVirtualScrollItem]',
-                standalone: false
+                selector: 'ng-template[mrdVirtualScrollItem]'
             }]
-    }], () => [{ type: i0.TemplateRef }], { mrdVirtualScrollItem: [{
+    }], function () { return [{ type: i0.TemplateRef }]; }, { mrdVirtualScrollItem: [{
             type: Input
         }] }); })();
 
@@ -8807,20 +8892,20 @@ function itemSizeAttribute(value) {
     return zahl > 0 ? zahl : null;
 }
 
-const _c0$o = (a0, a1) => ({ $implicit: a0, index: a1 });
 function MrdVirtualScrollComponent_div_2_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0);
 } }
+const _c0$o = function (a0, a1) { return { $implicit: a0, index: a1 }; };
 function MrdVirtualScrollComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 3);
     i0.ɵɵtemplate(1, MrdVirtualScrollComponent_div_2_ng_container_1_Template, 1, 0, "ng-container", 4);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const eintrag_r1 = ctx.$implicit;
-    const ctx_r1 = i0.ɵɵnextContext();
+    const ctx_r0 = i0.ɵɵnextContext();
     i0.ɵɵstyleProp("height", eintrag_r1.hoehe, "px");
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngTemplateOutlet", ctx_r1.template)("ngTemplateOutletContext", i0.ɵɵpureFunction2(4, _c0$o, eintrag_r1.item, eintrag_r1.index));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngTemplateOutlet", ctx_r0.template)("ngTemplateOutletContext", i0.ɵɵpureFunction2(4, _c0$o, eintrag_r1.item, eintrag_r1.index));
 } }
 /**
  * Rendert von einer langen Liste nur die sichtbaren Zeilen (plus Puffer).
@@ -9060,7 +9145,7 @@ class MrdVirtualScrollComponent {
             Promise.resolve().then(() => this.ngZone.run(() => this.visibleRangeChange.emit(bereich)));
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdVirtualScrollComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdVirtualScrollComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.NgZone)); };
+    /** @nocollapse */ static ɵfac = function MrdVirtualScrollComponent_Factory(t) { return new (t || MrdVirtualScrollComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.NgZone)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdVirtualScrollComponent, selectors: [["mrd-virtual-scroll"]], contentQueries: function MrdVirtualScrollComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdVirtualScrollItemDirective, 5);
         } if (rf & 2) {
@@ -9068,25 +9153,25 @@ class MrdVirtualScrollComponent {
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.contentItem = _t.first);
         } }, hostVars: 2, hostBindings: function MrdVirtualScrollComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("height", ctx.automatischeHoehe, "px");
-        } }, inputs: { itemTemplate: "itemTemplate", items: "items", itemSize: [2, "itemSize", "itemSize", itemSizeAttribute], buffer: [2, "buffer", "buffer", numberAttribute], trackBy: "trackBy", maxHeight: [2, "maxHeight", "maxHeight", numberAttribute] }, outputs: { visibleRangeChange: "visibleRangeChange", sichtbarerBereichChange: "sichtbarerBereichChange" }, standalone: false, decls: 3, vars: 6, consts: [[1, "mrd-virtual-scroll-platzhalter"], [1, "mrd-virtual-scroll-inhalt"], ["class", "mrd-virtual-scroll-zeile", 3, "height", 4, "ngFor", "ngForOf", "ngForTrackBy"], [1, "mrd-virtual-scroll-zeile"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function MrdVirtualScrollComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { itemTemplate: "itemTemplate", items: "items", itemSize: ["itemSize", "itemSize", itemSizeAttribute], buffer: ["buffer", "buffer", numberAttribute], trackBy: "trackBy", maxHeight: ["maxHeight", "maxHeight", numberAttribute] }, outputs: { visibleRangeChange: "visibleRangeChange", sichtbarerBereichChange: "sichtbarerBereichChange" }, features: [i0.ɵɵInputTransformsFeature], decls: 3, vars: 6, consts: [[1, "mrd-virtual-scroll-platzhalter"], [1, "mrd-virtual-scroll-inhalt"], ["class", "mrd-virtual-scroll-zeile", 3, "height", 4, "ngFor", "ngForOf", "ngForTrackBy"], [1, "mrd-virtual-scroll-zeile"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function MrdVirtualScrollComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelement(0, "div", 0);
             i0.ɵɵelementStart(1, "div", 1);
             i0.ɵɵtemplate(2, MrdVirtualScrollComponent_div_2_Template, 2, 7, "div", 2);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
             i0.ɵɵstyleProp("height", ctx.gesamtHoehe, "px");
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵstyleProp("transform", "translateY(" + ctx.versatz + "px)");
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngForOf", ctx.sichtbareEintraege)("ngForTrackBy", ctx.eintragTrackBy);
         } }, dependencies: [i1$1.NgForOf, i1$1.NgTemplateOutlet], styles: ["[_nghost-%COMP%]{display:block;position:relative;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}.mrd-virtual-scroll-platzhalter[_ngcontent-%COMP%]{position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none}.mrd-virtual-scroll-inhalt[_ngcontent-%COMP%]{position:absolute;top:0;left:0;width:100%;will-change:transform}.mrd-virtual-scroll-zeile[_ngcontent-%COMP%]{box-sizing:border-box;overflow:hidden}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdVirtualScrollComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdVirtualScrollComponent, [{
         type: Component,
         args: [{ selector: 'mrd-virtual-scroll', host: {
                     '[style.height.px]': 'automatischeHoehe'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-virtual-scroll-platzhalter\" [style.height.px]=\"gesamtHoehe\"></div>\r\n<div class=\"mrd-virtual-scroll-inhalt\" [style.transform]=\"'translateY(' + versatz + 'px)'\">\r\n  <div class=\"mrd-virtual-scroll-zeile\" *ngFor=\"let eintrag of sichtbareEintraege; trackBy: eintragTrackBy\" [style.height.px]=\"eintrag.hoehe\">\r\n    <ng-container *ngTemplateOutlet=\"template; context: {$implicit: eintrag.item, index: eintrag.index}\"></ng-container>\r\n  </div>\r\n</div>\r\n", styles: [":host{display:block;position:relative;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}.mrd-virtual-scroll-platzhalter{position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none}.mrd-virtual-scroll-inhalt{position:absolute;top:0;left:0;width:100%;will-change:transform}.mrd-virtual-scroll-zeile{box-sizing:border-box;overflow:hidden}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: i0.ChangeDetectorRef }, { type: i0.NgZone }], { contentItem: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-virtual-scroll-platzhalter\" [style.height.px]=\"gesamtHoehe\"></div>\r\n<div class=\"mrd-virtual-scroll-inhalt\" [style.transform]=\"'translateY(' + versatz + 'px)'\">\r\n  <div class=\"mrd-virtual-scroll-zeile\" *ngFor=\"let eintrag of sichtbareEintraege; trackBy: eintragTrackBy\" [style.height.px]=\"eintrag.hoehe\">\r\n    <ng-container *ngTemplateOutlet=\"template; context: {$implicit: eintrag.item, index: eintrag.index}\"></ng-container>\r\n  </div>\r\n</div>\r\n", styles: [":host{display:block;position:relative;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}.mrd-virtual-scroll-platzhalter{position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none}.mrd-virtual-scroll-inhalt{position:absolute;top:0;left:0;width:100%;will-change:transform}.mrd-virtual-scroll-zeile{box-sizing:border-box;overflow:hidden}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: i0.ChangeDetectorRef }, { type: i0.NgZone }]; }, { contentItem: [{
             type: ContentChild,
             args: [MrdVirtualScrollItemDirective]
         }], itemTemplate: [{
@@ -9109,24 +9194,20 @@ class MrdVirtualScrollComponent {
         }], sichtbarerBereichChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdVirtualScrollComponent, { className: "MrdVirtualScrollComponent", filePath: "lib/modules/mrd-virtual-scroll/components/mrd-virtual-scroll/mrd-virtual-scroll.component.ts", lineNumber: 28 }); })();
 
 const _c0$n = ["selectContainer"];
 const _c1$d = ["searchSelectionInput"];
-const _c2$6 = [[["mrd-select-custom-trigger"]], [["mrd-select-option"]], [["", "addButton", ""]]];
-const _c3$3 = ["mrd-select-custom-trigger", "mrd-select-option", "[addButton]"];
-const _c4$3 = a0 => ({ "mrd-select-disabled": a0 });
-const _c5$2 = (a0, a1) => ({ $implicit: a0, index: a1 });
+const _c2$6 = ["triggerElement"];
 function MrdSelectComponent_ng_container_2_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r5 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵelementStart(1, "input", 6);
-    i0.ɵɵlistener("click", function MrdSelectComponent_ng_container_2_Template_input_click_1_listener() { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.triggerClicked()); })("input", function MrdSelectComponent_ng_container_2_Template_input_input_1_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.autoCompleteInput($event)); })("keydown", function MrdSelectComponent_ng_container_2_Template_input_keydown_1_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.onKeyDown($event)); });
+    i0.ɵɵelementStart(1, "input", 4);
+    i0.ɵɵlistener("click", function MrdSelectComponent_ng_container_2_Template_input_click_1_listener() { i0.ɵɵrestoreView(_r5); const ctx_r4 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r4.triggerClicked()); })("input", function MrdSelectComponent_ng_container_2_Template_input_input_1_listener($event) { i0.ɵɵrestoreView(_r5); const ctx_r6 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r6.autoCompleteInput($event)); })("keydown", function MrdSelectComponent_ng_container_2_Template_input_keydown_1_listener($event) { i0.ɵɵrestoreView(_r5); const ctx_r7 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r7.onKeyDown($event)); });
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
     const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("value", ctx_r1.showValue);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_1_Template(rf, ctx) { if (rf & 1) {
@@ -9135,150 +9216,153 @@ function MrdSelectComponent_ng_container_3_ng_container_1_Template(rf, ctx) { if
     i0.ɵɵelementContainerEnd();
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template(rf, ctx) { if (rf & 1) {
-    const _r3 = i0.ɵɵgetCurrentView();
+    const _r14 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵelementStart(1, "div", 7);
-    i0.ɵɵlistener("click", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_click_1_listener() { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r1.triggerClicked()); })("focus", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_focus_1_listener() { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r1.onTriggerFocus()); })("blur", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_blur_1_listener() { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r1.onTriggerBlur()); })("keydown", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_keydown_1_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r1.onTriggerKeyDown($event)); });
-    i0.ɵɵelementStart(2, "span", 8);
-    i0.ɵɵtext(3);
+    i0.ɵɵelementStart(1, "div", 5, 6);
+    i0.ɵɵlistener("click", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_click_1_listener() { i0.ɵɵrestoreView(_r14); const ctx_r13 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r13.triggerClicked()); })("focus", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_focus_1_listener() { i0.ɵɵrestoreView(_r14); const ctx_r15 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r15.onTriggerFocus()); })("blur", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_blur_1_listener() { i0.ɵɵrestoreView(_r14); const ctx_r16 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r16.onTriggerBlur()); })("keydown", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template_div_keydown_1_listener($event) { i0.ɵɵrestoreView(_r14); const ctx_r17 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r17.onTriggerKeyDown($event)); });
+    i0.ɵɵelementStart(3, "span", 7);
+    i0.ɵɵtext(4);
     i0.ɵɵelementEnd();
     i0.ɵɵnamespaceSVG();
-    i0.ɵɵelementStart(4, "svg", 9);
-    i0.ɵɵelement(5, "g", 10)(6, "g", 11);
-    i0.ɵɵelementStart(7, "g", 12);
-    i0.ɵɵelement(8, "path", 13);
+    i0.ɵɵelementStart(5, "svg", 8);
+    i0.ɵɵelement(6, "g", 9)(7, "g", 10);
+    i0.ɵɵelementStart(8, "g", 11);
+    i0.ɵɵelement(9, "path", 12);
     i0.ɵɵelementEnd()()();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(3);
-    i0.ɵɵadvance();
-    i0.ɵɵattribute("tabindex", ctx_r1.triggerTabIndex);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("mrdToolTip", ctx_r1.showValue);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(ctx_r1.showValue);
+    const ctx_r10 = i0.ɵɵnextContext(3);
+    i0.ɵɵadvance(1);
+    i0.ɵɵattribute("tabindex", ctx_r10.triggerTabIndex);
+    i0.ɵɵadvance(2);
+    i0.ɵɵproperty("mrdToolTip", ctx_r10.showValue);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(ctx_r10.showValue);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_mrd_chip_1_Template(rf, ctx) { if (rf & 1) {
-    const _r5 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "mrd-chip", 19);
-    i0.ɵɵlistener("close", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_mrd_chip_1_Template_mrd_chip_close_0_listener() { const option_r6 = i0.ɵɵrestoreView(_r5).$implicit; const ctx_r1 = i0.ɵɵnextContext(6); return i0.ɵɵresetView(ctx_r1.chipClosed(option_r6)); });
+    const _r25 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "mrd-chip", 18);
+    i0.ɵɵlistener("close", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_mrd_chip_1_Template_mrd_chip_close_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r25); const option_r23 = restoredCtx.$implicit; const ctx_r24 = i0.ɵɵnextContext(6); return i0.ɵɵresetView(ctx_r24.chipClosed(option_r23)); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const option_r6 = ctx.$implicit;
-    const ctx_r1 = i0.ɵɵnextContext(6);
-    i0.ɵɵproperty("prefixIcon", ctx_r1.chipPrefixIcon)("suffixIcon", ctx_r1.chipSuffixIcon)("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || (ctx_r1.formArrayControl == null ? null : ctx_r1.formArrayControl.disabled) || ctx_r1.disabled);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(option_r6.optionLabel);
+    const option_r23 = ctx.$implicit;
+    const ctx_r22 = i0.ɵɵnextContext(6);
+    i0.ɵɵproperty("prefixIcon", ctx_r22.chipPrefixIcon)("suffixIcon", ctx_r22.chipSuffixIcon)("disabled", (ctx_r22.formControl == null ? null : ctx_r22.formControl.disabled) || (ctx_r22.formArrayControl == null ? null : ctx_r22.formArrayControl.disabled) || ctx_r22.disabled);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(option_r23.optionLabel);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_mrd_chip_1_Template, 2, 4, "mrd-chip", 18);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_mrd_chip_1_Template, 2, 4, "mrd-chip", 17);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(5);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r1.selectedOptions);
+    const ctx_r19 = i0.ɵɵnextContext(5);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r19.selectedOptions);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_mrd_chip_1_Template(rf, ctx) { if (rf & 1) {
-    const _r7 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "mrd-chip", 19);
-    i0.ɵɵlistener("close", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_mrd_chip_1_Template_mrd_chip_close_0_listener() { const item_r8 = i0.ɵɵrestoreView(_r7).$implicit; const ctx_r1 = i0.ɵɵnextContext(6); return i0.ɵɵresetView(ctx_r1.virtuellenChipSchliessen(item_r8)); });
+    const _r29 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "mrd-chip", 18);
+    i0.ɵɵlistener("close", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_mrd_chip_1_Template_mrd_chip_close_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r29); const item_r27 = restoredCtx.$implicit; const ctx_r28 = i0.ɵɵnextContext(6); return i0.ɵɵresetView(ctx_r28.virtuellenChipSchliessen(item_r27)); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const item_r8 = ctx.$implicit;
-    const ctx_r1 = i0.ɵɵnextContext(6);
-    i0.ɵɵproperty("prefixIcon", ctx_r1.chipPrefixIcon)("suffixIcon", ctx_r1.chipSuffixIcon)("disabled", (ctx_r1.formControl == null ? null : ctx_r1.formControl.disabled) || (ctx_r1.formArrayControl == null ? null : ctx_r1.formArrayControl.disabled) || ctx_r1.disabled);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(ctx_r1.labelVon(item_r8));
+    const item_r27 = ctx.$implicit;
+    const ctx_r26 = i0.ɵɵnextContext(6);
+    i0.ɵɵproperty("prefixIcon", ctx_r26.chipPrefixIcon)("suffixIcon", ctx_r26.chipSuffixIcon)("disabled", (ctx_r26.formControl == null ? null : ctx_r26.formControl.disabled) || (ctx_r26.formArrayControl == null ? null : ctx_r26.formArrayControl.disabled) || ctx_r26.disabled);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(ctx_r26.labelVon(item_r27));
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_mrd_chip_1_Template, 2, 4, "mrd-chip", 18);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_mrd_chip_1_Template, 2, 4, "mrd-chip", 17);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(5);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r1.virtuelleAusgewaehlteItems);
+    const ctx_r20 = i0.ɵɵnextContext(5);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r20.virtuelleAusgewaehlteItems);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template(rf, ctx) { if (rf & 1) {
-    const _r4 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "div", 16);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_Template, 2, 1, "ng-container", 4)(2, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_Template, 2, 1, "ng-container", 4);
-    i0.ɵɵelementStart(3, "div", 17);
-    i0.ɵɵlistener("click", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_click_3_listener() { i0.ɵɵrestoreView(_r4); const ctx_r1 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r1.triggerClicked()); })("focus", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_focus_3_listener() { i0.ɵɵrestoreView(_r4); const ctx_r1 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r1.onTriggerFocus()); })("blur", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_blur_3_listener() { i0.ɵɵrestoreView(_r4); const ctx_r1 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r1.onTriggerBlur()); })("keydown", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_keydown_3_listener($event) { i0.ɵɵrestoreView(_r4); const ctx_r1 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r1.onTriggerKeyDown($event)); });
+    const _r31 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "div", 15);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_1_Template, 2, 1, "ng-container", 2);
+    i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_ng_container_2_Template, 2, 1, "ng-container", 2);
+    i0.ɵɵelementStart(3, "div", 16, 6);
+    i0.ɵɵlistener("click", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_click_3_listener() { i0.ɵɵrestoreView(_r31); const ctx_r30 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r30.triggerClicked()); })("focus", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_focus_3_listener() { i0.ɵɵrestoreView(_r31); const ctx_r32 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r32.onTriggerFocus()); })("blur", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_blur_3_listener() { i0.ɵɵrestoreView(_r31); const ctx_r33 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r33.onTriggerBlur()); })("keydown", function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template_div_keydown_3_listener($event) { i0.ɵɵrestoreView(_r31); const ctx_r34 = i0.ɵɵnextContext(4); return i0.ɵɵresetView(ctx_r34.onTriggerKeyDown($event)); });
     i0.ɵɵnamespaceSVG();
-    i0.ɵɵelementStart(4, "svg", 9);
-    i0.ɵɵelement(5, "g", 10)(6, "g", 11);
-    i0.ɵɵelementStart(7, "g", 12);
-    i0.ɵɵelement(8, "path", 13);
+    i0.ɵɵelementStart(5, "svg", 8);
+    i0.ɵɵelement(6, "g", 9)(7, "g", 10);
+    i0.ɵɵelementStart(8, "g", 11);
+    i0.ɵɵelement(9, "path", 12);
     i0.ɵɵelementEnd()()()();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(4);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.selectedOptions && ctx_r1.selectedOptions.length > 0);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.virtualScroll);
-    i0.ɵɵadvance();
-    i0.ɵɵattribute("tabindex", ctx_r1.triggerTabIndex);
+    const ctx_r18 = i0.ɵɵnextContext(4);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r18.selectedOptions && ctx_r18.selectedOptions.length > 0);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r18.virtualScroll);
+    i0.ɵɵadvance(1);
+    i0.ɵɵattribute("tabindex", ctx_r18.triggerTabIndex);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵelementStart(1, "div", 14);
-    i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template, 9, 3, "div", 15);
+    i0.ɵɵelementStart(1, "div", 13);
+    i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_div_2_Template, 10, 3, "div", 14);
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(3);
+    const ctx_r11 = i0.ɵɵnextContext(3);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("ngIf", ctx_r1.chipSelection);
+    i0.ɵɵproperty("ngIf", ctx_r11.chipSelection);
 } }
 function MrdSelectComponent_ng_container_3_ng_container_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template, 9, 3, "ng-container", 4)(2, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_Template, 3, 1, "ng-container", 4);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_1_Template, 10, 3, "ng-container", 2);
+    i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_3_ng_container_2_ng_container_2_Template, 3, 1, "ng-container", 2);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r1.chipSelection);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.chipSelection);
+    const ctx_r9 = i0.ɵɵnextContext(2);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r9.chipSelection);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r9.chipSelection);
 } }
 function MrdSelectComponent_ng_container_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_1_Template, 2, 0, "ng-container", 4)(2, MrdSelectComponent_ng_container_3_ng_container_2_Template, 3, 2, "ng-container", 4);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_container_3_ng_container_1_Template, 2, 0, "ng-container", 2);
+    i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_3_ng_container_2_Template, 3, 2, "ng-container", 2);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.customTrigger);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r1.customTrigger);
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r2.customTrigger);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r2.customTrigger);
 } }
 function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template(rf, ctx) { if (rf & 1) {
-    const _r9 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "mrd-select-option", 26)(1, "input", 27, 1);
-    i0.ɵɵlistener("input", function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template_input_input_1_listener($event) { i0.ɵɵrestoreView(_r9); const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.searchInput($event)); })("click", function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template_input_click_1_listener($event) { return $event.stopPropagation(); })("keydown", function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template_input_keydown_1_listener($event) { i0.ɵɵrestoreView(_r9); const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.onKeyDown($event)); });
+    const _r41 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "mrd-select-option", 25)(1, "input", 26, 27);
+    i0.ɵɵlistener("input", function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template_input_input_1_listener($event) { i0.ɵɵrestoreView(_r41); const ctx_r40 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r40.searchInput($event)); })("click", function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template_input_click_1_listener($event) { return $event.stopPropagation(); })("keydown", function MrdSelectComponent_ng_template_4_mrd_select_option_1_Template_input_keydown_1_listener($event) { i0.ɵɵrestoreView(_r41); const ctx_r43 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r43.onSucheKeyDown($event)); });
     i0.ɵɵelementEnd();
     i0.ɵɵprojection(3, 2);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("value", ctx_r1.searchText);
+    const ctx_r35 = i0.ɵɵnextContext(2);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("value", ctx_r35.searchText);
 } }
 function MrdSelectComponent_ng_template_4_mrd_select_option_3_Template(rf, ctx) { if (rf & 1) {
-    const _r10 = i0.ɵɵgetCurrentView();
+    const _r45 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-select-option", 28);
-    i0.ɵɵlistener("optionClicked", function MrdSelectComponent_ng_template_4_mrd_select_option_3_Template_mrd_select_option_optionClicked_0_listener() { i0.ɵɵrestoreView(_r10); const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.removeSelected()); });
+    i0.ɵɵlistener("optionClicked", function MrdSelectComponent_ng_template_4_mrd_select_option_3_Template_mrd_select_option_optionClicked_0_listener() { i0.ɵɵrestoreView(_r45); const ctx_r44 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r44.removeSelected()); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
+    const ctx_r36 = i0.ɵɵnextContext(2);
     i0.ɵɵproperty("value", null);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(ctx_r1.multiple ? "Auswahl l\u00F6schen" : "-");
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(ctx_r36.multiple ? "Auswahl l\u00F6schen" : "-");
 } }
 function MrdSelectComponent_ng_template_4_mrd_select_option_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "mrd-select-option", 29);
@@ -9288,74 +9372,82 @@ function MrdSelectComponent_ng_template_4_mrd_select_option_4_Template(rf, ctx) 
 function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_container_1_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0);
 } }
+const _c3$3 = function (a0, a1) { return { $implicit: a0, index: a1 }; };
 function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_container_1_ng_container_1_Template, 1, 0, "ng-container", 34);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_container_1_ng_container_1_Template, 1, 0, "ng-container", 35);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r12 = i0.ɵɵnextContext();
-    const item_r12 = ctx_r12.$implicit;
-    const i_r14 = ctx_r12.index;
-    const ctx_r1 = i0.ɵɵnextContext(3);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngTemplateOutlet", ctx_r1.optionTemplate.templateRef)("ngTemplateOutletContext", i0.ɵɵpureFunction2(2, _c5$2, item_r12, i_r14));
+    const ctx_r53 = i0.ɵɵnextContext();
+    const item_r47 = ctx_r53.$implicit;
+    const i_r48 = ctx_r53.index;
+    const ctx_r49 = i0.ɵɵnextContext(3);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngTemplateOutlet", ctx_r49.optionTemplate.templateRef)("ngTemplateOutletContext", i0.ɵɵpureFunction2(2, _c3$3, item_r47, i_r48));
 } }
 function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_template_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵtext(0);
 } if (rf & 2) {
-    const item_r12 = i0.ɵɵnextContext().$implicit;
-    const ctx_r1 = i0.ɵɵnextContext(3);
-    i0.ɵɵtextInterpolate(ctx_r1.labelVon(item_r12));
+    const item_r47 = i0.ɵɵnextContext().$implicit;
+    const ctx_r51 = i0.ɵɵnextContext(3);
+    i0.ɵɵtextInterpolate(ctx_r51.labelVon(item_r47));
 } }
 function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_Template(rf, ctx) { if (rf & 1) {
-    const _r11 = i0.ɵɵgetCurrentView();
+    const _r56 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-select-option", 32);
-    i0.ɵɵlistener("optionClicked", function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_Template_mrd_select_option_optionClicked_0_listener() { const item_r12 = i0.ɵɵrestoreView(_r11).$implicit; const ctx_r1 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r1.virtuelleOptionGeklickt(item_r12)); });
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_container_1_Template, 2, 5, "ng-container", 33)(2, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_template_2_Template, 1, 1, "ng-template", null, 2, i0.ɵɵtemplateRefExtractor);
+    i0.ɵɵlistener("optionClicked", function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_Template_mrd_select_option_optionClicked_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r56); const item_r47 = restoredCtx.$implicit; const ctx_r55 = i0.ɵɵnextContext(3); return i0.ɵɵresetView(ctx_r55.virtuelleOptionGeklickt(item_r47)); });
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_container_1_Template, 2, 5, "ng-container", 33);
+    i0.ɵɵtemplate(2, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_ng_template_2_Template, 1, 1, "ng-template", null, 34, i0.ɵɵtemplateRefExtractor);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const item_r12 = ctx.$implicit;
-    const i_r14 = ctx.index;
-    const virtuellesLabel_r15 = i0.ɵɵreference(3);
-    const ctx_r1 = i0.ɵɵnextContext(3);
-    i0.ɵɵproperty("value", ctx_r1.wertVon(item_r12))("selected", ctx_r1.istVirtuellAusgewaehlt(item_r12))("focused", i_r14 === ctx_r1.fokusIndex);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.optionTemplate)("ngIfElse", virtuellesLabel_r15);
+    const item_r47 = ctx.$implicit;
+    const i_r48 = ctx.index;
+    const _r50 = i0.ɵɵreference(3);
+    const ctx_r46 = i0.ɵɵnextContext(3);
+    i0.ɵɵproperty("value", ctx_r46.wertVon(item_r47))("selected", ctx_r46.istVirtuellAusgewaehlt(item_r47))("focused", i_r48 === ctx_r46.fokusIndex);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r46.optionTemplate)("ngIfElse", _r50);
 } }
 function MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "mrd-virtual-scroll", 30);
     i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_ng_template_1_Template, 4, 5, "ng-template", 31);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵproperty("items", ctx_r1.gefilterteItems)("itemSize", ctx_r1.itemSize)("maxHeight", ctx_r1.virtualScrollMaxHeight)("trackBy", ctx_r1.virtuellerTrackBy);
+    const ctx_r38 = i0.ɵɵnextContext(2);
+    i0.ɵɵproperty("items", ctx_r38.gefilterteItems)("itemSize", ctx_r38.itemSize)("maxHeight", ctx_r38.virtualScrollMaxHeight)("trackBy", ctx_r38.virtuellerTrackBy);
 } }
 function MrdSelectComponent_ng_template_4_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 20);
-    i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_select_option_1_Template, 4, 1, "mrd-select-option", 21);
-    i0.ɵɵelementStart(2, "div", 22);
-    i0.ɵɵtemplate(3, MrdSelectComponent_ng_template_4_mrd_select_option_3_Template, 2, 2, "mrd-select-option", 23)(4, MrdSelectComponent_ng_template_4_mrd_select_option_4_Template, 2, 0, "mrd-select-option", 24);
+    i0.ɵɵelementStart(0, "div", 19);
+    i0.ɵɵtemplate(1, MrdSelectComponent_ng_template_4_mrd_select_option_1_Template, 4, 1, "mrd-select-option", 20);
+    i0.ɵɵelementStart(2, "div", 21);
+    i0.ɵɵtemplate(3, MrdSelectComponent_ng_template_4_mrd_select_option_3_Template, 2, 2, "mrd-select-option", 22);
+    i0.ɵɵtemplate(4, MrdSelectComponent_ng_template_4_mrd_select_option_4_Template, 2, 0, "mrd-select-option", 23);
     i0.ɵɵprojection(5, 1);
-    i0.ɵɵtemplate(6, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_Template, 2, 4, "mrd-virtual-scroll", 25);
+    i0.ɵɵtemplate(6, MrdSelectComponent_ng_template_4_mrd_virtual_scroll_6_Template, 2, 4, "mrd-virtual-scroll", 24);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.searchSelection);
-    i0.ɵɵadvance();
-    i0.ɵɵclassProp("mrd-select-options-scroll-virtuell", ctx_r1.virtualScroll);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.nullable);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.searchSelection && ctx_r1.searchText.length > 0 && ctx_r1.showNoOptionsOnSearch);
+    const ctx_r3 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r3.searchSelection);
+    i0.ɵɵadvance(1);
+    i0.ɵɵclassProp("mrd-select-options-scroll-virtuell", ctx_r3.virtualScroll);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r3.nullable);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r3.searchSelection && ctx_r3.searchText.length > 0 && ctx_r3.showNoOptionsOnSearch);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("ngIf", ctx_r1.virtualScroll);
+    i0.ɵɵproperty("ngIf", ctx_r3.virtualScroll);
 } }
+const _c4$3 = [[["mrd-select-custom-trigger"]], [["mrd-select-option"]], [["", "addButton", ""]]];
+const _c5$2 = function (a0) { return { "mrd-select-disabled": a0 }; };
+const _c6$1 = ["mrd-select-custom-trigger", "mrd-select-option", "[addButton]"];
 class MrdSelectComponent extends BasePushStrategyObject {
     elementRef;
     cdr;
     selectContainer;
     searchSelectionInput;
+    /** Eingebauter Trigger (normal oder bei chipSelection); fehlt bei Custom-Trigger und autoComplete */
+    triggerElement;
     options;
     customTrigger;
     optionTemplate;
@@ -9530,7 +9622,9 @@ class MrdSelectComponent extends BasePushStrategyObject {
     ngOnInit() {
         this.watch(this.showOptions.changed.pipe(startWith(this.showOptions.value)), new SubscriptionHandler((value) => {
             if (!value) {
+                // Erst blurred melden (mrd-form-field zeigt dann wie bisher die Fehler), dann den Fokus zurückgeben
                 this.blur(null);
+                this.fokusZumTrigger();
             }
             else if (this.searchSelection && this.searchAutofocus) {
                 setTimeout(() => {
@@ -9991,6 +10085,9 @@ class MrdSelectComponent extends BasePushStrategyObject {
             return;
         }
         let filteredOptions = this.options.filter(option => !option.filtered);
+        if (filteredOptions.length === 0) {
+            return;
+        }
         if (event.key === 'Enter') {
             let selectedOption = filteredOptions.find(option => option.focused);
             if (Util.isDefined(selectedOption)) {
@@ -10001,7 +10098,7 @@ class MrdSelectComponent extends BasePushStrategyObject {
             let focusedOption = filteredOptions.find(option => option.focused);
             if (Util.isDefined(focusedOption)) {
                 let focusedOptionIndex = filteredOptions.findIndex((option) => option.focused);
-                if (focusedOptionIndex > -1 && focusedOptionIndex < filteredOptions.length - 2) {
+                if (focusedOptionIndex > -1 && focusedOptionIndex < filteredOptions.length - 1) {
                     focusedOption.focused = false;
                     filteredOptions[focusedOptionIndex + 1].focused = true;
                 }
@@ -10024,6 +10121,48 @@ class MrdSelectComponent extends BasePushStrategyObject {
                 filteredOptions[filteredOptions.length - 1].focused = true;
             }
             this.cdr.markForCheck();
+        }
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            this.optionSichtbarMachen(filteredOptions.find(option => option.focused));
+        }
+    }
+    /** Scrollt die per Pfeiltaste erreichte Option in den sichtbaren Bereich der Liste */
+    optionSichtbarMachen(option) {
+        const element = option?.optionValue?.nativeElement.closest('.mrd-select-option-item');
+        element?.scrollIntoView({ behavior: this.smoothScroll ? 'smooth' : 'instant', block: 'nearest', inline: 'nearest' });
+    }
+    /** Tasten im Suchfeld des Overlays */
+    onSucheKeyDown(event) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.showOptions.value = false;
+            return;
+        }
+        if (event.key === 'Tab') {
+            // Kein preventDefault: Steht der Fokus schon auf dem Trigger, springt Tab von dort zum nächsten (Shift: vorigen) Feld
+            this.triggerElement?.nativeElement.focus();
+            this.showOptions.value = false;
+            return;
+        }
+        if (event.key === 'Enter' || event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            // Der Cursor im Suchfeld soll bei den Pfeilen nicht springen
+            event.preventDefault();
+        }
+        this.onKeyDown(event);
+    }
+    /**
+     * Gibt den Fokus nach dem Schließen an den Trigger zurück, damit Tab dort weitermacht. Nur wenn der Fokus im
+     * Overlay lag oder verloren ging: Hat der Nutzer schon ein anderes Feld fokussiert, bleibt er dort.
+     */
+    fokusZumTrigger() {
+        const trigger = this.triggerElement?.nativeElement;
+        if (!Util.isDefined(trigger) || this.istDeaktiviert) {
+            return;
+        }
+        const aktiv = document.activeElement;
+        if (aktiv === null || aktiv === document.body || aktiv.closest('.mrd-select-options-overlay') !== null) {
+            trigger.focus();
         }
     }
     triggerClicked() {
@@ -10250,48 +10389,58 @@ class MrdSelectComponent extends BasePushStrategyObject {
     get optionsMinWidth() {
         return this.selectContainer ? `${this.selectContainer.nativeElement.getBoundingClientRect().width}px` : 'auto';
     }
-    /** @nocollapse */ static ɵfac = function MrdSelectComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSelectComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdSelectComponent_Factory(t) { return new (t || MrdSelectComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSelectComponent, selectors: [["mrd-select"]], contentQueries: function MrdSelectComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
-            i0.ɵɵcontentQuery(dirIndex, MrdSelectCustomTriggerComponent, 5)(dirIndex, MrdSelectOptionTemplateDirective, 5)(dirIndex, MrdSelectOptionComponent, 4);
+            i0.ɵɵcontentQuery(dirIndex, MrdSelectCustomTriggerComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdSelectOptionTemplateDirective, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdSelectOptionComponent, 4);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.customTrigger = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.optionTemplate = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.options = _t);
         } }, viewQuery: function MrdSelectComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(_c0$n, 5)(_c1$d, 5)(MrdVirtualScrollComponent, 5);
+            i0.ɵɵviewQuery(_c0$n, 5);
+            i0.ɵɵviewQuery(_c1$d, 5);
+            i0.ɵɵviewQuery(_c2$6, 5);
+            i0.ɵɵviewQuery(MrdVirtualScrollComponent, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.selectContainer = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.searchSelectionInput = _t.first);
+            i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.triggerElement = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.virtuellesScroll = _t.first);
-        } }, inputs: { formControl: [0, "mrdFormControl", "formControl"], formArrayControl: [0, "mrdFormArray", "formArrayControl"], value: "value", identifier: "identifier", items: "items", virtualScroll: [2, "virtualScroll", "virtualScroll", booleanAttribute], labelKey: "labelKey", displayWith: "displayWith", itemSize: [2, "itemSize", "itemSize", itemSizeAttribute], virtualScrollMaxHeight: [2, "virtualScrollMaxHeight", "virtualScrollMaxHeight", numberAttribute], autoComplete: [2, "autoComplete", "autoComplete", booleanAttribute], searchSelection: [2, "searchSelection", "searchSelection", booleanAttribute], chipSelection: [2, "chipSelection", "chipSelection", booleanAttribute], nullable: [2, "nullable", "nullable", booleanAttribute], multiple: [2, "multiple", "multiple", booleanAttribute], closeOnSelect: [2, "closeOnSelect", "closeOnSelect", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], chipPrefixIcon: "chipPrefixIcon", chipSuffixIcon: "chipSuffixIcon", showOptions: "showOptions", smoothScroll: [2, "smoothScroll", "smoothScroll", booleanAttribute], searchAutofocus: [2, "searchAutofocus", "searchAutofocus", booleanAttribute] }, outputs: { touched: "touched", focused: "focused", blurred: "blurred", chipClose: "chipClose", valueChange: "valueChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c3$3, decls: 5, vars: 10, consts: [["selectContainer", ""], ["searchSelectionInput", ""], ["virtuellesLabel", ""], [1, "mrd-select-container", 3, "ngClass"], [4, "ngIf"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", "cdkConnectedOverlayPanelClass", "mrd-select-options-overlay", 3, "backdropClick", "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "cdkConnectedOverlayMinWidth"], [3, "click", "input", "keydown", "value"], [1, "mrd-select-trigger", 3, "click", "focus", "blur", "keydown"], ["showIfTruncated", "", 3, "mrdToolTip"], ["fill", "currentColor", "width", "14px", "height", "14px", "viewBox", "0 0 24 24", "xmlns", "http://www.w3.org/2000/svg"], ["id", "SVGRepo_bgCarrier", "stroke-width", "0"], ["id", "SVGRepo_tracerCarrier", "stroke-linecap", "round", "stroke-linejoin", "round", "stroke", "#CCCCCC", "stroke-width", "0.048"], ["id", "SVGRepo_iconCarrier"], ["d", "M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z"], [1, "mrd-chip-container"], ["class", "mrd-chip-values", 4, "ngIf"], [1, "mrd-chip-values"], [1, "mrd-select-trigger-chip", 3, "click", "focus", "blur", "keydown"], [3, "prefixIcon", "suffixIcon", "disabled", "close", 4, "ngFor", "ngForOf"], [3, "close", "prefixIcon", "suffixIcon", "disabled"], [1, "mrd-select-options-container"], ["class", "mrd-select-search-option", "noCheckbox", "", 4, "ngIf"], [1, "mrd-select-options-scroll"], ["noCheckbox", "", 3, "value", "optionClicked", 4, "ngIf"], ["noCheckbox", "", 4, "ngIf"], [3, "items", "itemSize", "maxHeight", "trackBy", 4, "ngIf"], ["noCheckbox", "", 1, "mrd-select-search-option"], ["placeholder", "Suche", 3, "input", "click", "keydown", "value"], ["noCheckbox", "", 3, "optionClicked", "value"], ["noCheckbox", ""], [3, "items", "itemSize", "maxHeight", "trackBy"], ["mrdVirtualScrollItem", ""], [1, "mrd-select-option-virtuell", 3, "optionClicked", "value", "selected", "focused"], [4, "ngIf", "ngIfElse"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function MrdSelectComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵprojectionDef(_c2$6);
-            i0.ɵɵelementStart(0, "div", 3, 0);
-            i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_2_Template, 2, 1, "ng-container", 4)(3, MrdSelectComponent_ng_container_3_Template, 3, 2, "ng-container", 4);
+        } }, inputs: { formControl: ["mrdFormControl", "formControl"], formArrayControl: ["mrdFormArray", "formArrayControl"], value: "value", identifier: "identifier", items: "items", virtualScroll: ["virtualScroll", "virtualScroll", booleanAttribute], labelKey: "labelKey", displayWith: "displayWith", itemSize: ["itemSize", "itemSize", itemSizeAttribute], virtualScrollMaxHeight: ["virtualScrollMaxHeight", "virtualScrollMaxHeight", numberAttribute], autoComplete: ["autoComplete", "autoComplete", booleanAttribute], searchSelection: ["searchSelection", "searchSelection", booleanAttribute], chipSelection: ["chipSelection", "chipSelection", booleanAttribute], nullable: ["nullable", "nullable", booleanAttribute], multiple: ["multiple", "multiple", booleanAttribute], closeOnSelect: ["closeOnSelect", "closeOnSelect", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], chipPrefixIcon: "chipPrefixIcon", chipSuffixIcon: "chipSuffixIcon", showOptions: "showOptions", smoothScroll: ["smoothScroll", "smoothScroll", booleanAttribute], searchAutofocus: ["searchAutofocus", "searchAutofocus", booleanAttribute] }, outputs: { touched: "touched", focused: "focused", blurred: "blurred", chipClose: "chipClose", valueChange: "valueChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c6$1, decls: 5, vars: 10, consts: [[1, "mrd-select-container", 3, "ngClass"], ["selectContainer", ""], [4, "ngIf"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", "cdkConnectedOverlayPanelClass", "mrd-select-options-overlay", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "cdkConnectedOverlayMinWidth", "backdropClick"], [3, "value", "click", "input", "keydown"], [1, "mrd-select-trigger", 3, "click", "focus", "blur", "keydown"], ["triggerElement", ""], ["showIfTruncated", "", 3, "mrdToolTip"], ["fill", "currentColor", "width", "14px", "height", "14px", "viewBox", "0 0 24 24", "xmlns", "http://www.w3.org/2000/svg"], ["id", "SVGRepo_bgCarrier", "stroke-width", "0"], ["id", "SVGRepo_tracerCarrier", "stroke-linecap", "round", "stroke-linejoin", "round", "stroke", "#CCCCCC", "stroke-width", "0.048"], ["id", "SVGRepo_iconCarrier"], ["d", "M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z"], [1, "mrd-chip-container"], ["class", "mrd-chip-values", 4, "ngIf"], [1, "mrd-chip-values"], [1, "mrd-select-trigger-chip", 3, "click", "focus", "blur", "keydown"], [3, "prefixIcon", "suffixIcon", "disabled", "close", 4, "ngFor", "ngForOf"], [3, "prefixIcon", "suffixIcon", "disabled", "close"], [1, "mrd-select-options-container"], ["class", "mrd-select-search-option", "noCheckbox", "", 4, "ngIf"], [1, "mrd-select-options-scroll"], ["noCheckbox", "", 3, "value", "optionClicked", 4, "ngIf"], ["noCheckbox", "", 4, "ngIf"], [3, "items", "itemSize", "maxHeight", "trackBy", 4, "ngIf"], ["noCheckbox", "", 1, "mrd-select-search-option"], ["placeholder", "Suche", 3, "value", "input", "click", "keydown"], ["searchSelectionInput", ""], ["noCheckbox", "", 3, "value", "optionClicked"], ["noCheckbox", ""], [3, "items", "itemSize", "maxHeight", "trackBy"], ["mrdVirtualScrollItem", ""], [1, "mrd-select-option-virtuell", 3, "value", "selected", "focused", "optionClicked"], [4, "ngIf", "ngIfElse"], ["virtuellesLabel", ""], [4, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function MrdSelectComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵprojectionDef(_c4$3);
+            i0.ɵɵelementStart(0, "div", 0, 1);
+            i0.ɵɵtemplate(2, MrdSelectComponent_ng_container_2_Template, 2, 1, "ng-container", 2);
+            i0.ɵɵtemplate(3, MrdSelectComponent_ng_container_3_Template, 3, 2, "ng-container", 2);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(4, MrdSelectComponent_ng_template_4_Template, 7, 6, "ng-template", 5);
+            i0.ɵɵtemplate(4, MrdSelectComponent_ng_template_4_Template, 7, 6, "ng-template", 3);
             i0.ɵɵlistener("backdropClick", function MrdSelectComponent_Template_ng_template_backdropClick_4_listener() { return ctx.showOptions.value = false; });
         } if (rf & 2) {
-            const selectContainer_r16 = i0.ɵɵreference(1);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(8, _c4$3, (ctx.formControl == null ? null : ctx.formControl.disabled) || (ctx.formArrayControl == null ? null : ctx.formArrayControl.disabled) || ctx.disabled));
+            const _r0 = i0.ɵɵreference(1);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(8, _c5$2, (ctx.formControl == null ? null : ctx.formControl.disabled) || (ctx.formArrayControl == null ? null : ctx.formArrayControl.disabled) || ctx.disabled));
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngIf", ctx.autoComplete);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.autoComplete);
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("cdkConnectedOverlayHasBackdrop", true)("cdkConnectedOverlayOrigin", selectContainer_r16)("cdkConnectedOverlayOpen", ctx.showOptions.value)("cdkConnectedOverlayPositions", ctx._positions)("cdkConnectedOverlayMinWidth", ctx.optionsMinWidth);
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("cdkConnectedOverlayHasBackdrop", true)("cdkConnectedOverlayOrigin", _r0)("cdkConnectedOverlayOpen", ctx.showOptions.value)("cdkConnectedOverlayPositions", ctx._positions)("cdkConnectedOverlayMinWidth", ctx.optionsMinWidth);
         } }, styles: ["[_nghost-%COMP%]{width:100%}input[_ngcontent-%COMP%]{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}.mrd-select-container[_ngcontent-%COMP%]   .mrd-select-trigger[_ngcontent-%COMP%]{display:flex;height:1.5em;width:100%;cursor:pointer;padding-left:2px;flex-direction:row;align-items:center}.mrd-select-container[_ngcontent-%COMP%]   .mrd-select-trigger[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25em}.mrd-select-container[_ngcontent-%COMP%]   .mrd-select-trigger[_ngcontent-%COMP%] > svg[_ngcontent-%COMP%]{margin-right:8px}.mrd-select-container[_ngcontent-%COMP%]   .mrd-chip-container[_ngcontent-%COMP%]{margin-top:4px}.mrd-select-container[_ngcontent-%COMP%]   .mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-values[_ngcontent-%COMP%]{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.mrd-select-container[_ngcontent-%COMP%]   .mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-values[_ngcontent-%COMP%]   .mrd-select-trigger-chip[_ngcontent-%COMP%]{display:flex;height:1.5em;min-width:24px;max-width:100%;flex:1 1 24px;cursor:pointer;padding-left:2px;flex-direction:row;align-items:center;justify-content:flex-end}.mrd-select-container[_ngcontent-%COMP%]   .mrd-chip-container[_ngcontent-%COMP%]   .mrd-chip-values[_ngcontent-%COMP%]   .mrd-select-trigger-chip[_ngcontent-%COMP%] > svg[_ngcontent-%COMP%]{margin-right:8px}.mrd-select-container.mrd-select-disabled[_ngcontent-%COMP%]   .mrd-select-trigger[_ngcontent-%COMP%], .mrd-select-container.mrd-select-disabled[_ngcontent-%COMP%]   .mrd-select-trigger-chip[_ngcontent-%COMP%]{color:#afa6a6;cursor:inherit}  .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container{display:flex;flex-direction:column;width:100%;background-color:#fff;border-radius:.375rem;overflow:hidden;--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 rgba(0, 0, 0, 0)),var(--tw-ring-shadow, 0 0 rgba(0, 0, 0, 0)),var(--tw-shadow)}  .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-search-option{border-bottom:1px solid rgba(0,0,0,.2196078431)}  .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-options-scroll{overflow-y:auto;max-height:15em}  .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-options-scroll.mrd-select-options-scroll-virtuell{overflow-y:visible;max-height:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSelectComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-select', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div #selectContainer class=\"mrd-select-container\" [ngClass]=\"{'mrd-select-disabled': formControl?.disabled || formArrayControl?.disabled || disabled}\">\r\n  <ng-container *ngIf=\"autoComplete\">\r\n    <input\r\n    (click)=\"triggerClicked()\"\r\n    [value]=\"showValue\"\r\n    (input)=\"autoCompleteInput($event)\"\r\n    (keydown)=\"onKeyDown($event)\"\r\n  >\r\n  </ng-container>\r\n\r\n  <ng-container *ngIf=\"!autoComplete\">\r\n    <ng-container *ngIf=\"customTrigger\">\r\n      <ng-content select=\"mrd-select-custom-trigger\"></ng-content>\r\n    </ng-container>\r\n    <ng-container *ngIf=\"!customTrigger\">\r\n      <ng-container *ngIf=\"!chipSelection\">\r\n        <div class=\"mrd-select-trigger\" (click)=\"triggerClicked()\" [attr.tabindex]=\"triggerTabIndex\" (focus)=\"onTriggerFocus()\" (blur)=\"onTriggerBlur()\" (keydown)=\"onTriggerKeyDown($event)\">\r\n          <span [mrdToolTip]=\"showValue\" showIfTruncated>{{showValue}}</span>\r\n          <svg fill=\"currentColor\" width=\"14px\" height=\"14px\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\">\r\n            <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\r\n            <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#CCCCCC\" stroke-width=\"0.048\"></g>\r\n            <g id=\"SVGRepo_iconCarrier\"><path d=\"M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z\"></path></g>\r\n          </svg>\r\n        </div>\r\n      </ng-container>\r\n      <ng-container *ngIf=\"chipSelection\">\r\n        <div class=\"mrd-chip-container\">\r\n          <div class=\"mrd-chip-values\" *ngIf=\"chipSelection\">\r\n            <ng-container *ngIf=\"selectedOptions && selectedOptions.length > 0\">\r\n              <mrd-chip *ngFor=\"let option of selectedOptions\"\r\n                (close)=\"chipClosed(option)\"\r\n                [prefixIcon]=\"chipPrefixIcon\"\r\n                [suffixIcon]=\"chipSuffixIcon\"\r\n                [disabled]=\"formControl?.disabled || formArrayControl?.disabled || disabled\"\r\n                >{{option.optionLabel}}</mrd-chip>\r\n            </ng-container>\r\n            <ng-container *ngIf=\"virtualScroll\">\r\n              <mrd-chip *ngFor=\"let item of virtuelleAusgewaehlteItems\"\r\n                (close)=\"virtuellenChipSchliessen(item)\"\r\n                [prefixIcon]=\"chipPrefixIcon\"\r\n                [suffixIcon]=\"chipSuffixIcon\"\r\n                [disabled]=\"formControl?.disabled || formArrayControl?.disabled || disabled\"\r\n                >{{labelVon(item)}}</mrd-chip>\r\n            </ng-container>\r\n            <div class=\"mrd-select-trigger-chip\" (click)=\"triggerClicked()\" [attr.tabindex]=\"triggerTabIndex\" (focus)=\"onTriggerFocus()\" (blur)=\"onTriggerBlur()\" (keydown)=\"onTriggerKeyDown($event)\">\r\n              <svg fill=\"currentColor\" width=\"14px\" height=\"14px\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\">\r\n                <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\r\n                <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#CCCCCC\" stroke-width=\"0.048\"></g>\r\n                <g id=\"SVGRepo_iconCarrier\"><path d=\"M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z\"></path></g>\r\n              </svg>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </ng-container>\r\n    </ng-container>\r\n  </ng-container>\r\n</div>\r\n\r\n<ng-template\r\n  cdk-connected-overlay\r\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\r\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\r\n  cdkConnectedOverlayPanelClass=\"mrd-select-options-overlay\"\r\n  [cdkConnectedOverlayOrigin]=\"selectContainer\"\r\n  [cdkConnectedOverlayOpen]=\"showOptions.value\"\r\n  [cdkConnectedOverlayPositions]=\"_positions\"\r\n  [cdkConnectedOverlayMinWidth]=\"optionsMinWidth\"\r\n  (backdropClick)=\"showOptions.value = false\"\r\n>\r\n  <div class=\"mrd-select-options-container\">\r\n    <mrd-select-option *ngIf=\"searchSelection\" class=\"mrd-select-search-option\" noCheckbox>\r\n      <input\r\n        placeholder=\"Suche\"\r\n        [value]=\"searchText\"\r\n        (input)=\"searchInput($event)\"\r\n        (click)=\"$event.stopPropagation()\"\r\n        (keydown)=\"onKeyDown($event)\"\r\n        #searchSelectionInput\r\n      >\r\n      <ng-content select=\"[addButton]\"></ng-content>\r\n    </mrd-select-option>\r\n    <div class=\"mrd-select-options-scroll\" [class.mrd-select-options-scroll-virtuell]=\"virtualScroll\">\r\n      <mrd-select-option *ngIf=\"nullable\" noCheckbox [value]=\"null\" (optionClicked)=\"removeSelected()\">{{multiple ? 'Auswahl l\u00F6schen' : '-'}}</mrd-select-option>\r\n      <mrd-select-option *ngIf=\"searchSelection && searchText.length > 0 && showNoOptionsOnSearch\" noCheckbox>Keine Eintr\u00E4ge gefunden</mrd-select-option>\r\n      <ng-content select=\"mrd-select-option\"></ng-content>\r\n      <mrd-virtual-scroll *ngIf=\"virtualScroll\"\r\n        [items]=\"gefilterteItems\"\r\n        [itemSize]=\"itemSize\"\r\n        [maxHeight]=\"virtualScrollMaxHeight\"\r\n        [trackBy]=\"virtuellerTrackBy\">\r\n        <ng-template mrdVirtualScrollItem let-item let-i=\"index\">\r\n          <mrd-select-option class=\"mrd-select-option-virtuell\"\r\n            [value]=\"wertVon(item)\"\r\n            [selected]=\"istVirtuellAusgewaehlt(item)\"\r\n            [focused]=\"i === fokusIndex\"\r\n            (optionClicked)=\"virtuelleOptionGeklickt(item)\">\r\n            <ng-container *ngIf=\"optionTemplate; else virtuellesLabel\">\r\n              <ng-container *ngTemplateOutlet=\"optionTemplate.templateRef; context: {$implicit: item, index: i}\"></ng-container>\r\n            </ng-container>\r\n            <ng-template #virtuellesLabel>{{labelVon(item)}}</ng-template>\r\n          </mrd-select-option>\r\n        </ng-template>\r\n      </mrd-virtual-scroll>\r\n    </div>\r\n  </div>\r\n</ng-template>", styles: [":host{width:100%}input{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}.mrd-select-container .mrd-select-trigger{display:flex;height:1.5em;width:100%;cursor:pointer;padding-left:2px;flex-direction:row;align-items:center}.mrd-select-container .mrd-select-trigger>span{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25em}.mrd-select-container .mrd-select-trigger>svg{margin-right:8px}.mrd-select-container .mrd-chip-container{margin-top:4px}.mrd-select-container .mrd-chip-container .mrd-chip-values{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.mrd-select-container .mrd-chip-container .mrd-chip-values .mrd-select-trigger-chip{display:flex;height:1.5em;min-width:24px;max-width:100%;flex:1 1 24px;cursor:pointer;padding-left:2px;flex-direction:row;align-items:center;justify-content:flex-end}.mrd-select-container .mrd-chip-container .mrd-chip-values .mrd-select-trigger-chip>svg{margin-right:8px}.mrd-select-container.mrd-select-disabled .mrd-select-trigger,.mrd-select-container.mrd-select-disabled .mrd-select-trigger-chip{color:#afa6a6;cursor:inherit}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container{display:flex;flex-direction:column;width:100%;background-color:#fff;border-radius:.375rem;overflow:hidden;--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 rgba(0, 0, 0, 0)),var(--tw-ring-shadow, 0 0 rgba(0, 0, 0, 0)),var(--tw-shadow)}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-search-option{border-bottom:1px solid rgba(0,0,0,.2196078431)}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-options-scroll{overflow-y:auto;max-height:15em}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-options-scroll.mrd-select-options-scroll-virtuell{overflow-y:visible;max-height:none}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: i0.ChangeDetectorRef }], { selectContainer: [{
+        args: [{ selector: 'mrd-select', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div #selectContainer class=\"mrd-select-container\" [ngClass]=\"{'mrd-select-disabled': formControl?.disabled || formArrayControl?.disabled || disabled}\">\n  <ng-container *ngIf=\"autoComplete\">\n    <input\n    (click)=\"triggerClicked()\"\n    [value]=\"showValue\"\n    (input)=\"autoCompleteInput($event)\"\n    (keydown)=\"onKeyDown($event)\"\n  >\n  </ng-container>\n\n  <ng-container *ngIf=\"!autoComplete\">\n    <ng-container *ngIf=\"customTrigger\">\n      <ng-content select=\"mrd-select-custom-trigger\"></ng-content>\n    </ng-container>\n    <ng-container *ngIf=\"!customTrigger\">\n      <ng-container *ngIf=\"!chipSelection\">\n        <div #triggerElement class=\"mrd-select-trigger\" (click)=\"triggerClicked()\" [attr.tabindex]=\"triggerTabIndex\" (focus)=\"onTriggerFocus()\" (blur)=\"onTriggerBlur()\" (keydown)=\"onTriggerKeyDown($event)\">\n          <span [mrdToolTip]=\"showValue\" showIfTruncated>{{showValue}}</span>\n          <svg fill=\"currentColor\" width=\"14px\" height=\"14px\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\">\n            <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\n            <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#CCCCCC\" stroke-width=\"0.048\"></g>\n            <g id=\"SVGRepo_iconCarrier\"><path d=\"M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z\"></path></g>\n          </svg>\n        </div>\n      </ng-container>\n      <ng-container *ngIf=\"chipSelection\">\n        <div class=\"mrd-chip-container\">\n          <div class=\"mrd-chip-values\" *ngIf=\"chipSelection\">\n            <ng-container *ngIf=\"selectedOptions && selectedOptions.length > 0\">\n              <mrd-chip *ngFor=\"let option of selectedOptions\"\n                (close)=\"chipClosed(option)\"\n                [prefixIcon]=\"chipPrefixIcon\"\n                [suffixIcon]=\"chipSuffixIcon\"\n                [disabled]=\"formControl?.disabled || formArrayControl?.disabled || disabled\"\n                >{{option.optionLabel}}</mrd-chip>\n            </ng-container>\n            <ng-container *ngIf=\"virtualScroll\">\n              <mrd-chip *ngFor=\"let item of virtuelleAusgewaehlteItems\"\n                (close)=\"virtuellenChipSchliessen(item)\"\n                [prefixIcon]=\"chipPrefixIcon\"\n                [suffixIcon]=\"chipSuffixIcon\"\n                [disabled]=\"formControl?.disabled || formArrayControl?.disabled || disabled\"\n                >{{labelVon(item)}}</mrd-chip>\n            </ng-container>\n            <div #triggerElement class=\"mrd-select-trigger-chip\" (click)=\"triggerClicked()\" [attr.tabindex]=\"triggerTabIndex\" (focus)=\"onTriggerFocus()\" (blur)=\"onTriggerBlur()\" (keydown)=\"onTriggerKeyDown($event)\">\n              <svg fill=\"currentColor\" width=\"14px\" height=\"14px\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\">\n                <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\n                <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#CCCCCC\" stroke-width=\"0.048\"></g>\n                <g id=\"SVGRepo_iconCarrier\"><path d=\"M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z\"></path></g>\n              </svg>\n            </div>\n          </div>\n        </div>\n      </ng-container>\n    </ng-container>\n  </ng-container>\n</div>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  cdkConnectedOverlayPanelClass=\"mrd-select-options-overlay\"\n  [cdkConnectedOverlayOrigin]=\"selectContainer\"\n  [cdkConnectedOverlayOpen]=\"showOptions.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  [cdkConnectedOverlayMinWidth]=\"optionsMinWidth\"\n  (backdropClick)=\"showOptions.value = false\"\n>\n  <div class=\"mrd-select-options-container\">\n    <mrd-select-option *ngIf=\"searchSelection\" class=\"mrd-select-search-option\" noCheckbox>\n      <input\n        placeholder=\"Suche\"\n        [value]=\"searchText\"\n        (input)=\"searchInput($event)\"\n        (click)=\"$event.stopPropagation()\"\n        (keydown)=\"onSucheKeyDown($event)\"\n        #searchSelectionInput\n      >\n      <ng-content select=\"[addButton]\"></ng-content>\n    </mrd-select-option>\n    <div class=\"mrd-select-options-scroll\" [class.mrd-select-options-scroll-virtuell]=\"virtualScroll\">\n      <mrd-select-option *ngIf=\"nullable\" noCheckbox [value]=\"null\" (optionClicked)=\"removeSelected()\">{{multiple ? 'Auswahl l\u00F6schen' : '-'}}</mrd-select-option>\n      <mrd-select-option *ngIf=\"searchSelection && searchText.length > 0 && showNoOptionsOnSearch\" noCheckbox>Keine Eintr\u00E4ge gefunden</mrd-select-option>\n      <ng-content select=\"mrd-select-option\"></ng-content>\n      <mrd-virtual-scroll *ngIf=\"virtualScroll\"\n        [items]=\"gefilterteItems\"\n        [itemSize]=\"itemSize\"\n        [maxHeight]=\"virtualScrollMaxHeight\"\n        [trackBy]=\"virtuellerTrackBy\">\n        <ng-template mrdVirtualScrollItem let-item let-i=\"index\">\n          <mrd-select-option class=\"mrd-select-option-virtuell\"\n            [value]=\"wertVon(item)\"\n            [selected]=\"istVirtuellAusgewaehlt(item)\"\n            [focused]=\"i === fokusIndex\"\n            (optionClicked)=\"virtuelleOptionGeklickt(item)\">\n            <ng-container *ngIf=\"optionTemplate; else virtuellesLabel\">\n              <ng-container *ngTemplateOutlet=\"optionTemplate.templateRef; context: {$implicit: item, index: i}\"></ng-container>\n            </ng-container>\n            <ng-template #virtuellesLabel>{{labelVon(item)}}</ng-template>\n          </mrd-select-option>\n        </ng-template>\n      </mrd-virtual-scroll>\n    </div>\n  </div>\n</ng-template>", styles: [":host{width:100%}input{width:100%;height:1.5em;outline:none;padding:0 8px;background-color:transparent}.mrd-select-container .mrd-select-trigger{display:flex;height:1.5em;width:100%;cursor:pointer;padding-left:2px;flex-direction:row;align-items:center}.mrd-select-container .mrd-select-trigger>span{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25em}.mrd-select-container .mrd-select-trigger>svg{margin-right:8px}.mrd-select-container .mrd-chip-container{margin-top:4px}.mrd-select-container .mrd-chip-container .mrd-chip-values{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.mrd-select-container .mrd-chip-container .mrd-chip-values .mrd-select-trigger-chip{display:flex;height:1.5em;min-width:24px;max-width:100%;flex:1 1 24px;cursor:pointer;padding-left:2px;flex-direction:row;align-items:center;justify-content:flex-end}.mrd-select-container .mrd-chip-container .mrd-chip-values .mrd-select-trigger-chip>svg{margin-right:8px}.mrd-select-container.mrd-select-disabled .mrd-select-trigger,.mrd-select-container.mrd-select-disabled .mrd-select-trigger-chip{color:#afa6a6;cursor:inherit}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container{display:flex;flex-direction:column;width:100%;background-color:#fff;border-radius:.375rem;overflow:hidden;--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 rgba(0, 0, 0, 0)),var(--tw-ring-shadow, 0 0 rgba(0, 0, 0, 0)),var(--tw-shadow)}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-search-option{border-bottom:1px solid rgba(0,0,0,.2196078431)}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-options-scroll{overflow-y:auto;max-height:15em}::ng-deep .cdk-overlay-pane.mrd-select-options-overlay .mrd-select-options-container .mrd-select-options-scroll.mrd-select-options-scroll-virtuell{overflow-y:visible;max-height:none}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: i0.ChangeDetectorRef }]; }, { selectContainer: [{
             type: ViewChild,
             args: ['selectContainer']
         }], searchSelectionInput: [{
             type: ViewChild,
             args: ['searchSelectionInput']
+        }], triggerElement: [{
+            type: ViewChild,
+            args: ['triggerElement']
         }], options: [{
             type: ContentChildren,
             args: [MrdSelectOptionComponent]
@@ -10373,11 +10522,10 @@ class MrdSelectComponent extends BasePushStrategyObject {
         }], valueChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSelectComponent, { className: "MrdSelectComponent", filePath: "lib/modules/mrd-form-field/components/mrd-select/mrd-select.component.ts", lineNumber: 20 }); })();
 
 const _c0$m = ["hintContent"];
-const _c1$c = ["*"];
-const _c2$5 = a0 => ({ "mrd-hint-ellipsis": a0 });
+const _c1$c = function (a0) { return { "mrd-hint-ellipsis": a0 }; };
+const _c2$5 = ["*"];
 class MrdHintComponent {
     cdr;
     hintContent;
@@ -10395,46 +10543,39 @@ class MrdHintComponent {
         }
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdHintComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdHintComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdHintComponent_Factory(t) { return new (t || MrdHintComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdHintComponent, selectors: [["mrd-hint"]], viewQuery: function MrdHintComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(_c0$m, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.hintContent = _t.first);
-        } }, inputs: { ellipsis: [2, "ellipsis", "ellipsis", numberAttribute] }, standalone: false, ngContentSelectors: _c1$c, decls: 3, vars: 5, consts: [["hintContent", ""], ["showIfTruncated", "", 1, "mrd-hint-container", 3, "ngClass", "line-clamp", "mrdToolTip"]], template: function MrdHintComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { ellipsis: ["ellipsis", "ellipsis", numberAttribute] }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c2$5, decls: 3, vars: 5, consts: [["showIfTruncated", "", 1, "mrd-hint-container", 3, "ngClass", "line-clamp", "mrdToolTip"], ["hintContent", ""]], template: function MrdHintComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
-            i0.ɵɵelementStart(0, "span", 1, 0);
+            i0.ɵɵelementStart(0, "span", 0, 1);
             i0.ɵɵprojection(2);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(3, _c2$5, ctx.ellipsis > 0))("line-clamp", ctx.ellipsis > 0 ? ctx.ellipsis : null)("mrdToolTip", ctx.tootltipText);
-        } }, dependencies: [i1$1.NgClass, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{font-size:.75em;color:#afa6a6;display:flex;flex:1 1 fit-content}.mrd-hint-container[_ngcontent-%COMP%]{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:fit-content}.mrd-hint-container.mrd-hint-ellipsis[_ngcontent-%COMP%]{white-space:nowrap;white-space:normal;display:-webkit-box}"], changeDetection: 0 });
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(3, _c1$c, ctx.ellipsis > 0))("line-clamp", ctx.ellipsis > 0 ? ctx.ellipsis : null)("mrdToolTip", ctx.tootltipText);
+        } }, dependencies: [i1$1.NgClass, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{font-size:.75em;color:#afa6a6;display:flex;flex:1 1 fit-content}.mrd-hint-container[_ngcontent-%COMP%]{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:-moz-fit-content;min-width:fit-content}.mrd-hint-container.mrd-hint-ellipsis[_ngcontent-%COMP%]{white-space:nowrap;white-space:normal;display:-webkit-box}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHintComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHintComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-hint', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<span class=\"mrd-hint-container\"\r\n  [ngClass]=\"{'mrd-hint-ellipsis': ellipsis > 0}\"\r\n  [line-clamp]=\"ellipsis > 0 ? ellipsis : null\"\r\n  [mrdToolTip]=\"tootltipText\" showIfTruncated #hintContent>\r\n  <ng-content></ng-content>\r\n</span>\r\n", styles: [":host{font-size:.75em;color:#afa6a6;display:flex;flex:1 1 fit-content}.mrd-hint-container{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:fit-content}.mrd-hint-container.mrd-hint-ellipsis{white-space:nowrap;white-space:normal;display:-webkit-box}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { hintContent: [{
+        args: [{ selector: 'mrd-hint', changeDetection: ChangeDetectionStrategy.OnPush, template: "<span class=\"mrd-hint-container\"\r\n  [ngClass]=\"{'mrd-hint-ellipsis': ellipsis > 0}\"\r\n  [line-clamp]=\"ellipsis > 0 ? ellipsis : null\"\r\n  [mrdToolTip]=\"tootltipText\" showIfTruncated #hintContent>\r\n  <ng-content></ng-content>\r\n</span>\r\n", styles: [":host{font-size:.75em;color:#afa6a6;display:flex;flex:1 1 fit-content}.mrd-hint-container{overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;min-width:-moz-fit-content;min-width:fit-content}.mrd-hint-container.mrd-hint-ellipsis{white-space:nowrap;white-space:normal;display:-webkit-box}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { hintContent: [{
             type: ViewChild,
             args: ['hintContent']
         }], ellipsis: [{
             type: Input,
             args: [{ transform: numberAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdHintComponent, { className: "MrdHintComponent", filePath: "lib/modules/mrd-form-field/components/mrd-hint/mrd-hint.component.ts", lineNumber: 11 }); })();
 
 const _c0$l = ["focusArea"];
-const _c1$b = [[["mrd-prefix"]], [["mrd-input"]], [["mrd-select"]], [["mrd-label"]], [["mrd-date-range-picker"]], [["mrd-suffix"]], [["mrd-error"]], [["mrd-hint"]]];
-const _c2$4 = ["mrd-prefix", "mrd-input", "mrd-select", "mrd-label", "mrd-date-range-picker", "mrd-suffix", "mrd-error", "mrd-hint"];
-const _c3$2 = (a0, a1, a2) => ({ "mrd-form-field-container-fill": a0, "mrd-form-field-container-outline": a1, "mrd-form-field-container-new-fill": a2 });
-const _c4$2 = (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) => ({ "mrd-form-field-error": a0, "mrd-form-field-disabled": a1, "mrd-form-field-focused": a2, "mrd-form-field-label-floating": a3, "mrd-form-field-select": a4, "mrd-form-field-content-container-outline": a5, "mrd-form-field-content-container-fill": a6, "mrd-form-field-textarea": a7, "mrd-form-field-content-container-new-fill": a8, "mrd-form-field-dark-theme": a9, "mrd-form-field-small": a10 });
-const _c5$1 = a0 => ({ "bottom-error-visible": a0 });
-const _c6 = a0 => ({ "no-content": a0 });
-const _c7 = a0 => ({ "show-icons": a0 });
-const _c8 = a0 => ({ "icon-visible": a0 });
-const _c9 = (a0, a1) => ({ "hover-area-left": a0, "hover-area-top": a1 });
-const _c10 = a0 => ({ "error-icon-visible": a0 });
-const _c11 = (a0, a1) => ({ "hover-area-right": a0, "hover-area-bottom": a1 });
-const _c12 = a0 => ({ "hint-icon-visible": a0 });
+const _c1$b = function (a0) { return { "show-icons": a0 }; };
+const _c2$4 = function (a0) { return { "icon-visible": a0 }; };
+const _c3$2 = function (a0, a1) { return { "hover-area-left": a0, "hover-area-top": a1 }; };
+const _c4$2 = function (a0) { return { "error-icon-visible": a0 }; };
+const _c5$1 = function (a0, a1) { return { "hover-area-right": a0, "hover-area-bottom": a1 }; };
+const _c6 = function (a0) { return { "hint-icon-visible": a0 }; };
 function MrdFormFieldComponent_ng_container_13_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵelementStart(1, "div", 9)(2, "div", 10);
@@ -10449,22 +10590,28 @@ function MrdFormFieldComponent_ng_container_13_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementEnd()();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r0 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(10, _c7, ctx_r0.hasError && !ctx_r0.hideErrorIcon || ctx_r0.iconHint && !ctx_r0.hideHintIcon));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(12, _c8, ctx_r0.hasError && !ctx_r0.hideErrorIcon));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction2(14, _c9, !ctx_r0.isTextarea && ctx_r0.iconHint && !ctx_r0.hideHintIcon, ctx_r0.isTextarea && ctx_r0.iconHint && !ctx_r0.hideHintIcon))("mrdToolTip", ctx_r0.errorIconTooltip);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(17, _c10, ctx_r0.hasError && !ctx_r0.hideErrorIcon));
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(10, _c1$b, ctx_r1.hasError && !ctx_r1.hideErrorIcon || ctx_r1.iconHint && !ctx_r1.hideHintIcon));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(12, _c2$4, ctx_r1.hasError && !ctx_r1.hideErrorIcon));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction2(14, _c3$2, !ctx_r1.isTextarea && ctx_r1.iconHint && !ctx_r1.hideHintIcon, ctx_r1.isTextarea && ctx_r1.iconHint && !ctx_r1.hideHintIcon))("mrdToolTip", ctx_r1.errorIconTooltip);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(17, _c4$2, ctx_r1.hasError && !ctx_r1.hideErrorIcon));
     i0.ɵɵadvance(3);
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(19, _c8, ctx_r0.iconHint && !ctx_r0.hideHintIcon));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction2(21, _c11, !ctx_r0.isTextarea && ctx_r0.hasError && !ctx_r0.hideErrorIcon, ctx_r0.isTextarea && ctx_r0.hasError && !ctx_r0.hideErrorIcon))("mrdToolTip", ctx_r0.iconHint);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("color", ctx_r0.MrdColor.GRAU_BLAU)("ngClass", i0.ɵɵpureFunction1(24, _c12, ctx_r0.iconHint && !ctx_r0.hideHintIcon));
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(19, _c2$4, ctx_r1.iconHint && !ctx_r1.hideHintIcon));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction2(21, _c5$1, !ctx_r1.isTextarea && ctx_r1.hasError && !ctx_r1.hideErrorIcon, ctx_r1.isTextarea && ctx_r1.hasError && !ctx_r1.hideErrorIcon))("mrdToolTip", ctx_r1.iconHint);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("color", ctx_r1.MrdColor.GRAU_BLAU)("ngClass", i0.ɵɵpureFunction1(24, _c6, ctx_r1.iconHint && !ctx_r1.hideHintIcon));
 } }
+const _c7 = [[["mrd-prefix"]], [["mrd-input"]], [["mrd-select"]], [["mrd-label"]], [["mrd-date-range-picker"]], [["mrd-suffix"]], [["mrd-error"]], [["mrd-hint"]]];
+const _c8 = function (a0, a1, a2) { return { "mrd-form-field-container-fill": a0, "mrd-form-field-container-outline": a1, "mrd-form-field-container-new-fill": a2 }; };
+const _c9 = function (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) { return { "mrd-form-field-error": a0, "mrd-form-field-disabled": a1, "mrd-form-field-focused": a2, "mrd-form-field-label-floating": a3, "mrd-form-field-select": a4, "mrd-form-field-content-container-outline": a5, "mrd-form-field-content-container-fill": a6, "mrd-form-field-textarea": a7, "mrd-form-field-content-container-new-fill": a8, "mrd-form-field-dark-theme": a9, "mrd-form-field-small": a10 }; };
+const _c10 = function (a0) { return { "bottom-error-visible": a0 }; };
+const _c11 = function (a0) { return { "no-content": a0 }; };
+const _c12 = ["mrd-prefix", "mrd-input", "mrd-select", "mrd-label", "mrd-date-range-picker", "mrd-suffix", "mrd-error", "mrd-hint"];
 class MrdFormFieldComponent extends BaseObject {
     cdr;
     config = ConfigUtil.getConfig();
@@ -10962,9 +11109,14 @@ class MrdFormFieldComponent extends BaseObject {
         const wert = Util.isDefined(input.formControl) ? input.formControl.control.value : input.value;
         return Util.isDefined(wert) && wert !== '';
     }
-    /** @nocollapse */ static ɵfac = function MrdFormFieldComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdFormFieldComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdFormFieldComponent_Factory(t) { return new (t || MrdFormFieldComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdFormFieldComponent, selectors: [["mrd-form-field"]], contentQueries: function MrdFormFieldComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
-            i0.ɵɵcontentQuery(dirIndex, MrdInputComponent, 5)(dirIndex, MrdSelectComponent, 5)(dirIndex, MrdLabelComponent, 5)(dirIndex, MrdErrorComponent, 5)(dirIndex, MrdHintComponent, 5)(dirIndex, MrdInputComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdInputComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdSelectComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdLabelComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdErrorComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdHintComponent, 5);
+            i0.ɵɵcontentQuery(dirIndex, MrdInputComponent, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.input = _t.first);
@@ -10974,17 +11126,18 @@ class MrdFormFieldComponent extends BaseObject {
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.hint = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.inputs = _t);
         } }, viewQuery: function MrdFormFieldComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(MrdErrorComponent, 5)(_c0$l, 5);
+            i0.ɵɵviewQuery(MrdErrorComponent, 5);
+            i0.ɵɵviewQuery(_c0$l, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.errorNewFill = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.focusArea = _t.first);
         } }, hostVars: 2, hostBindings: function MrdFormFieldComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("font-family", ctx.config == null ? null : ctx.config.baseFont.family);
-        } }, inputs: { outline: [2, "outline", "outline", booleanAttribute], fill: [2, "fill", "fill", booleanAttribute], newFill: [2, "newFill", "newFill", booleanAttribute], dark: [2, "dark", "dark", booleanAttribute], small: [2, "small", "small", booleanAttribute], requiredAsterisk: "requiredAsterisk", rounded: [2, "rounded", "rounded", booleanAttribute], borderRadius: [2, "borderRadius", "borderRadius", sizeAttribute], centered: [2, "text-centered", "centered", booleanAttribute], textEnd: [2, "text-end", "textEnd", booleanAttribute], fillColor: [2, "fillColor", "fillColor", colorAttribute], hideErrorIcon: [2, "hideErrorIcon", "hideErrorIcon", booleanAttribute], hideHintIcon: [2, "hideHintIcon", "hideHintIcon", booleanAttribute], iconHint: "iconHint" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c2$4, decls: 17, vars: 41, consts: [["focusArea", ""], [1, "mrd-form-field-container", 3, "ngClass"], [1, "mrd-form-field-content-container", 3, "ngClass"], [1, "mrd-form-field-focus-area"], [1, "mrd-form-field-content-wrapper"], [1, "mrd-form-field-input-content-container"], ["ellipsis", "1", 3, "ngClass"], [4, "ngIf"], [1, "mrd-form-field-subcontent-container", 3, "ngClass"], [1, "mrd-form-field-icons", 3, "ngClass"], [1, "mrd-form-field-error-icon", 3, "ngClass"], [1, "mrd-form-field-icons-hover-area", 3, "ngClass", "mrdToolTip"], ["width", "16", "height", "16", "viewBox", "0 0 24 24", "fill", "none", "xmlns", "http://www.w3.org/2000/svg", 3, "ngClass"], ["d", "M4.47012 20.5039H19.5301C21.0701 20.5039 22.0301 18.8339 21.2601 17.5039L13.7301 4.49384C12.9601 3.16384 11.0401 3.16384 10.2701 4.49384L2.74012 17.5039C1.97012 18.8339 2.93012 20.5039 4.47012 20.5039Z", "fill", "#DA0000"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M10.9866 9.5516C10.9866 9.28286 11.0934 9.02513 11.2834 8.8351C11.4734 8.64508 11.7312 8.53832 11.9999 8.53832C12.2686 8.53832 12.5264 8.64508 12.7164 8.8351C12.9064 9.02513 13.0132 9.28286 13.0132 9.5516L13.0132 13.6038C13.0132 13.8725 12.9064 14.1302 12.7164 14.3203C12.5264 14.5103 12.2686 14.617 11.9999 14.617C11.7312 14.617 11.4734 14.5103 11.2834 14.3203C11.0934 14.1302 10.9866 13.8725 10.9866 13.6038L10.9866 9.5516ZM13.0132 16.3561C13.013 16.5564 12.9534 16.7521 12.842 16.9185C12.7306 17.0849 12.5724 17.2146 12.3873 17.2911C12.2022 17.3676 11.9986 17.3875 11.8022 17.3483C11.6058 17.3092 11.4254 17.2126 11.2839 17.0709C11.1423 16.9293 11.046 16.7488 11.007 16.5524C10.968 16.3559 10.9881 16.1523 11.0648 15.9673C11.1415 15.7823 11.2713 15.6242 11.4378 15.5129C11.6043 15.4017 11.8001 15.3423 12.0004 15.3423C12.1335 15.3423 12.2652 15.3685 12.3882 15.4195C12.5111 15.4705 12.6228 15.5452 12.7169 15.6393C12.8109 15.7334 12.8855 15.8452 12.9364 15.9682C12.9872 16.0912 13.0133 16.223 13.0132 16.3561Z", "fill", "white"], [1, "mrd-form-field-hint-icon", 3, "ngClass"], ["icon", "info", "full", "", "size", "16", 3, "color", "ngClass"]], template: function MrdFormFieldComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵprojectionDef(_c1$b);
-            i0.ɵɵelementStart(0, "div", 1)(1, "div", 2);
-            i0.ɵɵelement(2, "div", 3, 0);
+        } }, inputs: { outline: ["outline", "outline", booleanAttribute], fill: ["fill", "fill", booleanAttribute], newFill: ["newFill", "newFill", booleanAttribute], dark: ["dark", "dark", booleanAttribute], small: ["small", "small", booleanAttribute], requiredAsterisk: "requiredAsterisk", rounded: ["rounded", "rounded", booleanAttribute], borderRadius: ["borderRadius", "borderRadius", sizeAttribute], centered: ["text-centered", "centered", booleanAttribute], textEnd: ["text-end", "textEnd", booleanAttribute], fillColor: ["fillColor", "fillColor", colorAttribute], hideErrorIcon: ["hideErrorIcon", "hideErrorIcon", booleanAttribute], hideHintIcon: ["hideHintIcon", "hideHintIcon", booleanAttribute], iconHint: "iconHint" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c12, decls: 17, vars: 41, consts: [[1, "mrd-form-field-container", 3, "ngClass"], [1, "mrd-form-field-content-container", 3, "ngClass"], [1, "mrd-form-field-focus-area"], ["focusArea", ""], [1, "mrd-form-field-content-wrapper"], [1, "mrd-form-field-input-content-container"], ["ellipsis", "1", 3, "ngClass"], [4, "ngIf"], [1, "mrd-form-field-subcontent-container", 3, "ngClass"], [1, "mrd-form-field-icons", 3, "ngClass"], [1, "mrd-form-field-error-icon", 3, "ngClass"], [1, "mrd-form-field-icons-hover-area", 3, "ngClass", "mrdToolTip"], ["width", "16", "height", "16", "viewBox", "0 0 24 24", "fill", "none", "xmlns", "http://www.w3.org/2000/svg", 3, "ngClass"], ["d", "M4.47012 20.5039H19.5301C21.0701 20.5039 22.0301 18.8339 21.2601 17.5039L13.7301 4.49384C12.9601 3.16384 11.0401 3.16384 10.2701 4.49384L2.74012 17.5039C1.97012 18.8339 2.93012 20.5039 4.47012 20.5039Z", "fill", "#DA0000"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M10.9866 9.5516C10.9866 9.28286 11.0934 9.02513 11.2834 8.8351C11.4734 8.64508 11.7312 8.53832 11.9999 8.53832C12.2686 8.53832 12.5264 8.64508 12.7164 8.8351C12.9064 9.02513 13.0132 9.28286 13.0132 9.5516L13.0132 13.6038C13.0132 13.8725 12.9064 14.1302 12.7164 14.3203C12.5264 14.5103 12.2686 14.617 11.9999 14.617C11.7312 14.617 11.4734 14.5103 11.2834 14.3203C11.0934 14.1302 10.9866 13.8725 10.9866 13.6038L10.9866 9.5516ZM13.0132 16.3561C13.013 16.5564 12.9534 16.7521 12.842 16.9185C12.7306 17.0849 12.5724 17.2146 12.3873 17.2911C12.2022 17.3676 11.9986 17.3875 11.8022 17.3483C11.6058 17.3092 11.4254 17.2126 11.2839 17.0709C11.1423 16.9293 11.046 16.7488 11.007 16.5524C10.968 16.3559 10.9881 16.1523 11.0648 15.9673C11.1415 15.7823 11.2713 15.6242 11.4378 15.5129C11.6043 15.4017 11.8001 15.3423 12.0004 15.3423C12.1335 15.3423 12.2652 15.3685 12.3882 15.4195C12.5111 15.4705 12.6228 15.5452 12.7169 15.6393C12.8109 15.7334 12.8855 15.8452 12.9364 15.9682C12.9872 16.0912 13.0133 16.223 13.0132 16.3561Z", "fill", "white"], [1, "mrd-form-field-hint-icon", 3, "ngClass"], ["icon", "info", "full", "", "size", "16", 3, "color", "ngClass"]], template: function MrdFormFieldComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵprojectionDef(_c7);
+            i0.ɵɵelementStart(0, "div", 0)(1, "div", 1);
+            i0.ɵɵelement(2, "div", 2, 3);
             i0.ɵɵprojection(4);
             i0.ɵɵelementStart(5, "div", 4)(6, "div", 5);
             i0.ɵɵprojection(7, 1);
@@ -11002,23 +11155,23 @@ class MrdFormFieldComponent extends BaseObject {
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
             i0.ɵɵstyleProp("--focus-color", ctx.focusColor)("--error-color", ctx.errorColor)("--focus-color-dark", ctx.focusColorDark)("--error-color-dark", ctx.errorColorDark)("--focus-color-outline", ctx.focusColorOutline)("--error-color-outline", ctx.errorColorOutline)("--ff-border-radius", ctx.borderRadius)("--ff-fill-color", ctx.fillColor);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction3(21, _c3$2, ctx.fill, ctx.outline, ctx.newFill));
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunctionV(25, _c4$2, [ctx.hasError, ctx.disabled, ctx.focused, ctx.labelFloating, ctx.select, ctx.outline, ctx.fill, ctx.isTextarea, ctx.newFill, ctx.dark, ctx.small]));
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction3(21, _c8, ctx.fill, ctx.outline, ctx.newFill));
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunctionV(25, _c9, [ctx.hasError, ctx.disabled, ctx.focused, ctx.labelFloating, ctx.select, ctx.outline, ctx.fill, ctx.isTextarea, ctx.newFill, ctx.dark, ctx.small]));
             i0.ɵɵadvance(10);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(37, _c5$1, ctx.newFill));
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(37, _c10, ctx.newFill));
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngIf", ctx.newFill);
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(39, _c6, ctx.newFill && !ctx.hint));
-        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, ToolTipRendererDirective, MrdIconComponent, MrdErrorComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;width:264px}.mrd-form-field-container[_ngcontent-%COMP%]{display:flex;flex-direction:column;position:relative}.mrd-form-field-container[_ngcontent-%COMP%]:not(.mrd-form-field-container-outline):not(.mrd-form-field-container-fill):not(.mrd-form-field-container-new-fill){padding-top:1.25em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid #afa6a6;padding-bottom:4px;position:relative}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-content-wrapper[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:row;justify-content:flex-start;width:100%}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-focus-area[_ngcontent-%COMP%]{position:absolute;inset:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-outline.mrd-form-field-dark-theme[_ngcontent-%COMP%]{background-color:#bcbcbc}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-outline[_ngcontent-%COMP%]{border-radius:var(--ff-border-radius);background-color:#fcfdfd;padding:12px;border:1px solid #293D4F}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-fill.mrd-form-field-dark-theme[_ngcontent-%COMP%]{background-color:#fff}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-fill[_ngcontent-%COMP%]{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:12px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]{height:13px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]{padding:16px 15.5px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-suffix, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-prefix{height:13px;font-size:16px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input{align-items:center}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input input{font-size:16px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select .mrd-select-trigger, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select mrd-select-custom-trigger{font-size:16px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content{font-size:1em;height:unset;top:-2px;left:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content.mrd-label-floating{top:-1.6em;font-size:.75em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-error{bottom:-1.45em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{height:13px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;min-width:0;height:14px;transition:min-width .3s;gap:4px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-hint-icon[_ngcontent-%COMP%]{height:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-error-icon[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-hint-icon[_ngcontent-%COMP%]{position:relative;display:none}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-error-icon.icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-hint-icon.icon-visible[_ngcontent-%COMP%]{display:block}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area[_ngcontent-%COMP%]{position:absolute;inset:-8px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-right[_ngcontent-%COMP%]{left:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-left[_ngcontent-%COMP%]{right:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-top[_ngcontent-%COMP%]{bottom:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-bottom[_ngcontent-%COMP%]{top:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%]{opacity:0;transition:opacity .3s}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   svg.error-icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   svg.hint-icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   mrd-icon.error-icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   mrd-icon.hint-icon-visible[_ngcontent-%COMP%]{opacity:1}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-dark-theme[_ngcontent-%COMP%]{background-color:#fff}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error[_ngcontent-%COMP%]:not(.mrd-form-field-disabled)     .mrd-label-content:not(.mrd-label-floating), .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error[_ngcontent-%COMP%]:not(.mrd-form-field-disabled)     mrd-input input{color:#da0000}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-suffix, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-prefix{font-weight:700;color:#949ea7;height:14px;font-size:20px;margin-top:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-icons.show-icons[_ngcontent-%COMP%]{display:flex;min-width:fit-content;margin-left:8px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-select[_ngcontent-%COMP%]     .mrd-label-content, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea[_ngcontent-%COMP%]     .mrd-label-content{padding-right:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content{font-size:1.25em;height:unset;top:-2px;left:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content.mrd-label-floating{top:-1.75em;font-size:.75em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select{display:flex;flex-direction:column;justify-content:center;padding-top:2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select .mrd-select-trigger, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select mrd-select-custom-trigger{font-size:20px;font-weight:700}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input{align-items:center}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input input{padding:0;color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input textarea{color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-error{position:absolute;bottom:-1.95em;left:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{height:14px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{height:auto}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]{flex-direction:column;justify-content:center}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:23px 15.5px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-disabled[_ngcontent-%COMP%]{border-bottom-style:dotted}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-disabled[_ngcontent-%COMP%]     mrd-input input, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-disabled[_ngcontent-%COMP%]     mrd-label .mrd-label-content{color:#949ea7}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-outline[_ngcontent-%COMP%]{border-color:var(--focus-color-outline)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-focused[_ngcontent-%COMP%]{border-bottom-color:var(--focus-color)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-focus-area[_ngcontent-%COMP%]{border:2px solid;border-color:var(--focus-color);border-radius:var(--ff-border-radius)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-error.mrd-form-field-content-container-outline[_ngcontent-%COMP%]{border-color:var(--error-color-outline)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-error[_ngcontent-%COMP%]{border-bottom-color:var(--error-color)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-label-floating[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{position:initial}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{position:relative;display:flex;flex:1 1 100%;min-width:0px;margin-top:.1em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-subcontent-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:0 4px;max-height:fit-content;min-height:1em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-subcontent-container.no-content[_ngcontent-%COMP%]{display:none}"], changeDetection: 0 });
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(39, _c11, ctx.newFill && !ctx.hint));
+        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, ToolTipRendererDirective, MrdIconComponent, MrdErrorComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;width:264px}.mrd-form-field-container[_ngcontent-%COMP%]{display:flex;flex-direction:column;position:relative}.mrd-form-field-container[_ngcontent-%COMP%]:not(.mrd-form-field-container-outline):not(.mrd-form-field-container-fill):not(.mrd-form-field-container-new-fill){padding-top:1.25em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid #afa6a6;padding-bottom:4px;position:relative}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-content-wrapper[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:row;justify-content:flex-start;width:100%}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-focus-area[_ngcontent-%COMP%]{position:absolute;inset:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-outline[_ngcontent-%COMP%]{border-radius:var(--ff-border-radius);background-color:#fcfdfd;padding:12px;border:1px solid #293D4F}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-outline.mrd-form-field-dark-theme[_ngcontent-%COMP%]{background-color:#bcbcbc}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-fill[_ngcontent-%COMP%]{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:12px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-fill.mrd-form-field-dark-theme[_ngcontent-%COMP%]{background-color:#fff}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]{height:13px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]{padding:16px 15.5px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-suffix, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-prefix{height:13px;font-size:16px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input{align-items:center}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input input{font-size:16px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select .mrd-select-trigger, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select mrd-select-custom-trigger{font-size:16px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content{font-size:1em;height:unset;top:-2px;left:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content.mrd-label-floating{top:-1.6em;font-size:.75em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-error{bottom:-1.45em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{height:13px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;min-width:0;height:14px;transition:min-width .3s;gap:4px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-hint-icon[_ngcontent-%COMP%]{height:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-error-icon[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-hint-icon[_ngcontent-%COMP%]{position:relative;display:none}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-error-icon.icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-hint-icon.icon-visible[_ngcontent-%COMP%]{display:block}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area[_ngcontent-%COMP%]{position:absolute;inset:-8px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-right[_ngcontent-%COMP%]{left:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-left[_ngcontent-%COMP%]{right:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-top[_ngcontent-%COMP%]{bottom:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   .mrd-form-field-icons-hover-area.hover-area-bottom[_ngcontent-%COMP%]{top:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   mrd-icon[_ngcontent-%COMP%]{opacity:0;transition:opacity .3s}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   svg.error-icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   svg.hint-icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   mrd-icon.error-icon-visible[_ngcontent-%COMP%], .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]   mrd-icon.hint-icon-visible[_ngcontent-%COMP%]{opacity:1}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:23px 15.5px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-dark-theme[_ngcontent-%COMP%]{background-color:#fff}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error[_ngcontent-%COMP%]:not(.mrd-form-field-disabled)     .mrd-label-content:not(.mrd-label-floating), .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error[_ngcontent-%COMP%]:not(.mrd-form-field-disabled)     mrd-input input{color:#da0000}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-suffix, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-prefix{font-weight:700;color:#949ea7;height:14px;font-size:20px;margin-top:-2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-icons.show-icons[_ngcontent-%COMP%]{display:flex;min-width:-moz-fit-content;min-width:fit-content;margin-left:8px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-select[_ngcontent-%COMP%]     .mrd-label-content, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea[_ngcontent-%COMP%]     .mrd-label-content{padding-right:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content{font-size:1.25em;height:unset;top:-2px;left:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     .mrd-label-content.mrd-label-floating{top:-1.75em;font-size:.75em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select{display:flex;flex-direction:column;justify-content:center;padding-top:2px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select .mrd-select-trigger, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-select mrd-select-custom-trigger{font-size:20px;font-weight:700}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input{align-items:center}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input input{padding:0;color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-input textarea{color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]     mrd-error{position:absolute;bottom:-1.95em;left:0}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{height:14px}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{height:auto}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea[_ngcontent-%COMP%]   .mrd-form-field-icons[_ngcontent-%COMP%]{flex-direction:column;justify-content:center}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-disabled[_ngcontent-%COMP%]{border-bottom-style:dotted}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-disabled[_ngcontent-%COMP%]     mrd-input input, .mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-disabled[_ngcontent-%COMP%]     mrd-label .mrd-label-content{color:#949ea7}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-focused[_ngcontent-%COMP%]{border-bottom-color:var(--focus-color)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-outline[_ngcontent-%COMP%]{border-color:var(--focus-color-outline)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-new-fill[_ngcontent-%COMP%]   .mrd-form-field-focus-area[_ngcontent-%COMP%]{border:2px solid;border-color:var(--focus-color);border-radius:var(--ff-border-radius)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-error[_ngcontent-%COMP%]{border-bottom-color:var(--error-color)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-error.mrd-form-field-content-container-outline[_ngcontent-%COMP%]{border-color:var(--error-color-outline)}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container.mrd-form-field-label-floating[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{position:initial}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-content-container[_ngcontent-%COMP%]   .mrd-form-field-input-content-container[_ngcontent-%COMP%]{position:relative;display:flex;flex:1 1 100%;min-width:0px;margin-top:.1em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-subcontent-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:0 4px;max-height:-moz-fit-content;max-height:fit-content;min-height:1em}.mrd-form-field-container[_ngcontent-%COMP%]   .mrd-form-field-subcontent-container.no-content[_ngcontent-%COMP%]{display:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFormFieldComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFormFieldComponent, [{
         type: Component,
         args: [{ selector: 'mrd-form-field', host: {
                     "[style.font-family]": "config?.baseFont.family"
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-form-field-container\"\r\n  [ngClass]=\"{'mrd-form-field-container-fill': fill, 'mrd-form-field-container-outline': outline, 'mrd-form-field-container-new-fill': newFill}\"\r\n  [style.--focus-color]=\"focusColor\"\r\n  [style.--error-color]=\"errorColor\"\r\n  [style.--focus-color-dark]=\"focusColorDark\"\r\n  [style.--error-color-dark]=\"errorColorDark\"\r\n  [style.--focus-color-outline]=\"focusColorOutline\"\r\n  [style.--error-color-outline]=\"errorColorOutline\"\r\n  [style.--ff-border-radius]=\"borderRadius\"\r\n  [style.--ff-fill-color]=\"fillColor\"\r\n>\r\n  <div class=\"mrd-form-field-content-container\"\r\n    [ngClass]=\"{'mrd-form-field-error': hasError, 'mrd-form-field-disabled': disabled, 'mrd-form-field-focused': focused, 'mrd-form-field-label-floating': labelFloating, 'mrd-form-field-select': select,\r\n      'mrd-form-field-content-container-outline': outline, 'mrd-form-field-content-container-fill': fill, 'mrd-form-field-textarea': isTextarea,\r\n      'mrd-form-field-content-container-new-fill': newFill, 'mrd-form-field-dark-theme': dark, 'mrd-form-field-small': small}\">\r\n    <div #focusArea class=\"mrd-form-field-focus-area\"></div>\r\n    <ng-content select=\"mrd-prefix\"></ng-content>\r\n    <div class=\"mrd-form-field-content-wrapper\">\r\n      <div class=\"mrd-form-field-input-content-container\">\r\n        <ng-content select=\"mrd-input\"></ng-content>\r\n        <ng-content select=\"mrd-select\"></ng-content>\r\n        <ng-content select=\"mrd-label\"></ng-content>\r\n        <ng-content select=\"mrd-date-range-picker\"></ng-content>\r\n      </div>\r\n      <!-- <ng-content select=\"mrd-input[textarea]\"></ng-content> -->\r\n      <mrd-error ellipsis=\"1\" [ngClass]=\"{'bottom-error-visible': newFill}\"></mrd-error>\r\n      <ng-content select=\"mrd-suffix\"></ng-content>\r\n      <ng-container *ngIf=\"newFill\">\r\n        <div class=\"mrd-form-field-icons\" [ngClass]=\"{'show-icons': (hasError && !hideErrorIcon) || (iconHint && !hideHintIcon)}\">\r\n          <div class=\"mrd-form-field-error-icon\" [ngClass]=\"{'icon-visible': hasError && !hideErrorIcon}\">\r\n            <div class=\"mrd-form-field-icons-hover-area\" [ngClass]=\"{'hover-area-left': !isTextarea && iconHint && !hideHintIcon, 'hover-area-top': isTextarea && iconHint && !hideHintIcon}\" [mrdToolTip]=\"errorIconTooltip\"></div>\r\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" [ngClass]=\"{'error-icon-visible': hasError && !hideErrorIcon}\">\r\n              <path d=\"M4.47012 20.5039H19.5301C21.0701 20.5039 22.0301 18.8339 21.2601 17.5039L13.7301 4.49384C12.9601 3.16384 11.0401 3.16384 10.2701 4.49384L2.74012 17.5039C1.97012 18.8339 2.93012 20.5039 4.47012 20.5039Z\" fill=\"#DA0000\"/>\r\n              <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M10.9866 9.5516C10.9866 9.28286 11.0934 9.02513 11.2834 8.8351C11.4734 8.64508 11.7312 8.53832 11.9999 8.53832C12.2686 8.53832 12.5264 8.64508 12.7164 8.8351C12.9064 9.02513 13.0132 9.28286 13.0132 9.5516L13.0132 13.6038C13.0132 13.8725 12.9064 14.1302 12.7164 14.3203C12.5264 14.5103 12.2686 14.617 11.9999 14.617C11.7312 14.617 11.4734 14.5103 11.2834 14.3203C11.0934 14.1302 10.9866 13.8725 10.9866 13.6038L10.9866 9.5516ZM13.0132 16.3561C13.013 16.5564 12.9534 16.7521 12.842 16.9185C12.7306 17.0849 12.5724 17.2146 12.3873 17.2911C12.2022 17.3676 11.9986 17.3875 11.8022 17.3483C11.6058 17.3092 11.4254 17.2126 11.2839 17.0709C11.1423 16.9293 11.046 16.7488 11.007 16.5524C10.968 16.3559 10.9881 16.1523 11.0648 15.9673C11.1415 15.7823 11.2713 15.6242 11.4378 15.5129C11.6043 15.4017 11.8001 15.3423 12.0004 15.3423C12.1335 15.3423 12.2652 15.3685 12.3882 15.4195C12.5111 15.4705 12.6228 15.5452 12.7169 15.6393C12.8109 15.7334 12.8855 15.8452 12.9364 15.9682C12.9872 16.0912 13.0133 16.223 13.0132 16.3561Z\" fill=\"white\"/>\r\n            </svg>\r\n          </div>\r\n          <div class=\"mrd-form-field-hint-icon\" [ngClass]=\"{'icon-visible': iconHint && !hideHintIcon}\">\r\n            <div class=\"mrd-form-field-icons-hover-area\" [ngClass]=\"{'hover-area-right': !isTextarea && hasError && !hideErrorIcon, 'hover-area-bottom': isTextarea && hasError && !hideErrorIcon}\" [mrdToolTip]=\"iconHint\"></div>\r\n            <mrd-icon icon=\"info\" full [color]=\"MrdColor.GRAU_BLAU\" size=\"16\" [ngClass]=\"{'hint-icon-visible': iconHint && !hideHintIcon}\"></mrd-icon>\r\n          </div>\r\n        </div>\r\n      </ng-container>\r\n    </div>\r\n  </div>\r\n  <div class=\"mrd-form-field-subcontent-container\" [ngClass]=\"{'no-content': newFill && !hint}\">\r\n    <ng-content select=\"mrd-error\"></ng-content>\r\n    <ng-content select=\"mrd-hint\"></ng-content>\r\n  </div>\r\n</div>\r\n", styles: [":host{display:flex;flex-direction:column;width:264px}.mrd-form-field-container{display:flex;flex-direction:column;position:relative}.mrd-form-field-container:not(.mrd-form-field-container-outline):not(.mrd-form-field-container-fill):not(.mrd-form-field-container-new-fill){padding-top:1.25em}.mrd-form-field-container .mrd-form-field-content-container{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid #afa6a6;padding-bottom:4px;position:relative}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-content-wrapper{position:relative;display:flex;flex-direction:row;justify-content:flex-start;width:100%}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-focus-area{position:absolute;inset:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-outline.mrd-form-field-dark-theme{background-color:#bcbcbc}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-outline{border-radius:var(--ff-border-radius);background-color:#fcfdfd;padding:12px;border:1px solid #293D4F}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-fill.mrd-form-field-dark-theme{background-color:#fff}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-fill{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:12px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small .mrd-form-field-icons{height:13px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill{padding:16px 15.5px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-suffix,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-prefix{height:13px;font-size:16px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-input{align-items:center}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-input input{font-size:16px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-select .mrd-select-trigger,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-select mrd-select-custom-trigger{font-size:16px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content{font-size:1em;height:unset;top:-2px;left:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content.mrd-label-floating{top:-1.6em;font-size:.75em}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-error{bottom:-1.45em}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill .mrd-form-field-input-content-container{height:13px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;min-width:0;height:14px;transition:min-width .3s;gap:4px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-hint-icon{height:24px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-error-icon,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-hint-icon{position:relative;display:none}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-error-icon.icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-hint-icon.icon-visible{display:block}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area{position:absolute;inset:-8px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-right{left:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-left{right:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-top{bottom:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-bottom{top:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons svg,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons mrd-icon{opacity:0;transition:opacity .3s}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons svg.error-icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons svg.hint-icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons mrd-icon.error-icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons mrd-icon.hint-icon-visible{opacity:1}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-dark-theme{background-color:#fff}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error:not(.mrd-form-field-disabled) ::ng-deep .mrd-label-content:not(.mrd-label-floating),.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error:not(.mrd-form-field-disabled) ::ng-deep mrd-input input{color:#da0000}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-suffix,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-prefix{font-weight:700;color:#949ea7;height:14px;font-size:20px;margin-top:-2px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill .mrd-form-field-icons.show-icons{display:flex;min-width:fit-content;margin-left:8px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-select ::ng-deep .mrd-label-content,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea ::ng-deep .mrd-label-content{padding-right:24px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content{font-size:1.25em;height:unset;top:-2px;left:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content.mrd-label-floating{top:-1.75em;font-size:.75em}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-select{display:flex;flex-direction:column;justify-content:center;padding-top:2px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-select .mrd-select-trigger,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-select mrd-select-custom-trigger{font-size:20px;font-weight:700}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-input{align-items:center}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-input input{padding:0;color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-input textarea{color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-error{position:absolute;bottom:-1.95em;left:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill .mrd-form-field-input-content-container{height:14px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea .mrd-form-field-input-content-container{height:auto}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea .mrd-form-field-icons{flex-direction:column;justify-content:center}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:23px 15.5px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-disabled{border-bottom-style:dotted}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-disabled ::ng-deep mrd-input input,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-disabled ::ng-deep mrd-label .mrd-label-content{color:#949ea7}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-outline{border-color:var(--focus-color-outline)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-focused{border-bottom-color:var(--focus-color)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-new-fill .mrd-form-field-focus-area{border:2px solid;border-color:var(--focus-color);border-radius:var(--ff-border-radius)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-error.mrd-form-field-content-container-outline{border-color:var(--error-color-outline)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-error{border-bottom-color:var(--error-color)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-label-floating .mrd-form-field-input-content-container{position:initial}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-input-content-container{position:relative;display:flex;flex:1 1 100%;min-width:0px;margin-top:.1em}.mrd-form-field-container .mrd-form-field-subcontent-container{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:0 4px;max-height:fit-content;min-height:1em}.mrd-form-field-container .mrd-form-field-subcontent-container.no-content{display:none}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { input: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-form-field-container\"\r\n  [ngClass]=\"{'mrd-form-field-container-fill': fill, 'mrd-form-field-container-outline': outline, 'mrd-form-field-container-new-fill': newFill}\"\r\n  [style.--focus-color]=\"focusColor\"\r\n  [style.--error-color]=\"errorColor\"\r\n  [style.--focus-color-dark]=\"focusColorDark\"\r\n  [style.--error-color-dark]=\"errorColorDark\"\r\n  [style.--focus-color-outline]=\"focusColorOutline\"\r\n  [style.--error-color-outline]=\"errorColorOutline\"\r\n  [style.--ff-border-radius]=\"borderRadius\"\r\n  [style.--ff-fill-color]=\"fillColor\"\r\n>\r\n  <div class=\"mrd-form-field-content-container\"\r\n    [ngClass]=\"{'mrd-form-field-error': hasError, 'mrd-form-field-disabled': disabled, 'mrd-form-field-focused': focused, 'mrd-form-field-label-floating': labelFloating, 'mrd-form-field-select': select,\r\n      'mrd-form-field-content-container-outline': outline, 'mrd-form-field-content-container-fill': fill, 'mrd-form-field-textarea': isTextarea,\r\n      'mrd-form-field-content-container-new-fill': newFill, 'mrd-form-field-dark-theme': dark, 'mrd-form-field-small': small}\">\r\n    <div #focusArea class=\"mrd-form-field-focus-area\"></div>\r\n    <ng-content select=\"mrd-prefix\"></ng-content>\r\n    <div class=\"mrd-form-field-content-wrapper\">\r\n      <div class=\"mrd-form-field-input-content-container\">\r\n        <ng-content select=\"mrd-input\"></ng-content>\r\n        <ng-content select=\"mrd-select\"></ng-content>\r\n        <ng-content select=\"mrd-label\"></ng-content>\r\n        <ng-content select=\"mrd-date-range-picker\"></ng-content>\r\n      </div>\r\n      <!-- <ng-content select=\"mrd-input[textarea]\"></ng-content> -->\r\n      <mrd-error ellipsis=\"1\" [ngClass]=\"{'bottom-error-visible': newFill}\"></mrd-error>\r\n      <ng-content select=\"mrd-suffix\"></ng-content>\r\n      <ng-container *ngIf=\"newFill\">\r\n        <div class=\"mrd-form-field-icons\" [ngClass]=\"{'show-icons': (hasError && !hideErrorIcon) || (iconHint && !hideHintIcon)}\">\r\n          <div class=\"mrd-form-field-error-icon\" [ngClass]=\"{'icon-visible': hasError && !hideErrorIcon}\">\r\n            <div class=\"mrd-form-field-icons-hover-area\" [ngClass]=\"{'hover-area-left': !isTextarea && iconHint && !hideHintIcon, 'hover-area-top': isTextarea && iconHint && !hideHintIcon}\" [mrdToolTip]=\"errorIconTooltip\"></div>\r\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" [ngClass]=\"{'error-icon-visible': hasError && !hideErrorIcon}\">\r\n              <path d=\"M4.47012 20.5039H19.5301C21.0701 20.5039 22.0301 18.8339 21.2601 17.5039L13.7301 4.49384C12.9601 3.16384 11.0401 3.16384 10.2701 4.49384L2.74012 17.5039C1.97012 18.8339 2.93012 20.5039 4.47012 20.5039Z\" fill=\"#DA0000\"/>\r\n              <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M10.9866 9.5516C10.9866 9.28286 11.0934 9.02513 11.2834 8.8351C11.4734 8.64508 11.7312 8.53832 11.9999 8.53832C12.2686 8.53832 12.5264 8.64508 12.7164 8.8351C12.9064 9.02513 13.0132 9.28286 13.0132 9.5516L13.0132 13.6038C13.0132 13.8725 12.9064 14.1302 12.7164 14.3203C12.5264 14.5103 12.2686 14.617 11.9999 14.617C11.7312 14.617 11.4734 14.5103 11.2834 14.3203C11.0934 14.1302 10.9866 13.8725 10.9866 13.6038L10.9866 9.5516ZM13.0132 16.3561C13.013 16.5564 12.9534 16.7521 12.842 16.9185C12.7306 17.0849 12.5724 17.2146 12.3873 17.2911C12.2022 17.3676 11.9986 17.3875 11.8022 17.3483C11.6058 17.3092 11.4254 17.2126 11.2839 17.0709C11.1423 16.9293 11.046 16.7488 11.007 16.5524C10.968 16.3559 10.9881 16.1523 11.0648 15.9673C11.1415 15.7823 11.2713 15.6242 11.4378 15.5129C11.6043 15.4017 11.8001 15.3423 12.0004 15.3423C12.1335 15.3423 12.2652 15.3685 12.3882 15.4195C12.5111 15.4705 12.6228 15.5452 12.7169 15.6393C12.8109 15.7334 12.8855 15.8452 12.9364 15.9682C12.9872 16.0912 13.0133 16.223 13.0132 16.3561Z\" fill=\"white\"/>\r\n            </svg>\r\n          </div>\r\n          <div class=\"mrd-form-field-hint-icon\" [ngClass]=\"{'icon-visible': iconHint && !hideHintIcon}\">\r\n            <div class=\"mrd-form-field-icons-hover-area\" [ngClass]=\"{'hover-area-right': !isTextarea && hasError && !hideErrorIcon, 'hover-area-bottom': isTextarea && hasError && !hideErrorIcon}\" [mrdToolTip]=\"iconHint\"></div>\r\n            <mrd-icon icon=\"info\" full [color]=\"MrdColor.GRAU_BLAU\" size=\"16\" [ngClass]=\"{'hint-icon-visible': iconHint && !hideHintIcon}\"></mrd-icon>\r\n          </div>\r\n        </div>\r\n      </ng-container>\r\n    </div>\r\n  </div>\r\n  <div class=\"mrd-form-field-subcontent-container\" [ngClass]=\"{'no-content': newFill && !hint}\">\r\n    <ng-content select=\"mrd-error\"></ng-content>\r\n    <ng-content select=\"mrd-hint\"></ng-content>\r\n  </div>\r\n</div>\r\n", styles: [":host{display:flex;flex-direction:column;width:264px}.mrd-form-field-container{display:flex;flex-direction:column;position:relative}.mrd-form-field-container:not(.mrd-form-field-container-outline):not(.mrd-form-field-container-fill):not(.mrd-form-field-container-new-fill){padding-top:1.25em}.mrd-form-field-container .mrd-form-field-content-container{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;border-bottom:1px solid #afa6a6;padding-bottom:4px;position:relative}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-content-wrapper{position:relative;display:flex;flex-direction:row;justify-content:flex-start;width:100%}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-focus-area{position:absolute;inset:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-outline{border-radius:var(--ff-border-radius);background-color:#fcfdfd;padding:12px;border:1px solid #293D4F}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-outline.mrd-form-field-dark-theme{background-color:#bcbcbc}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-fill{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:12px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-fill.mrd-form-field-dark-theme{background-color:#fff}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small .mrd-form-field-icons{height:13px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill{padding:16px 15.5px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-suffix,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-prefix{height:13px;font-size:16px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-input{align-items:center}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-input input{font-size:16px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-select .mrd-select-trigger,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-select mrd-select-custom-trigger{font-size:16px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content{font-size:1em;height:unset;top:-2px;left:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content.mrd-label-floating{top:-1.6em;font-size:.75em}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill ::ng-deep mrd-error{bottom:-1.45em}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-small.mrd-form-field-content-container-new-fill .mrd-form-field-input-content-container{height:13px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;min-width:0;height:14px;transition:min-width .3s;gap:4px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-hint-icon{height:24px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-error-icon,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-hint-icon{position:relative;display:none}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-error-icon.icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-hint-icon.icon-visible{display:block}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area{position:absolute;inset:-8px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-right{left:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-left{right:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-top{bottom:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons .mrd-form-field-icons-hover-area.hover-area-bottom{top:-2px}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons svg,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons mrd-icon{opacity:0;transition:opacity .3s}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons svg.error-icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons svg.hint-icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons mrd-icon.error-icon-visible,.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-icons mrd-icon.hint-icon-visible{opacity:1}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill{border-radius:var(--ff-border-radius);background-color:var(--ff-fill-color);border-bottom:unset!important;padding:23px 15.5px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-dark-theme{background-color:#fff}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error:not(.mrd-form-field-disabled) ::ng-deep .mrd-label-content:not(.mrd-label-floating),.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-error:not(.mrd-form-field-disabled) ::ng-deep mrd-input input{color:#da0000}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-suffix,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-prefix{font-weight:700;color:#949ea7;height:14px;font-size:20px;margin-top:-2px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill .mrd-form-field-icons.show-icons{display:flex;min-width:-moz-fit-content;min-width:fit-content;margin-left:8px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-select ::ng-deep .mrd-label-content,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea ::ng-deep .mrd-label-content{padding-right:24px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content{font-size:1.25em;height:unset;top:-2px;left:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content .mrd-label-text{height:24px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep .mrd-label-content.mrd-label-floating{top:-1.75em;font-size:.75em}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-select{display:flex;flex-direction:column;justify-content:center;padding-top:2px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-select .mrd-select-trigger,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-select mrd-select-custom-trigger{font-size:20px;font-weight:700}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-input{align-items:center}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-input input{padding:0;color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-input textarea{color:#293d4f;font-size:20px;font-weight:700}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill ::ng-deep mrd-error{position:absolute;bottom:-1.95em;left:0}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill .mrd-form-field-input-content-container{height:14px}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea .mrd-form-field-input-content-container{height:auto}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-content-container-new-fill.mrd-form-field-textarea .mrd-form-field-icons{flex-direction:column;justify-content:center}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-disabled{border-bottom-style:dotted}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-disabled ::ng-deep mrd-input input,.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-disabled ::ng-deep mrd-label .mrd-label-content{color:#949ea7}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-focused{border-bottom-color:var(--focus-color)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-outline{border-color:var(--focus-color-outline)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-focused.mrd-form-field-content-container-new-fill .mrd-form-field-focus-area{border:2px solid;border-color:var(--focus-color);border-radius:var(--ff-border-radius)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-error{border-bottom-color:var(--error-color)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-error.mrd-form-field-content-container-outline{border-color:var(--error-color-outline)}.mrd-form-field-container .mrd-form-field-content-container.mrd-form-field-label-floating .mrd-form-field-input-content-container{position:initial}.mrd-form-field-container .mrd-form-field-content-container .mrd-form-field-input-content-container{position:relative;display:flex;flex:1 1 100%;min-width:0px;margin-top:.1em}.mrd-form-field-container .mrd-form-field-subcontent-container{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:0 4px;max-height:-moz-fit-content;max-height:fit-content;min-height:1em}.mrd-form-field-container .mrd-form-field-subcontent-container.no-content{display:none}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { input: [{
             type: ContentChild,
             args: [MrdInputComponent]
         }], inputs: [{
@@ -11083,48 +11236,45 @@ class MrdFormFieldComponent extends BaseObject {
         }], iconHint: [{
             type: Input
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdFormFieldComponent, { className: "MrdFormFieldComponent", filePath: "lib/modules/mrd-form-field/components/mrd-form-field/mrd-form-field.component.ts", lineNumber: 28 }); })();
 
 const _c0$k = ["*"];
 class MrdPrefixComponent {
-    /** @nocollapse */ static ɵfac = function MrdPrefixComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdPrefixComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdPrefixComponent, selectors: [["mrd-prefix"]], standalone: false, ngContentSelectors: _c0$k, decls: 1, vars: 0, template: function MrdPrefixComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdPrefixComponent_Factory(t) { return new (t || MrdPrefixComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdPrefixComponent, selectors: [["mrd-prefix"]], ngContentSelectors: _c0$k, decls: 1, vars: 0, template: function MrdPrefixComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
-        } }, styles: ["[_nghost-%COMP%]{display:flex;max-width:fit-content;margin-right:4px;white-space:nowrap;align-items:center}"] });
+        } }, styles: ["[_nghost-%COMP%]{display:flex;max-width:-moz-fit-content;max-width:fit-content;margin-right:4px;white-space:nowrap;align-items:center}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdPrefixComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdPrefixComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-prefix', standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;max-width:fit-content;margin-right:4px;white-space:nowrap;align-items:center}\n"] }]
+        args: [{ selector: 'mrd-prefix', template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;max-width:-moz-fit-content;max-width:fit-content;margin-right:4px;white-space:nowrap;align-items:center}\n"] }]
     }], null, null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdPrefixComponent, { className: "MrdPrefixComponent", filePath: "lib/modules/mrd-form-field/components/mrd-prefix/mrd-prefix.component.ts", lineNumber: 9 }); })();
 
 const _c0$j = ["*"];
 class MrdSuffixComponent {
-    /** @nocollapse */ static ɵfac = function MrdSuffixComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSuffixComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSuffixComponent, selectors: [["mrd-suffix"]], standalone: false, ngContentSelectors: _c0$j, decls: 1, vars: 0, template: function MrdSuffixComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdSuffixComponent_Factory(t) { return new (t || MrdSuffixComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSuffixComponent, selectors: [["mrd-suffix"]], ngContentSelectors: _c0$j, decls: 1, vars: 0, template: function MrdSuffixComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
-        } }, styles: ["[_nghost-%COMP%]{display:flex;max-width:fit-content;margin-left:4px;white-space:nowrap;align-items:center}"] });
+        } }, styles: ["[_nghost-%COMP%]{display:flex;max-width:-moz-fit-content;max-width:fit-content;margin-left:4px;white-space:nowrap;align-items:center}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSuffixComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSuffixComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-suffix', standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;max-width:fit-content;margin-left:4px;white-space:nowrap;align-items:center}\n"] }]
+        args: [{ selector: 'mrd-suffix', template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;max-width:-moz-fit-content;max-width:fit-content;margin-left:4px;white-space:nowrap;align-items:center}\n"] }]
     }], null, null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSuffixComponent, { className: "MrdSuffixComponent", filePath: "lib/modules/mrd-form-field/components/mrd-suffix/mrd-suffix.component.ts", lineNumber: 9 }); })();
 
 const _c0$i = ["dateInput"];
-const _c1$a = [[["mrd-input"]]];
-const _c2$3 = ["mrd-input"];
 function MrdDateRangePickerComponent_ng_template_6_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r3 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-datepicker", 5);
-    i0.ɵɵlistener("dateRangeChanged", function MrdDateRangePickerComponent_ng_template_6_Template_mrd_datepicker_dateRangeChanged_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.rangeChanged($event)); });
+    i0.ɵɵlistener("dateRangeChanged", function MrdDateRangePickerComponent_ng_template_6_Template_mrd_datepicker_dateRangeChanged_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.rangeChanged($event)); });
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r1 = i0.ɵɵnextContext();
     i0.ɵɵproperty("startDate", ctx_r1.startValue)("endDate", ctx_r1.endValue)("min", ctx_r1.min)("max", ctx_r1.max);
 } }
+const _c1$a = [[["mrd-input"]]];
+const _c2$3 = ["mrd-input"];
 class MrdDateRangePickerComponent {
     inputs;
     // static, damit der Overlay-Ursprung schon beim ersten Rendern feststeht (sonst NG0100)
@@ -11147,6 +11297,8 @@ class MrdDateRangePickerComponent {
         return this._max;
     }
     _max = null;
+    /** Kalender-Button als eigener Tab-Stopp. Standardmäßig nicht, Start und Ende lassen sich tippen. */
+    toggleTabStopp = false;
     showDatepicker = new ObservableValue(false);
     startValue = null;
     endValue = null;
@@ -11225,7 +11377,7 @@ class MrdDateRangePickerComponent {
             this.showDatepicker.value = false;
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdDateRangePickerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDateRangePickerComponent)(); };
+    /** @nocollapse */ static ɵfac = function MrdDateRangePickerComponent_Factory(t) { return new (t || MrdDateRangePickerComponent)(); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDateRangePickerComponent, selectors: [["mrd-date-range-picker"]], contentQueries: function MrdDateRangePickerComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdInputComponent, 4);
         } if (rf & 2) {
@@ -11236,11 +11388,11 @@ class MrdDateRangePickerComponent {
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.dateInputElement = _t.first);
-        } }, inputs: { min: "min", max: "max" }, standalone: false, ngContentSelectors: _c2$3, decls: 7, vars: 4, consts: [["dateInput", ""], [1, "mrd-date-range-picker-container"], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "backdropClick", "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions"], ["range-picker", "", 3, "dateRangeChanged", "startDate", "endDate", "min", "max"]], template: function MrdDateRangePickerComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { min: "min", max: "max", toggleTabStopp: ["toggleTabStopp", "toggleTabStopp", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c2$3, decls: 7, vars: 5, consts: [[1, "mrd-date-range-picker-container"], ["dateInput", ""], ["icon-button", "", "fullIcon", "", "diameter", "24", "iconSize", "16", 3, "buttonTabIndex", "click"], ["icon", "kalender", "color", "#494949", "size", "16"], ["cdk-connected-overlay", "", "cdkConnectedOverlayBackdropClass", "cdk-overlay-transparent-backdrop", 3, "cdkConnectedOverlayHasBackdrop", "cdkConnectedOverlayOrigin", "cdkConnectedOverlayOpen", "cdkConnectedOverlayPositions", "backdropClick"], ["range-picker", "", 3, "startDate", "endDate", "min", "max", "dateRangeChanged"]], template: function MrdDateRangePickerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c1$a);
-            i0.ɵɵelementStart(0, "div", 1);
+            i0.ɵɵelementStart(0, "div", 0);
             i0.ɵɵprojection(1);
-            i0.ɵɵelement(2, "div", null, 0);
+            i0.ɵɵelement(2, "div", null, 1);
             i0.ɵɵelementStart(4, "mrd-button", 2);
             i0.ɵɵlistener("click", function MrdDateRangePickerComponent_Template_mrd_button_click_4_listener() { return ctx.showDatepicker.value = !ctx.showDatepicker.value; });
             i0.ɵɵelement(5, "mrd-icon", 3);
@@ -11248,14 +11400,16 @@ class MrdDateRangePickerComponent {
             i0.ɵɵtemplate(6, MrdDateRangePickerComponent_ng_template_6_Template, 1, 4, "ng-template", 4);
             i0.ɵɵlistener("backdropClick", function MrdDateRangePickerComponent_Template_ng_template_backdropClick_6_listener() { return ctx.showDatepicker.value = false; });
         } if (rf & 2) {
-            i0.ɵɵadvance(6);
+            i0.ɵɵadvance(4);
+            i0.ɵɵproperty("buttonTabIndex", ctx.toggleTabStopp ? null : -1);
+            i0.ɵɵadvance(2);
             i0.ɵɵproperty("cdkConnectedOverlayHasBackdrop", true)("cdkConnectedOverlayOrigin", ctx.dateInputElement)("cdkConnectedOverlayOpen", ctx.showDatepicker.value)("cdkConnectedOverlayPositions", ctx._positions);
         } }, dependencies: [i1$2.CdkConnectedOverlay, MrdButtonComponent, MrdIconComponent, MrdDatepickerComponent], styles: [".mrd-date-range-picker-container[_ngcontent-%COMP%]{display:flex;flex-direction:row}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDateRangePickerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDateRangePickerComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-date-range-picker', standalone: false, template: "<div class=\"mrd-date-range-picker-container\">\r\n    <ng-content select=\"mrd-input\"></ng-content>\r\n    <div #dateInput></div>\r\n    <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" (click)=\"showDatepicker.value = !showDatepicker.value\"><mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon></mrd-button>\r\n</div>\r\n\r\n<ng-template\r\n  cdk-connected-overlay\r\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\r\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\r\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\r\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\r\n  [cdkConnectedOverlayPositions]=\"_positions\"\r\n  (backdropClick)=\"showDatepicker.value = false\"\r\n>\r\n  <mrd-datepicker\r\n    range-picker\r\n    [startDate]=\"startValue\"\r\n    [endDate]=\"endValue\"\r\n    [min]=\"min\"\r\n    [max]=\"max\"\r\n    (dateRangeChanged)=\"rangeChanged($event)\"\r\n  ></mrd-datepicker>\r\n</ng-template>", styles: [".mrd-date-range-picker-container{display:flex;flex-direction:row}\n"] }]
-    }], () => [], { inputs: [{
+        args: [{ selector: 'mrd-date-range-picker', template: "<div class=\"mrd-date-range-picker-container\">\n    <ng-content select=\"mrd-input\"></ng-content>\n    <div #dateInput></div>\n    <mrd-button icon-button fullIcon diameter=\"24\" iconSize=\"16\" [buttonTabIndex]=\"toggleTabStopp ? null : -1\" (click)=\"showDatepicker.value = !showDatepicker.value\"><mrd-icon icon=\"kalender\" color=\"#494949\" size=\"16\"></mrd-icon></mrd-button>\n</div>\n\n<ng-template\n  cdk-connected-overlay\n  [cdkConnectedOverlayHasBackdrop]=\"true\"\n  cdkConnectedOverlayBackdropClass=\"cdk-overlay-transparent-backdrop\"\n  [cdkConnectedOverlayOrigin]=\"dateInputElement\"\n  [cdkConnectedOverlayOpen]=\"showDatepicker.value\"\n  [cdkConnectedOverlayPositions]=\"_positions\"\n  (backdropClick)=\"showDatepicker.value = false\"\n>\n  <mrd-datepicker\n    range-picker\n    [startDate]=\"startValue\"\n    [endDate]=\"endValue\"\n    [min]=\"min\"\n    [max]=\"max\"\n    (dateRangeChanged)=\"rangeChanged($event)\"\n  ></mrd-datepicker>\n</ng-template>", styles: [".mrd-date-range-picker-container{display:flex;flex-direction:row}\n"] }]
+    }], function () { return []; }, { inputs: [{
             type: ContentChildren,
             args: [MrdInputComponent]
         }], dateInputElement: [{
@@ -11265,8 +11419,10 @@ class MrdDateRangePickerComponent {
             type: Input
         }], max: [{
             type: Input
+        }], toggleTabStopp: [{
+            type: Input,
+            args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdDateRangePickerComponent, { className: "MrdDateRangePickerComponent", filePath: "lib/modules/mrd-form-field/components/mrd-date-range-picker/mrd-date-range-picker.component.ts", lineNumber: 14 }); })();
 
 class MrdDateRangeIndicatorDirective {
     _elementRef;
@@ -11331,16 +11487,15 @@ class MrdDateRangeIndicatorDirective {
         //   });
         // }, 500);
     }
-    /** @nocollapse */ static ɵfac = function MrdDateRangeIndicatorDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDateRangeIndicatorDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdDateRangeIndicatorDirective, selectors: [["", "mrdDateRangeIndicator", ""]], inputs: { startDate: "startDate", buttonDate: [0, "mrdDateRangeIndicator", "buttonDate"], hoverEndDate: "hoverEndDate", endDate: "endDate" }, outputs: { isHovering: "isHovering" }, standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdDateRangeIndicatorDirective_Factory(t) { return new (t || MrdDateRangeIndicatorDirective)(i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdDateRangeIndicatorDirective, selectors: [["", "mrdDateRangeIndicator", ""]], inputs: { startDate: "startDate", buttonDate: ["mrdDateRangeIndicator", "buttonDate"], hoverEndDate: "hoverEndDate", endDate: "endDate" }, outputs: { isHovering: "isHovering" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDateRangeIndicatorDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDateRangeIndicatorDirective, [{
         type: Directive,
         args: [{
-                selector: '[mrdDateRangeIndicator]',
-                standalone: false
+                selector: '[mrdDateRangeIndicator]'
             }]
-    }], () => [{ type: i0.ElementRef }], { startDate: [{
+    }], function () { return [{ type: i0.ElementRef }]; }, { startDate: [{
             type: Input
         }], buttonDate: [{
             type: Input,
@@ -11354,11 +11509,11 @@ class MrdDateRangeIndicatorDirective {
         }] }); })();
 
 class MrdVirtualScrollModule {
-    /** @nocollapse */ static ɵfac = function MrdVirtualScrollModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdVirtualScrollModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdVirtualScrollModule_Factory(t) { return new (t || MrdVirtualScrollModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdVirtualScrollModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdVirtualScrollModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdVirtualScrollModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -11380,7 +11535,7 @@ class MrdVirtualScrollModule {
 
 ;
 class MrdFormFieldModule {
-    /** @nocollapse */ static ɵfac = function MrdFormFieldModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdFormFieldModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdFormFieldModule_Factory(t) { return new (t || MrdFormFieldModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdFormFieldModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             OverlayModule,
@@ -11392,7 +11547,7 @@ class MrdFormFieldModule {
             MrdIconModule,
             MrdDirectiveModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFormFieldModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFormFieldModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -11483,7 +11638,7 @@ i0.ɵɵsetComponentScope(MrdTimepickerComponent, [i1$1.NgForOf, MrdButtonCompone
     MrdSelectComponent,
     MrdSelectOptionComponent], []);
 
-const _c0$h = a0 => ({ "small": a0 });
+const _c0$h = function (a0) { return { "small": a0 }; };
 class MrdDecimalComponent {
     cdr;
     set backgroundColor(value) {
@@ -11579,10 +11734,10 @@ class MrdDecimalComponent {
         }
         this.cdr.markForCheck();
     }
-    /** @nocollapse */ static ɵfac = function MrdDecimalComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDecimalComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdDecimalComponent_Factory(t) { return new (t || MrdDecimalComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDecimalComponent, selectors: [["mrd-decimal"]], hostVars: 6, hostBindings: function MrdDecimalComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("align-items", ctx.textEnd ? "flex-end" : ctx.centered ? "center" : "flex-start")("background-color", ctx.backgroundColor)("color", ctx.color);
-        } }, inputs: { backgroundColor: "backgroundColor", color: "color", textEnd: [2, "text-end", "textEnd", booleanAttribute], centered: [2, "text-centered", "centered", booleanAttribute], value: "value", maxDigits: [2, "maxDigits", "maxDigits", numberAttribute], minDigits: [2, "minDigits", "minDigits", numberAttribute], tausendertrennpunkt: [2, "tausendertrennpunkt", "tausendertrennpunkt", booleanAttribute], smallDigits: [2, "smallDigits", "smallDigits", booleanAttribute] }, standalone: false, decls: 5, vars: 5, consts: [[1, "mrd-decimal-container"], [1, "mrd-decimal-content"], [1, "mrd-digits-content", 3, "ngClass"]], template: function MrdDecimalComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { backgroundColor: "backgroundColor", color: "color", textEnd: ["text-end", "textEnd", booleanAttribute], centered: ["text-centered", "centered", booleanAttribute], value: "value", maxDigits: ["maxDigits", "maxDigits", numberAttribute], minDigits: ["minDigits", "minDigits", numberAttribute], tausendertrennpunkt: ["tausendertrennpunkt", "tausendertrennpunkt", booleanAttribute], smallDigits: ["smallDigits", "smallDigits", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature], decls: 5, vars: 5, consts: [[1, "mrd-decimal-container"], [1, "mrd-decimal-content"], [1, "mrd-digits-content", 3, "ngClass"]], template: function MrdDecimalComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementStart(0, "div", 0)(1, "div", 1);
             i0.ɵɵtext(2);
             i0.ɵɵelementEnd();
@@ -11592,20 +11747,20 @@ class MrdDecimalComponent {
         } if (rf & 2) {
             i0.ɵɵadvance(2);
             i0.ɵɵtextInterpolate(ctx.decimalValue);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(3, _c0$h, ctx.smallDigits));
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵtextInterpolate(ctx.digitsValue);
         } }, dependencies: [i1$1.NgClass], styles: ["[_nghost-%COMP%]{height:100%;width:100%;display:flex;flex-direction:column;justify-content:center}.mrd-decimal-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:baseline;font-weight:900}.mrd-decimal-container[_ngcontent-%COMP%]   .mrd-digits-content.small[_ngcontent-%COMP%]{font-size:.8em}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDecimalComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDecimalComponent, [{
         type: Component,
         args: [{ selector: 'mrd-decimal', host: {
                     '[style.align-items]': 'textEnd ? "flex-end" : centered ? "center" : "flex-start"',
                     '[style.background-color]': 'backgroundColor',
                     '[style.color]': 'color'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-decimal-container\">\n    <div class=\"mrd-decimal-content\">{{decimalValue}}</div>\n    <div class=\"mrd-digits-content\" [ngClass]=\"{'small': smallDigits}\">{{digitsValue}}</div>\n</div>\n", styles: [":host{height:100%;width:100%;display:flex;flex-direction:column;justify-content:center}.mrd-decimal-container{display:flex;flex-direction:row;align-items:baseline;font-weight:900}.mrd-decimal-container .mrd-digits-content.small{font-size:.8em}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { backgroundColor: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-decimal-container\">\n    <div class=\"mrd-decimal-content\">{{decimalValue}}</div>\n    <div class=\"mrd-digits-content\" [ngClass]=\"{'small': smallDigits}\">{{digitsValue}}</div>\n</div>\n", styles: [":host{height:100%;width:100%;display:flex;flex-direction:column;justify-content:center}.mrd-decimal-container{display:flex;flex-direction:row;align-items:baseline;font-weight:900}.mrd-decimal-container .mrd-digits-content.small{font-size:.8em}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { backgroundColor: [{
             type: Input
         }], color: [{
             type: Input
@@ -11630,14 +11785,13 @@ class MrdDecimalComponent {
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdDecimalComponent, { className: "MrdDecimalComponent", filePath: "lib/common/components/mrd-decimal/components/mrd-decimal/mrd-decimal.component.ts", lineNumber: 17 }); })();
 
 class MrdDecimalModule {
-    /** @nocollapse */ static ɵfac = function MrdDecimalModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDecimalModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdDecimalModule_Factory(t) { return new (t || MrdDecimalModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdDecimalModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDecimalModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDecimalModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -11660,23 +11814,23 @@ var MrdToggleSwitchState;
     MrdToggleSwitchState["RIGHT"] = "right";
 })(MrdToggleSwitchState || (MrdToggleSwitchState = {}));
 
-const _c0$g = ["*"];
-const _c1$9 = (a0, a1, a2, a3, a4) => ({ "mrd-toggle-switch-disabled": a0, "mrd-toggle-switch-aus": a1, "mrd-toggle-switch-state-left": a2, "mrd-toggle-switch-state-neutral": a3, "mrd-toggle-switch-state-right": a4 });
 function MrdToggleSwitchComponent_img_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "img", 7);
 } if (rf & 2) {
-    const bild_r1 = ctx.ngIf;
-    i0.ɵɵproperty("src", bild_r1, i0.ɵɵsanitizeUrl);
+    const bild_r2 = ctx.ngIf;
+    i0.ɵɵproperty("src", bild_r2, i0.ɵɵsanitizeUrl);
 } }
 function MrdToggleSwitchComponent_div_5_Template(rf, ctx) { if (rf & 1) {
-    const _r2 = i0.ɵɵgetCurrentView();
+    const _r4 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "div", 8)(1, "div", 9);
-    i0.ɵɵlistener("click", function MrdToggleSwitchComponent_div_5_Template_div_click_1_listener($event) { i0.ɵɵrestoreView(_r2); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.toggle($event, ctx_r2.MrdToggleSwitchState.LEFT)); });
+    i0.ɵɵlistener("click", function MrdToggleSwitchComponent_div_5_Template_div_click_1_listener($event) { i0.ɵɵrestoreView(_r4); const ctx_r3 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r3.toggle($event, ctx_r3.MrdToggleSwitchState.LEFT)); });
     i0.ɵɵelementEnd();
     i0.ɵɵelementStart(2, "div", 9);
-    i0.ɵɵlistener("click", function MrdToggleSwitchComponent_div_5_Template_div_click_2_listener($event) { i0.ɵɵrestoreView(_r2); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.toggle($event, ctx_r2.MrdToggleSwitchState.RIGHT)); });
+    i0.ɵɵlistener("click", function MrdToggleSwitchComponent_div_5_Template_div_click_2_listener($event) { i0.ɵɵrestoreView(_r4); const ctx_r5 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r5.toggle($event, ctx_r5.MrdToggleSwitchState.RIGHT)); });
     i0.ɵɵelementEnd()();
 } }
+const _c0$g = function (a0, a1, a2, a3, a4) { return { "mrd-toggle-switch-disabled": a0, "mrd-toggle-switch-aus": a1, "mrd-toggle-switch-state-left": a2, "mrd-toggle-switch-state-neutral": a3, "mrd-toggle-switch-state-right": a4 }; };
+const _c1$9 = ["*"];
 /**
  * Schalter mit zwei Betriebsarten:
  * - Auswahl ueber `state`/`stateChange` (links, neutral, rechts), beide Seiten in `bgColor`
@@ -11832,12 +11986,12 @@ class MrdToggleSwitchComponent extends BaseObject {
         this._state = this._formControl.value ? MrdToggleSwitchState.RIGHT : MrdToggleSwitchState.LEFT;
         this.cdr.markForCheck();
     }
-    /** @nocollapse */ static ɵfac = function MrdToggleSwitchComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdToggleSwitchComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdToggleSwitchComponent_Factory(t) { return new (t || MrdToggleSwitchComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdToggleSwitchComponent, selectors: [["mrd-toggle-switch"]], hostAttrs: ["role", "switch"], hostVars: 3, hostBindings: function MrdToggleSwitchComponent_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("keydown.space", function MrdToggleSwitchComponent_keydown_space_HostBindingHandler($event) { return ctx.toggle($event); })("keydown.enter", function MrdToggleSwitchComponent_keydown_enter_HostBindingHandler($event) { return ctx.toggle($event); });
         } if (rf & 2) {
             i0.ɵɵattribute("aria-checked", ctx.state === ctx.MrdToggleSwitchState.RIGHT)("aria-disabled", ctx.istDeaktiviert)("tabindex", ctx.istDeaktiviert ? -1 : 0);
-        } }, inputs: { bgColor: [2, "bgColor", "bgColor", colorAttribute], bgNeutralColor: [2, "bgNeutralColor", "bgNeutralColor", colorAttribute], knobColor: [2, "knobColor", "knobColor", colorAttribute], knobNeutralColor: [2, "knobNeutralColor", "knobNeutralColor", colorAttribute], width: [2, "width", "width", sizeAttribute], height: [2, "height", "height", sizeAttribute], bgDisabledColor: [2, "bgDisabledColor", "bgDisabledColor", colorAttribute], knobDisabledColor: [2, "knobDisabledColor", "knobDisabledColor", colorAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], slim: [2, "slim", "slim", booleanAttribute], trackHeight: [2, "trackHeight", "trackHeight", sizeAttribute], knobBorder: "knobBorder", labelPosition: "labelPosition", imageLeft: "imageLeft", imageNeutral: "imageNeutral", imageRight: "imageRight", state: "state", checked: [2, "checked", "checked", booleanAttribute], formControl: [0, "mrdFormControl", "formControl"] }, outputs: { stateChange: "stateChange", checkedChange: "checkedChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c0$g, decls: 8, vars: 35, consts: [[1, "mrd-toggle-switch-wrapper"], [1, "mrd-toggle-switch-container"], [1, "mrd-toggle-switch-background", 3, "click", "ngClass"], [1, "mrd-toggle-switch-knob"], ["class", "mrd-toggle-switch-bild", "alt", "", 3, "src", 4, "ngIf"], ["class", "mrd-toggle-swtich-neutral-clickareas", 4, "ngIf"], [1, "mrd-toggle-switch-label", 3, "click"], ["alt", "", 1, "mrd-toggle-switch-bild", 3, "src"], [1, "mrd-toggle-swtich-neutral-clickareas"], [1, "mrd-toggle-switch-neutral-clickarea", 3, "click"]], template: function MrdToggleSwitchComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { bgColor: ["bgColor", "bgColor", colorAttribute], bgNeutralColor: ["bgNeutralColor", "bgNeutralColor", colorAttribute], knobColor: ["knobColor", "knobColor", colorAttribute], knobNeutralColor: ["knobNeutralColor", "knobNeutralColor", colorAttribute], width: ["width", "width", sizeAttribute], height: ["height", "height", sizeAttribute], bgDisabledColor: ["bgDisabledColor", "bgDisabledColor", colorAttribute], knobDisabledColor: ["knobDisabledColor", "knobDisabledColor", colorAttribute], disabled: ["disabled", "disabled", booleanAttribute], slim: ["slim", "slim", booleanAttribute], trackHeight: ["trackHeight", "trackHeight", sizeAttribute], knobBorder: "knobBorder", labelPosition: "labelPosition", imageLeft: "imageLeft", imageNeutral: "imageNeutral", imageRight: "imageRight", state: "state", checked: ["checked", "checked", booleanAttribute], formControl: ["mrdFormControl", "formControl"] }, outputs: { stateChange: "stateChange", checkedChange: "checkedChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c1$9, decls: 8, vars: 35, consts: [[1, "mrd-toggle-switch-wrapper"], [1, "mrd-toggle-switch-container"], [1, "mrd-toggle-switch-background", 3, "ngClass", "click"], [1, "mrd-toggle-switch-knob"], ["class", "mrd-toggle-switch-bild", "alt", "", 3, "src", 4, "ngIf"], ["class", "mrd-toggle-swtich-neutral-clickareas", 4, "ngIf"], [1, "mrd-toggle-switch-label", 3, "click"], ["alt", "", 1, "mrd-toggle-switch-bild", 3, "src"], [1, "mrd-toggle-swtich-neutral-clickareas"], [1, "mrd-toggle-switch-neutral-clickarea", 3, "click"]], template: function MrdToggleSwitchComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵelementStart(0, "div", 0)(1, "div", 1)(2, "div", 2);
             i0.ɵɵlistener("click", function MrdToggleSwitchComponent_Template_div_click_2_listener($event) { return ctx.toggle($event); });
@@ -11852,20 +12006,20 @@ class MrdToggleSwitchComponent extends BaseObject {
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
             i0.ɵɵclassProp("mrd-toggle-switch-label-before", ctx.labelPosition === "before");
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵstyleProp("--bg-color", ctx.bgColor)("--knob-color", ctx.knobColor)("--bg-neutral-color", ctx.bgNeutralColor)("--knob-neutral-color", ctx.knobNeutralColor)("--bg-disabled-color", ctx.bgDisabledColor)("--knob-disabled-color", ctx.knobDisabledColor)("--width", ctx.width)("--height", ctx.height)("--track-height", ctx.trackHeight)("--knob-border", ctx.knobBorder);
             i0.ɵɵclassProp("mrd-toggle-switch-slim", ctx.slim);
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction5(29, _c1$9, ctx.istDeaktiviert, ctx.binaer && ctx.state === ctx.MrdToggleSwitchState.LEFT, ctx.state === ctx.MrdToggleSwitchState.LEFT, ctx.state === ctx.MrdToggleSwitchState.NEUTRAL, ctx.state === ctx.MrdToggleSwitchState.RIGHT));
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction5(29, _c0$g, ctx.istDeaktiviert, ctx.binaer && ctx.state === ctx.MrdToggleSwitchState.LEFT, ctx.state === ctx.MrdToggleSwitchState.LEFT, ctx.state === ctx.MrdToggleSwitchState.NEUTRAL, ctx.state === ctx.MrdToggleSwitchState.RIGHT));
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngIf", ctx.aktuellesBild);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.istDeaktiviert && ctx.state === ctx.MrdToggleSwitchState.NEUTRAL);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵclassProp("mrd-toggle-switch-label-disabled", ctx.istDeaktiviert);
-        } }, dependencies: [i1$1.NgClass, i1$1.NgIf], styles: ["[_nghost-%COMP%]{width:fit-content;height:fit-content;outline:none}[_nghost-%COMP%]:focus-visible   .mrd-toggle-switch-background[_ngcontent-%COMP%]{outline:2px solid var(--bg-color);outline-offset:2px}.mrd-toggle-switch-wrapper[_ngcontent-%COMP%]{display:flex;align-items:center;gap:var(--mrd-toggle-switch-label-gap, 8px);width:fit-content}.mrd-toggle-switch-wrapper.mrd-toggle-switch-label-before[_ngcontent-%COMP%]{flex-direction:row-reverse}.mrd-toggle-switch-label[_ngcontent-%COMP%]{cursor:pointer;-webkit-user-select:none;user-select:none}.mrd-toggle-switch-label[_ngcontent-%COMP%]:empty{display:none}.mrd-toggle-switch-label.mrd-toggle-switch-label-disabled[_ngcontent-%COMP%]{cursor:initial;opacity:.6}.mrd-toggle-switch-container[_ngcontent-%COMP%]{display:block;width:var(--width);height:var(--height)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]{position:relative;border-radius:999px;width:100%;height:100%}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{border-radius:999px;position:absolute;top:2px;width:calc(var(--width) * .6);height:calc(var(--height) - 4px);transition:left .3s ease;overflow:hidden}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]   .mrd-toggle-switch-bild[_ngcontent-%COMP%]{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-left[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:2px}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-right[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc(var(--width) - var(--width) * .6 - 2px)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc((var(--width) - var(--width) * .6) / 2)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled){background-color:var(--bg-color);cursor:pointer}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled)   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{background-color:var(--knob-color)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral, .mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus{background-color:var(--bg-neutral-color)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral   .mrd-toggle-switch-knob[_ngcontent-%COMP%], .mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{background-color:var(--knob-neutral-color)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled)   .mrd-toggle-swtich-neutral-clickareas[_ngcontent-%COMP%]{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled)   .mrd-toggle-swtich-neutral-clickareas[_ngcontent-%COMP%]   .mrd-toggle-switch-neutral-clickarea[_ngcontent-%COMP%]{width:50%;height:100%;pointer-events:all}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-disabled[_ngcontent-%COMP%]{background-color:var(--bg-disabled-color);cursor:initial}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-disabled[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{background-color:var(--knob-disabled-color)}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]{position:relative}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]{position:absolute;top:calc((var(--height) - var(--track-height)) / 2);height:var(--track-height)}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:before{content:\"\";position:absolute;inset:calc((var(--track-height) - var(--height)) / 2) 0}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{box-sizing:border-box;top:calc((var(--track-height) - var(--height)) / 2);width:var(--height);height:var(--height);border:var(--knob-border);box-shadow:0 1px 3px #0000004d}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-left[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:0}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-right[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc(var(--width) - var(--height))}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc((var(--width) - var(--height)) / 2)}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, i1$1.NgIf], styles: ["[_nghost-%COMP%]{width:-moz-fit-content;width:fit-content;height:-moz-fit-content;height:fit-content;outline:none}[_nghost-%COMP%]:focus-visible   .mrd-toggle-switch-background[_ngcontent-%COMP%]{outline:2px solid var(--bg-color);outline-offset:2px}.mrd-toggle-switch-wrapper[_ngcontent-%COMP%]{display:flex;align-items:center;gap:var(--mrd-toggle-switch-label-gap, 8px);width:-moz-fit-content;width:fit-content}.mrd-toggle-switch-wrapper.mrd-toggle-switch-label-before[_ngcontent-%COMP%]{flex-direction:row-reverse}.mrd-toggle-switch-label[_ngcontent-%COMP%]{cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none}.mrd-toggle-switch-label[_ngcontent-%COMP%]:empty{display:none}.mrd-toggle-switch-label.mrd-toggle-switch-label-disabled[_ngcontent-%COMP%]{cursor:initial;opacity:.6}.mrd-toggle-switch-container[_ngcontent-%COMP%]{display:block;width:var(--width);height:var(--height)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]{position:relative;border-radius:999px;width:100%;height:100%}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{border-radius:999px;position:absolute;top:2px;width:calc(var(--width) * .6);height:calc(var(--height) - 4px);transition:left .3s ease;overflow:hidden}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]   .mrd-toggle-switch-bild[_ngcontent-%COMP%]{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover;pointer-events:none}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-left[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:2px}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-right[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc(var(--width) - var(--width) * .6 - 2px)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc((var(--width) - var(--width) * .6) / 2)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled){background-color:var(--bg-color);cursor:pointer}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled)   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{background-color:var(--knob-color)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral, .mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus{background-color:var(--bg-neutral-color)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral   .mrd-toggle-switch-knob[_ngcontent-%COMP%], .mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{background-color:var(--knob-neutral-color)}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled)   .mrd-toggle-swtich-neutral-clickareas[_ngcontent-%COMP%]{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:not(.mrd-toggle-switch-disabled)   .mrd-toggle-swtich-neutral-clickareas[_ngcontent-%COMP%]   .mrd-toggle-switch-neutral-clickarea[_ngcontent-%COMP%]{width:50%;height:100%;pointer-events:all}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-disabled[_ngcontent-%COMP%]{background-color:var(--bg-disabled-color);cursor:initial}.mrd-toggle-switch-container[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-disabled[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{background-color:var(--knob-disabled-color)}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]{position:relative}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]{position:absolute;top:calc((var(--height) - var(--track-height)) / 2);height:var(--track-height)}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]:before{content:\"\";position:absolute;inset:calc((var(--track-height) - var(--height)) / 2) 0}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{box-sizing:border-box;top:calc((var(--track-height) - var(--height)) / 2);width:var(--height);height:var(--height);border:var(--knob-border);box-shadow:0 1px 3px #0000004d}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-left[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:0}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-right[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc(var(--width) - var(--height))}.mrd-toggle-switch-container.mrd-toggle-switch-slim[_ngcontent-%COMP%]   .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral[_ngcontent-%COMP%]   .mrd-toggle-switch-knob[_ngcontent-%COMP%]{left:calc((var(--width) - var(--height)) / 2)}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToggleSwitchComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToggleSwitchComponent, [{
         type: Component,
         args: [{ selector: 'mrd-toggle-switch', changeDetection: ChangeDetectionStrategy.OnPush, host: {
                     'role': 'switch',
@@ -11874,8 +12028,8 @@ class MrdToggleSwitchComponent extends BaseObject {
                     '[attr.tabindex]': 'istDeaktiviert ? -1 : 0',
                     '(keydown.space)': 'toggle($event)',
                     '(keydown.enter)': 'toggle($event)'
-                }, standalone: false, template: "<div class=\"mrd-toggle-switch-wrapper\" [class.mrd-toggle-switch-label-before]=\"labelPosition === 'before'\">\n    <div\n        [style.--bg-color]=\"bgColor\"\n        [style.--knob-color]=\"knobColor\"\n        [style.--bg-neutral-color]=\"bgNeutralColor\"\n        [style.--knob-neutral-color]=\"knobNeutralColor\"\n        [style.--bg-disabled-color]=\"bgDisabledColor\"\n        [style.--knob-disabled-color]=\"knobDisabledColor\"\n        [style.--width]=\"width\"\n        [style.--height]=\"height\"\n        [style.--track-height]=\"trackHeight\"\n        [style.--knob-border]=\"knobBorder\"\n        [class.mrd-toggle-switch-slim]=\"slim\"\n        class=\"mrd-toggle-switch-container\">\n        <div class=\"mrd-toggle-switch-background\" (click)=\"toggle($event)\"\n            [ngClass]=\"{'mrd-toggle-switch-disabled': istDeaktiviert,\n                    'mrd-toggle-switch-aus': binaer && state === MrdToggleSwitchState.LEFT,\n                    'mrd-toggle-switch-state-left': state === MrdToggleSwitchState.LEFT,\n                    'mrd-toggle-switch-state-neutral': state === MrdToggleSwitchState.NEUTRAL,\n                    'mrd-toggle-switch-state-right': state === MrdToggleSwitchState.RIGHT}\">\n            <div class=\"mrd-toggle-switch-knob\">\n                <img *ngIf=\"aktuellesBild as bild\" class=\"mrd-toggle-switch-bild\" [src]=\"bild\" alt=\"\">\n            </div>\n            <div class=\"mrd-toggle-swtich-neutral-clickareas\" *ngIf=\"!istDeaktiviert && state === MrdToggleSwitchState.NEUTRAL\">\n                <div class=\"mrd-toggle-switch-neutral-clickarea\" (click)=\"toggle($event,MrdToggleSwitchState.LEFT)\"></div>\n                <div class=\"mrd-toggle-switch-neutral-clickarea\" (click)=\"toggle($event,MrdToggleSwitchState.RIGHT)\"></div>\n            </div>\n        </div>\n    </div>\n    <span class=\"mrd-toggle-switch-label\" [class.mrd-toggle-switch-label-disabled]=\"istDeaktiviert\" (click)=\"toggle($event)\"><ng-content></ng-content></span>\n</div>\n", styles: [":host{width:fit-content;height:fit-content;outline:none}:host(:focus-visible) .mrd-toggle-switch-background{outline:2px solid var(--bg-color);outline-offset:2px}.mrd-toggle-switch-wrapper{display:flex;align-items:center;gap:var(--mrd-toggle-switch-label-gap, 8px);width:fit-content}.mrd-toggle-switch-wrapper.mrd-toggle-switch-label-before{flex-direction:row-reverse}.mrd-toggle-switch-label{cursor:pointer;-webkit-user-select:none;user-select:none}.mrd-toggle-switch-label:empty{display:none}.mrd-toggle-switch-label.mrd-toggle-switch-label-disabled{cursor:initial;opacity:.6}.mrd-toggle-switch-container{display:block;width:var(--width);height:var(--height)}.mrd-toggle-switch-container .mrd-toggle-switch-background{position:relative;border-radius:999px;width:100%;height:100%}.mrd-toggle-switch-container .mrd-toggle-switch-background .mrd-toggle-switch-knob{border-radius:999px;position:absolute;top:2px;width:calc(var(--width) * .6);height:calc(var(--height) - 4px);transition:left .3s ease;overflow:hidden}.mrd-toggle-switch-container .mrd-toggle-switch-background .mrd-toggle-switch-knob .mrd-toggle-switch-bild{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-state-left .mrd-toggle-switch-knob{left:2px}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-state-right .mrd-toggle-switch-knob{left:calc(var(--width) - var(--width) * .6 - 2px)}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral .mrd-toggle-switch-knob{left:calc((var(--width) - var(--width) * .6) / 2)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled){background-color:var(--bg-color);cursor:pointer}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled) .mrd-toggle-switch-knob{background-color:var(--knob-color)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral,.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus{background-color:var(--bg-neutral-color)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral .mrd-toggle-switch-knob,.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus .mrd-toggle-switch-knob{background-color:var(--knob-neutral-color)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled) .mrd-toggle-swtich-neutral-clickareas{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled) .mrd-toggle-swtich-neutral-clickareas .mrd-toggle-switch-neutral-clickarea{width:50%;height:100%;pointer-events:all}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-disabled{background-color:var(--bg-disabled-color);cursor:initial}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-disabled .mrd-toggle-switch-knob{background-color:var(--knob-disabled-color)}.mrd-toggle-switch-container.mrd-toggle-switch-slim{position:relative}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background{position:absolute;top:calc((var(--height) - var(--track-height)) / 2);height:var(--track-height)}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background:before{content:\"\";position:absolute;inset:calc((var(--track-height) - var(--height)) / 2) 0}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background .mrd-toggle-switch-knob{box-sizing:border-box;top:calc((var(--track-height) - var(--height)) / 2);width:var(--height);height:var(--height);border:var(--knob-border);box-shadow:0 1px 3px #0000004d}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background.mrd-toggle-switch-state-left .mrd-toggle-switch-knob{left:0}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background.mrd-toggle-switch-state-right .mrd-toggle-switch-knob{left:calc(var(--width) - var(--height))}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral .mrd-toggle-switch-knob{left:calc((var(--width) - var(--height)) / 2)}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { bgColor: [{
+                }, template: "<div class=\"mrd-toggle-switch-wrapper\" [class.mrd-toggle-switch-label-before]=\"labelPosition === 'before'\">\n    <div\n        [style.--bg-color]=\"bgColor\"\n        [style.--knob-color]=\"knobColor\"\n        [style.--bg-neutral-color]=\"bgNeutralColor\"\n        [style.--knob-neutral-color]=\"knobNeutralColor\"\n        [style.--bg-disabled-color]=\"bgDisabledColor\"\n        [style.--knob-disabled-color]=\"knobDisabledColor\"\n        [style.--width]=\"width\"\n        [style.--height]=\"height\"\n        [style.--track-height]=\"trackHeight\"\n        [style.--knob-border]=\"knobBorder\"\n        [class.mrd-toggle-switch-slim]=\"slim\"\n        class=\"mrd-toggle-switch-container\">\n        <div class=\"mrd-toggle-switch-background\" (click)=\"toggle($event)\"\n            [ngClass]=\"{'mrd-toggle-switch-disabled': istDeaktiviert,\n                    'mrd-toggle-switch-aus': binaer && state === MrdToggleSwitchState.LEFT,\n                    'mrd-toggle-switch-state-left': state === MrdToggleSwitchState.LEFT,\n                    'mrd-toggle-switch-state-neutral': state === MrdToggleSwitchState.NEUTRAL,\n                    'mrd-toggle-switch-state-right': state === MrdToggleSwitchState.RIGHT}\">\n            <div class=\"mrd-toggle-switch-knob\">\n                <img *ngIf=\"aktuellesBild as bild\" class=\"mrd-toggle-switch-bild\" [src]=\"bild\" alt=\"\">\n            </div>\n            <div class=\"mrd-toggle-swtich-neutral-clickareas\" *ngIf=\"!istDeaktiviert && state === MrdToggleSwitchState.NEUTRAL\">\n                <div class=\"mrd-toggle-switch-neutral-clickarea\" (click)=\"toggle($event,MrdToggleSwitchState.LEFT)\"></div>\n                <div class=\"mrd-toggle-switch-neutral-clickarea\" (click)=\"toggle($event,MrdToggleSwitchState.RIGHT)\"></div>\n            </div>\n        </div>\n    </div>\n    <span class=\"mrd-toggle-switch-label\" [class.mrd-toggle-switch-label-disabled]=\"istDeaktiviert\" (click)=\"toggle($event)\"><ng-content></ng-content></span>\n</div>\n", styles: [":host{width:-moz-fit-content;width:fit-content;height:-moz-fit-content;height:fit-content;outline:none}:host(:focus-visible) .mrd-toggle-switch-background{outline:2px solid var(--bg-color);outline-offset:2px}.mrd-toggle-switch-wrapper{display:flex;align-items:center;gap:var(--mrd-toggle-switch-label-gap, 8px);width:-moz-fit-content;width:fit-content}.mrd-toggle-switch-wrapper.mrd-toggle-switch-label-before{flex-direction:row-reverse}.mrd-toggle-switch-label{cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none}.mrd-toggle-switch-label:empty{display:none}.mrd-toggle-switch-label.mrd-toggle-switch-label-disabled{cursor:initial;opacity:.6}.mrd-toggle-switch-container{display:block;width:var(--width);height:var(--height)}.mrd-toggle-switch-container .mrd-toggle-switch-background{position:relative;border-radius:999px;width:100%;height:100%}.mrd-toggle-switch-container .mrd-toggle-switch-background .mrd-toggle-switch-knob{border-radius:999px;position:absolute;top:2px;width:calc(var(--width) * .6);height:calc(var(--height) - 4px);transition:left .3s ease;overflow:hidden}.mrd-toggle-switch-container .mrd-toggle-switch-background .mrd-toggle-switch-knob .mrd-toggle-switch-bild{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover;pointer-events:none}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-state-left .mrd-toggle-switch-knob{left:2px}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-state-right .mrd-toggle-switch-knob{left:calc(var(--width) - var(--width) * .6 - 2px)}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral .mrd-toggle-switch-knob{left:calc((var(--width) - var(--width) * .6) / 2)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled){background-color:var(--bg-color);cursor:pointer}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled) .mrd-toggle-switch-knob{background-color:var(--knob-color)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral,.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus{background-color:var(--bg-neutral-color)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-state-neutral .mrd-toggle-switch-knob,.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled).mrd-toggle-switch-aus .mrd-toggle-switch-knob{background-color:var(--knob-neutral-color)}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled) .mrd-toggle-swtich-neutral-clickareas{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.mrd-toggle-switch-container .mrd-toggle-switch-background:not(.mrd-toggle-switch-disabled) .mrd-toggle-swtich-neutral-clickareas .mrd-toggle-switch-neutral-clickarea{width:50%;height:100%;pointer-events:all}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-disabled{background-color:var(--bg-disabled-color);cursor:initial}.mrd-toggle-switch-container .mrd-toggle-switch-background.mrd-toggle-switch-disabled .mrd-toggle-switch-knob{background-color:var(--knob-disabled-color)}.mrd-toggle-switch-container.mrd-toggle-switch-slim{position:relative}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background{position:absolute;top:calc((var(--height) - var(--track-height)) / 2);height:var(--track-height)}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background:before{content:\"\";position:absolute;inset:calc((var(--track-height) - var(--height)) / 2) 0}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background .mrd-toggle-switch-knob{box-sizing:border-box;top:calc((var(--track-height) - var(--height)) / 2);width:var(--height);height:var(--height);border:var(--knob-border);box-shadow:0 1px 3px #0000004d}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background.mrd-toggle-switch-state-left .mrd-toggle-switch-knob{left:0}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background.mrd-toggle-switch-state-right .mrd-toggle-switch-knob{left:calc(var(--width) - var(--height))}.mrd-toggle-switch-container.mrd-toggle-switch-slim .mrd-toggle-switch-background.mrd-toggle-switch-state-neutral .mrd-toggle-switch-knob{left:calc((var(--width) - var(--height)) / 2)}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { bgColor: [{
             type: Input,
             args: [{ transform: colorAttribute }]
         }], bgNeutralColor: [{
@@ -11931,14 +12085,13 @@ class MrdToggleSwitchComponent extends BaseObject {
         }], checkedChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdToggleSwitchComponent, { className: "MrdToggleSwitchComponent", filePath: "lib/modules/mrd-toggle-switch/components/mrd-toggle-switch/mrd-toggle-switch.component.ts", lineNumber: 32 }); })();
 
 class MrdToggleSwitchModule {
-    /** @nocollapse */ static ɵfac = function MrdToggleSwitchModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdToggleSwitchModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdToggleSwitchModule_Factory(t) { return new (t || MrdToggleSwitchModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdToggleSwitchModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToggleSwitchModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToggleSwitchModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -12009,21 +12162,20 @@ class MrdStepComponent {
         this.cdr = cdr;
         this.tr = tr;
     }
-    /** @nocollapse */ static ɵfac = function MrdStepComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdStepComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵfac = function MrdStepComponent_Factory(t) { return new (t || MrdStepComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.TemplateRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdStepComponent, selectors: [["", "mrdStep", ""]], viewQuery: function MrdStepComponent_Query(rf, ctx) { if (rf & 1) {
             i0.ɵɵviewQuery(TemplateRef, 7);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx._implicitContent = _t.first);
-        } }, inputs: { label: [0, "mrdStep", "label"], mrdStepControl: "mrdStepControl" }, standalone: false });
+        } }, inputs: { label: ["mrdStep", "label"], mrdStepControl: "mrdStepControl" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdStepComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdStepComponent, [{
         type: Directive,
         args: [{
-                selector: '[mrdStep]',
-                standalone: false
+                selector: '[mrdStep]'
             }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: i0.TemplateRef }], { _implicitContent: [{
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: i0.TemplateRef }]; }, { _implicitContent: [{
             type: ViewChild,
             args: [TemplateRef, { static: true }]
         }], label: [{
@@ -12034,21 +12186,20 @@ class MrdStepComponent {
         }] }); })();
 
 const _c0$f = ["mrdStepHeader"];
-const _c1$8 = a0 => ({ "height": a0 });
-const _c2$2 = a0 => ({ "last-step": a0 });
-const _c3$1 = (a0, a1, a2, a3, a4, a5) => ({ "step-active": a0, "step-invalid": a1, "topLabel": a2, "bottomLabel": a3, "leftLabel": a4, "rightLabel": a5 });
-const _c4$1 = a0 => ({ "next-step-active": a0 });
+const _c1$8 = function (a0) { return { "next-step-active": a0 }; };
 function MrdStepperComponent_div_1_div_8_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "div", 10);
 } if (rf & 2) {
-    const i_r4 = i0.ɵɵnextContext().index;
-    const ctx_r2 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(1, _c4$1, ctx_r2.activeIndex > i_r4));
+    const i_r3 = i0.ɵɵnextContext().index;
+    const ctx_r5 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(1, _c1$8, ctx_r5.activeIndex > i_r3));
 } }
+const _c2$2 = function (a0) { return { "last-step": a0 }; };
+const _c3$1 = function (a0, a1, a2, a3, a4, a5) { return { "step-active": a0, "step-invalid": a1, "topLabel": a2, "bottomLabel": a3, "leftLabel": a4, "rightLabel": a5 }; };
 function MrdStepperComponent_div_1_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "div", 5)(1, "div", 6, 0);
-    i0.ɵɵlistener("click", function MrdStepperComponent_div_1_Template_div_click_1_listener() { const step_r2 = i0.ɵɵrestoreView(_r1).$implicit; const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.activateStep(step_r2.index)); });
+    const _r8 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "div", 4)(1, "div", 5, 6);
+    i0.ɵɵlistener("click", function MrdStepperComponent_div_1_Template_div_click_1_listener() { const restoredCtx = i0.ɵɵrestoreView(_r8); const step_r2 = restoredCtx.$implicit; const ctx_r7 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r7.activateStep(step_r2.index)); });
     i0.ɵɵelementStart(3, "div", 7)(4, "span");
     i0.ɵɵtext(5);
     i0.ɵɵelementEnd()();
@@ -12059,27 +12210,28 @@ function MrdStepperComponent_div_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const step_r2 = ctx.$implicit;
-    const i_r4 = ctx.index;
-    const ctx_r2 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(5, _c2$2, i_r4 === ctx_r2.steps.length - 1));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction6(7, _c3$1, step_r2.active, step_r2.touched && step_r2.mrdStepControl && !step_r2.mrdStepControl.valid, ctx_r2.labelposition === "top", ctx_r2.labelposition === "bottom", ctx_r2.labelposition === "left", ctx_r2.labelposition === "right"));
+    const i_r3 = ctx.index;
+    const ctx_r0 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(5, _c2$2, i_r3 === ctx_r0.steps.length - 1));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction6(7, _c3$1, step_r2.active, step_r2.touched && step_r2.mrdStepControl && !step_r2.mrdStepControl.valid, ctx_r0.labelposition === "top", ctx_r0.labelposition === "bottom", ctx_r0.labelposition === "left", ctx_r0.labelposition === "right"));
     i0.ɵɵadvance(4);
     i0.ɵɵtextInterpolate(step_r2.index + 1);
     i0.ɵɵadvance(2);
     i0.ɵɵtextInterpolate1(" ", step_r2.label, " ");
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", i_r4 < ctx_r2.steps.length - 1);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", i_r3 < ctx_r0.steps.length - 1);
 } }
 function MrdStepperComponent_ng_container_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵelement(1, "mrd-tab-body", 11);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const tab_r5 = ctx.$implicit;
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("content", tab_r5.content)("active", tab_r5.active)("index", tab_r5.index)("preserveContent", tab_r5.preserveContent);
+    const tab_r9 = ctx.$implicit;
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("content", tab_r9.content)("active", tab_r9.active)("index", tab_r9.index)("preserveContent", tab_r9.preserveContent);
 } }
+const _c4$1 = function (a0) { return { "height": a0 }; };
 class MrdStepperComponent extends BaseObject {
     cdr;
     router;
@@ -12202,37 +12354,38 @@ class MrdStepperComponent extends BaseObject {
         }
         this.cdr.detectChanges();
     }
-    /** @nocollapse */ static ɵfac = function MrdStepperComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdStepperComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i1$3.Router), i0.ɵɵdirectiveInject(i1$3.ActivatedRoute)); };
+    /** @nocollapse */ static ɵfac = function MrdStepperComponent_Factory(t) { return new (t || MrdStepperComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i1$3.Router), i0.ɵɵdirectiveInject(i1$3.ActivatedRoute)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdStepperComponent, selectors: [["mrd-stepper"]], contentQueries: function MrdStepperComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdStepComponent, 4);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.steps = _t);
         } }, viewQuery: function MrdStepperComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(MrdTabBodyComponent, 5)(_c0$f, 5);
+            i0.ɵɵviewQuery(MrdTabBodyComponent, 5);
+            i0.ɵɵviewQuery(_c0$f, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.stepBodys = _t);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.stepHeader = _t);
-        } }, inputs: { labelposition: "labelposition", headerHeight: "headerHeight", selectedIndex: "selectedIndex", changeStep: "changeStep", linear: [2, "linear", "linear", booleanAttribute] }, outputs: { selectedStepChanged: "selectedStepChanged", selectedStepIndexChanged: "selectedStepIndexChanged" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], decls: 4, vars: 5, consts: [["mrdStepHeader", ""], [1, "mrd-stepper-steps-container", 3, "ngStyle"], ["class", "mrd-stepper-step-container", 3, "ngClass", 4, "ngFor", "ngForOf"], [1, "mrd-stepper-content-container"], [4, "ngFor", "ngForOf"], [1, "mrd-stepper-step-container", 3, "ngClass"], [1, "mrd-stepper-step", 3, "click", "ngClass"], [1, "mrd-stepper-step-icon"], [1, "mrd-stepper-step-label"], ["class", "mrd-stepper-step-separator", 3, "ngClass", 4, "ngIf"], [1, "mrd-stepper-step-separator", 3, "ngClass"], [3, "content", "active", "index", "preserveContent"]], template: function MrdStepperComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵelementStart(0, "div", 1);
-            i0.ɵɵtemplate(1, MrdStepperComponent_div_1_Template, 9, 14, "div", 2);
+        } }, inputs: { labelposition: "labelposition", headerHeight: "headerHeight", selectedIndex: "selectedIndex", changeStep: "changeStep", linear: ["linear", "linear", booleanAttribute] }, outputs: { selectedStepChanged: "selectedStepChanged", selectedStepIndexChanged: "selectedStepIndexChanged" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], decls: 4, vars: 5, consts: [[1, "mrd-stepper-steps-container", 3, "ngStyle"], ["class", "mrd-stepper-step-container", 3, "ngClass", 4, "ngFor", "ngForOf"], [1, "mrd-stepper-content-container"], [4, "ngFor", "ngForOf"], [1, "mrd-stepper-step-container", 3, "ngClass"], [1, "mrd-stepper-step", 3, "ngClass", "click"], ["mrdStepHeader", ""], [1, "mrd-stepper-step-icon"], [1, "mrd-stepper-step-label"], ["class", "mrd-stepper-step-separator", 3, "ngClass", 4, "ngIf"], [1, "mrd-stepper-step-separator", 3, "ngClass"], [3, "content", "active", "index", "preserveContent"]], template: function MrdStepperComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵelementStart(0, "div", 0);
+            i0.ɵɵtemplate(1, MrdStepperComponent_div_1_Template, 9, 14, "div", 1);
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(2, "div", 3);
-            i0.ɵɵtemplate(3, MrdStepperComponent_ng_container_3_Template, 2, 4, "ng-container", 4);
+            i0.ɵɵelementStart(2, "div", 2);
+            i0.ɵɵtemplate(3, MrdStepperComponent_ng_container_3_Template, 2, 4, "ng-container", 3);
             i0.ɵɵelementEnd();
         } if (rf & 2) {
-            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(3, _c1$8, ctx.headerHeight + "px"));
-            i0.ɵɵadvance();
+            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(3, _c4$1, ctx.headerHeight + "px"));
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngForOf", ctx.steps);
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("ngForOf", ctx.steps);
-        } }, dependencies: [i1$1.NgClass, i1$1.NgForOf, i1$1.NgIf, i1$1.NgStyle, MrdTabBodyComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}.mrd-stepper-steps-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;flex:1 1 100%}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container.last-step[_ngcontent-%COMP%]{flex:1 0 fit-content}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container[_ngcontent-%COMP%]   .mrd-stepper-step-separator[_ngcontent-%COMP%]{border-bottom:1px solid #000;width:100%;margin-right:-16px;margin-left:-16px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container[_ngcontent-%COMP%]   .mrd-stepper-step-separator.next-step-active[_ngcontent-%COMP%]{border-color:#68b022;border-bottom-width:2px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]{display:flex;align-items:center;justify-content:center;min-width:fit-content;height:100%;padding:12px 32px;color:gray;font-weight:700;cursor:pointer}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-active[_ngcontent-%COMP%]:not(.step-invalid){color:#68b022}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-active[_ngcontent-%COMP%]:not(.step-invalid)   .mrd-stepper-step-icon[_ngcontent-%COMP%]{background-color:#68b022}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-active[_ngcontent-%COMP%]:not(.step-invalid)   .mrd-stepper-step-label[_ngcontent-%COMP%]{font-size:16px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-invalid[_ngcontent-%COMP%]{color:#be1212}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-invalid[_ngcontent-%COMP%]   .mrd-stepper-step-icon[_ngcontent-%COMP%]{background-color:#be1212}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-icon[_ngcontent-%COMP%]{border-radius:50%;background-color:gray;color:#fff;min-width:24px;max-width:24px;min-height:24px;max-height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-icon[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]{margin-bottom:1px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.topLabel[_ngcontent-%COMP%]{flex-direction:column-reverse}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.bottomLabel[_ngcontent-%COMP%]{flex-direction:column}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.leftLabel[_ngcontent-%COMP%]{flex-direction:row-reverse}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.leftLabel[_ngcontent-%COMP%]   .mrd-stepper-step-label[_ngcontent-%COMP%]{margin-right:8px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.rightLabel[_ngcontent-%COMP%]{flex-direction:row}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.rightLabel[_ngcontent-%COMP%]   .mrd-stepper-step-label[_ngcontent-%COMP%]{margin-left:8px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-label[_ngcontent-%COMP%]{transition:font-size .3s;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-label.label-fit[_ngcontent-%COMP%]{width:fit-content}.mrd-stepper-content-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, i1$1.NgForOf, i1$1.NgIf, i1$1.NgStyle, MrdTabBodyComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}.mrd-stepper-steps-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;flex:1 1 100%}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container.last-step[_ngcontent-%COMP%]{flex:1 0 fit-content}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container[_ngcontent-%COMP%]   .mrd-stepper-step-separator[_ngcontent-%COMP%]{border-bottom:1px solid #000;width:100%;margin-right:-16px;margin-left:-16px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step-container[_ngcontent-%COMP%]   .mrd-stepper-step-separator.next-step-active[_ngcontent-%COMP%]{border-color:#68b022;border-bottom-width:2px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]{display:flex;align-items:center;justify-content:center;min-width:-moz-fit-content;min-width:fit-content;height:100%;padding:12px 32px;color:gray;font-weight:700;cursor:pointer}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-active[_ngcontent-%COMP%]:not(.step-invalid){color:#68b022}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-active[_ngcontent-%COMP%]:not(.step-invalid)   .mrd-stepper-step-icon[_ngcontent-%COMP%]{background-color:#68b022}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-active[_ngcontent-%COMP%]:not(.step-invalid)   .mrd-stepper-step-label[_ngcontent-%COMP%]{font-size:16px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-invalid[_ngcontent-%COMP%]{color:#be1212}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.step-invalid[_ngcontent-%COMP%]   .mrd-stepper-step-icon[_ngcontent-%COMP%]{background-color:#be1212}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-icon[_ngcontent-%COMP%]{border-radius:50%;background-color:gray;color:#fff;min-width:24px;max-width:24px;min-height:24px;max-height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-icon[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]{margin-bottom:1px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.topLabel[_ngcontent-%COMP%]{flex-direction:column-reverse}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.bottomLabel[_ngcontent-%COMP%]{flex-direction:column}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.leftLabel[_ngcontent-%COMP%]{flex-direction:row-reverse}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.leftLabel[_ngcontent-%COMP%]   .mrd-stepper-step-label[_ngcontent-%COMP%]{margin-right:8px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.rightLabel[_ngcontent-%COMP%]{flex-direction:row}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step.rightLabel[_ngcontent-%COMP%]   .mrd-stepper-step-label[_ngcontent-%COMP%]{margin-left:8px}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-label[_ngcontent-%COMP%]{transition:font-size .3s;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-stepper-steps-container[_ngcontent-%COMP%]   .mrd-stepper-step[_ngcontent-%COMP%]   .mrd-stepper-step-label.label-fit[_ngcontent-%COMP%]{width:-moz-fit-content;width:fit-content}.mrd-stepper-content-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdStepperComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdStepperComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-stepper', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-stepper-steps-container\" [ngStyle]=\"{'height': headerHeight+'px'}\">\r\n  <div class=\"mrd-stepper-step-container\" [ngClass]=\"{'last-step': i === steps.length - 1}\" *ngFor=\"let step of steps; let i = index;\">\r\n    <div class=\"mrd-stepper-step\" #mrdStepHeader \r\n      [ngClass]=\"{'step-active': step.active, 'step-invalid': step.touched && step.mrdStepControl && !step.mrdStepControl.valid,\r\n        'topLabel': labelposition === 'top', 'bottomLabel': labelposition === 'bottom', 'leftLabel': labelposition === 'left', 'rightLabel': labelposition === 'right'}\" \r\n      (click)=\"activateStep(step.index)\">\r\n      <div class=\"mrd-stepper-step-icon\">\r\n        <span>{{step.index + 1}}</span>\r\n      </div>\r\n      <div class=\"mrd-stepper-step-label\">\r\n        {{step.label}}\r\n      </div>\r\n    </div>\r\n    <div class=\"mrd-stepper-step-separator\" [ngClass]=\"{'next-step-active': activeIndex > i}\" *ngIf=\"i < steps.length - 1\"></div>\r\n  </div>\r\n</div>\r\n<div class=\"mrd-stepper-content-container\">\r\n  <!-- <ng-content></ng-content> -->\r\n  <ng-container *ngFor=\"let tab of steps\">\r\n    <mrd-tab-body\r\n      [content]=\"tab.content\"\r\n      [active]=\"tab.active\"\r\n      [index]=\"tab.index\"\r\n      [preserveContent]=\"tab.preserveContent\"\r\n      >\r\n    </mrd-tab-body>\r\n  </ng-container>\r\n</div>", styles: [":host{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}.mrd-stepper-steps-container{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-stepper-steps-container .mrd-stepper-step-container{display:flex;flex-direction:row;align-items:center;flex:1 1 100%}.mrd-stepper-steps-container .mrd-stepper-step-container.last-step{flex:1 0 fit-content}.mrd-stepper-steps-container .mrd-stepper-step-container .mrd-stepper-step-separator{border-bottom:1px solid #000;width:100%;margin-right:-16px;margin-left:-16px}.mrd-stepper-steps-container .mrd-stepper-step-container .mrd-stepper-step-separator.next-step-active{border-color:#68b022;border-bottom-width:2px}.mrd-stepper-steps-container .mrd-stepper-step{display:flex;align-items:center;justify-content:center;min-width:fit-content;height:100%;padding:12px 32px;color:gray;font-weight:700;cursor:pointer}.mrd-stepper-steps-container .mrd-stepper-step.step-active:not(.step-invalid){color:#68b022}.mrd-stepper-steps-container .mrd-stepper-step.step-active:not(.step-invalid) .mrd-stepper-step-icon{background-color:#68b022}.mrd-stepper-steps-container .mrd-stepper-step.step-active:not(.step-invalid) .mrd-stepper-step-label{font-size:16px}.mrd-stepper-steps-container .mrd-stepper-step.step-invalid{color:#be1212}.mrd-stepper-steps-container .mrd-stepper-step.step-invalid .mrd-stepper-step-icon{background-color:#be1212}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-icon{border-radius:50%;background-color:gray;color:#fff;min-width:24px;max-width:24px;min-height:24px;max-height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-icon>span{margin-bottom:1px}.mrd-stepper-steps-container .mrd-stepper-step.topLabel{flex-direction:column-reverse}.mrd-stepper-steps-container .mrd-stepper-step.bottomLabel{flex-direction:column}.mrd-stepper-steps-container .mrd-stepper-step.leftLabel{flex-direction:row-reverse}.mrd-stepper-steps-container .mrd-stepper-step.leftLabel .mrd-stepper-step-label{margin-right:8px}.mrd-stepper-steps-container .mrd-stepper-step.rightLabel{flex-direction:row}.mrd-stepper-steps-container .mrd-stepper-step.rightLabel .mrd-stepper-step-label{margin-left:8px}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-label{transition:font-size .3s;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-label.label-fit{width:fit-content}.mrd-stepper-content-container{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: i1$3.Router }, { type: i1$3.ActivatedRoute }], { steps: [{
+        args: [{ selector: 'mrd-stepper', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-stepper-steps-container\" [ngStyle]=\"{'height': headerHeight+'px'}\">\r\n  <div class=\"mrd-stepper-step-container\" [ngClass]=\"{'last-step': i === steps.length - 1}\" *ngFor=\"let step of steps; let i = index;\">\r\n    <div class=\"mrd-stepper-step\" #mrdStepHeader \r\n      [ngClass]=\"{'step-active': step.active, 'step-invalid': step.touched && step.mrdStepControl && !step.mrdStepControl.valid,\r\n        'topLabel': labelposition === 'top', 'bottomLabel': labelposition === 'bottom', 'leftLabel': labelposition === 'left', 'rightLabel': labelposition === 'right'}\" \r\n      (click)=\"activateStep(step.index)\">\r\n      <div class=\"mrd-stepper-step-icon\">\r\n        <span>{{step.index + 1}}</span>\r\n      </div>\r\n      <div class=\"mrd-stepper-step-label\">\r\n        {{step.label}}\r\n      </div>\r\n    </div>\r\n    <div class=\"mrd-stepper-step-separator\" [ngClass]=\"{'next-step-active': activeIndex > i}\" *ngIf=\"i < steps.length - 1\"></div>\r\n  </div>\r\n</div>\r\n<div class=\"mrd-stepper-content-container\">\r\n  <!-- <ng-content></ng-content> -->\r\n  <ng-container *ngFor=\"let tab of steps\">\r\n    <mrd-tab-body\r\n      [content]=\"tab.content\"\r\n      [active]=\"tab.active\"\r\n      [index]=\"tab.index\"\r\n      [preserveContent]=\"tab.preserveContent\"\r\n    >\r\n\r\n    </mrd-tab-body>\r\n  </ng-container>\r\n</div>", styles: [":host{display:flex;flex-direction:column;width:100%;flex:1 1 100%;max-height:100%}.mrd-stepper-steps-container{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.mrd-stepper-steps-container .mrd-stepper-step-container{display:flex;flex-direction:row;align-items:center;flex:1 1 100%}.mrd-stepper-steps-container .mrd-stepper-step-container.last-step{flex:1 0 fit-content}.mrd-stepper-steps-container .mrd-stepper-step-container .mrd-stepper-step-separator{border-bottom:1px solid #000;width:100%;margin-right:-16px;margin-left:-16px}.mrd-stepper-steps-container .mrd-stepper-step-container .mrd-stepper-step-separator.next-step-active{border-color:#68b022;border-bottom-width:2px}.mrd-stepper-steps-container .mrd-stepper-step{display:flex;align-items:center;justify-content:center;min-width:-moz-fit-content;min-width:fit-content;height:100%;padding:12px 32px;color:gray;font-weight:700;cursor:pointer}.mrd-stepper-steps-container .mrd-stepper-step.step-active:not(.step-invalid){color:#68b022}.mrd-stepper-steps-container .mrd-stepper-step.step-active:not(.step-invalid) .mrd-stepper-step-icon{background-color:#68b022}.mrd-stepper-steps-container .mrd-stepper-step.step-active:not(.step-invalid) .mrd-stepper-step-label{font-size:16px}.mrd-stepper-steps-container .mrd-stepper-step.step-invalid{color:#be1212}.mrd-stepper-steps-container .mrd-stepper-step.step-invalid .mrd-stepper-step-icon{background-color:#be1212}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-icon{border-radius:50%;background-color:gray;color:#fff;min-width:24px;max-width:24px;min-height:24px;max-height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-icon>span{margin-bottom:1px}.mrd-stepper-steps-container .mrd-stepper-step.topLabel{flex-direction:column-reverse}.mrd-stepper-steps-container .mrd-stepper-step.bottomLabel{flex-direction:column}.mrd-stepper-steps-container .mrd-stepper-step.leftLabel{flex-direction:row-reverse}.mrd-stepper-steps-container .mrd-stepper-step.leftLabel .mrd-stepper-step-label{margin-right:8px}.mrd-stepper-steps-container .mrd-stepper-step.rightLabel{flex-direction:row}.mrd-stepper-steps-container .mrd-stepper-step.rightLabel .mrd-stepper-step-label{margin-left:8px}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-label{transition:font-size .3s;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-stepper-steps-container .mrd-stepper-step .mrd-stepper-step-label.label-fit{width:-moz-fit-content;width:fit-content}.mrd-stepper-content-container{display:flex;flex-direction:row;flex:1 1 100%;overflow:hidden;position:relative}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: i1$3.Router }, { type: i1$3.ActivatedRoute }]; }, { steps: [{
             type: ContentChildren,
             args: [MrdStepComponent]
         }], stepBodys: [{
@@ -12257,15 +12410,14 @@ class MrdStepperComponent extends BaseObject {
         }], selectedStepIndexChanged: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdStepperComponent, { className: "MrdStepperComponent", filePath: "lib/modules/mrd-stepper/components/mrd-stepper/mrd-stepper.component.ts", lineNumber: 15 }); })();
 
 class MrdStepperModule {
-    /** @nocollapse */ static ɵfac = function MrdStepperModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdStepperModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdStepperModule_Factory(t) { return new (t || MrdStepperModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdStepperModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdTabsModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdStepperModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdStepperModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -12413,19 +12565,19 @@ class MrdIconGroupComponent {
         }
         return result;
     }
-    /** @nocollapse */ static ɵfac = function MrdIconGroupComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdIconGroupComponent)(); };
+    /** @nocollapse */ static ɵfac = function MrdIconGroupComponent_Factory(t) { return new (t || MrdIconGroupComponent)(); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdIconGroupComponent, selectors: [["mrd-icon-group"]], hostVars: 4, hostBindings: function MrdIconGroupComponent_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("mouseenter", function MrdIconGroupComponent_mouseenter_HostBindingHandler() { return ctx.onMouseEnter(); })("mouseleave", function MrdIconGroupComponent_mouseleave_HostBindingHandler() { return ctx.onMouseLeave(); })("mousedown", function MrdIconGroupComponent_mousedown_HostBindingHandler() { return ctx.onMouseDown(); })("mouseup", function MrdIconGroupComponent_mouseup_HostBindingHandler() { return ctx.onMouseUp(); })("focus", function MrdIconGroupComponent_focus_HostBindingHandler() { return ctx.onFocus(); })("blur", function MrdIconGroupComponent_blur_HostBindingHandler() { return ctx.onBlur(); });
         } if (rf & 2) {
             i0.ɵɵstyleProp("display", "inline-flex")("pointer-events", ctx.hostElement ? "none" : "auto");
-        } }, inputs: { svgs: "svgs", state: "state", disabled: "disabled", hovered: "hovered", loading: "loading", size: "size", hostElement: "hostElement" }, decls: 1, vars: 7, consts: [[3, "innerHTML"]], template: function MrdIconGroupComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵdomElement(0, "div", 0);
+        } }, inputs: { svgs: "svgs", state: "state", disabled: "disabled", hovered: "hovered", loading: "loading", size: "size", hostElement: "hostElement" }, standalone: true, features: [i0.ɵɵStandaloneFeature], decls: 1, vars: 7, consts: [[3, "innerHTML"]], template: function MrdIconGroupComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵelement(0, "div", 0);
         } if (rf & 2) {
             i0.ɵɵstyleProp("width", ctx.size, "px")("height", ctx.size, "px")("display", "flex");
-            i0.ɵɵdomProperty("innerHTML", ctx.activeSvg, i0.ɵɵsanitizeHtml);
+            i0.ɵɵproperty("innerHTML", ctx.activeSvg, i0.ɵɵsanitizeHtml);
         } }, encapsulation: 2, changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconGroupComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdIconGroupComponent, [{
         type: Component,
         args: [{
                 selector: 'mrd-icon-group',
@@ -12477,122 +12629,123 @@ class MrdIconGroupComponent {
             type: HostListener,
             args: ['blur']
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdIconGroupComponent, { className: "MrdIconGroupComponent", filePath: "lib/common/components/mrd-icon-group/mrd-icon-group.component.ts", lineNumber: 27 }); })();
 
 const _c0$e = ["mrdButtonTextContent"];
 const _c1$7 = ["buttonTouchArea"];
-const _c2$1 = [[["", 3, "mrd-icon", "", 5, "mrd-icon"]], [["mrd-icon", 3, "icon-end", ""], ["", "mrd-icon", "", 3, "icon-end", ""]], [["mrd-icon", "icon-end", ""], ["", "mrd-icon", "", "icon-end", ""]]];
-const _c3 = [":not([mrd-icon]):not(mrd-icon)", "mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])", "mrd-icon[icon-end], [mrd-icon][icon-end]"];
-const _c4 = a0 => ({ "min-width": a0 });
-const _c5 = a0 => ({ "isCollapsed": a0 });
 function MrdSButtonComponent_span_6_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 15);
     i0.ɵɵprojection(1, 1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    const mrdButtonTextContent_r3 = i0.ɵɵreference(9);
-    i0.ɵɵclassProp("full-icon", ctx_r1.isFullIcon);
-    i0.ɵɵproperty("hideIfTruncated", ctx_r1.collapse)("hideOnTruncatedElement", mrdButtonTextContent_r3)("parentResizeElement", ctx_r1.elementRef.nativeElement);
+    const ctx_r2 = i0.ɵɵnextContext();
+    const _r4 = i0.ɵɵreference(9);
+    i0.ɵɵclassProp("full-icon", ctx_r2.isFullIcon);
+    i0.ɵɵproperty("hideIfTruncated", ctx_r2.collapse)("hideOnTruncatedElement", _r4)("parentResizeElement", ctx_r2.elementRef.nativeElement);
 } }
 function MrdSButtonComponent_span_7_mrd_icon_group_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon-group", 18);
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    const buttonContainer_r4 = i0.ɵɵreference(1);
-    i0.ɵɵproperty("svgs", ctx_r1.iconStateMap)("hostElement", buttonContainer_r4)("disabled", ctx_r1.disabled)("hovered", ctx_r1.hovered)("loading", ctx_r1.isLoading)("size", ctx_r1.iconSizeNumber);
+    const ctx_r12 = i0.ɵɵnextContext(2);
+    const _r0 = i0.ɵɵreference(1);
+    i0.ɵɵproperty("svgs", ctx_r12.iconStateMap)("hostElement", _r0)("disabled", ctx_r12.disabled)("hovered", ctx_r12.hovered)("loading", ctx_r12.isLoading)("size", ctx_r12.iconSizeNumber);
 } }
 function MrdSButtonComponent_span_7_ng_container_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0, 19);
 } if (rf & 2) {
     i0.ɵɵnextContext(2);
-    const definiertesIcon_r5 = i0.ɵɵreference(17);
-    i0.ɵɵproperty("ngTemplateOutlet", definiertesIcon_r5);
+    const _r10 = i0.ɵɵreference(17);
+    i0.ɵɵproperty("ngTemplateOutlet", _r10);
 } }
 function MrdSButtonComponent_span_7_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 15);
-    i0.ɵɵtemplate(1, MrdSButtonComponent_span_7_mrd_icon_group_1_Template, 1, 6, "mrd-icon-group", 16)(2, MrdSButtonComponent_span_7_ng_container_2_Template, 1, 1, "ng-container", 17);
+    i0.ɵɵtemplate(1, MrdSButtonComponent_span_7_mrd_icon_group_1_Template, 1, 6, "mrd-icon-group", 16);
+    i0.ɵɵtemplate(2, MrdSButtonComponent_span_7_ng_container_2_Template, 1, 1, "ng-container", 17);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    const mrdButtonTextContent_r3 = i0.ɵɵreference(9);
-    i0.ɵɵstyleProp("margin-right", !ctx_r1.isIconButton ? "6px" : "0px");
-    i0.ɵɵclassProp("full-icon", ctx_r1.isFullIcon);
-    i0.ɵɵproperty("hideIfTruncated", ctx_r1.collapse)("hideOnTruncatedElement", mrdButtonTextContent_r3)("parentResizeElement", ctx_r1.elementRef.nativeElement);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.iconStateMap);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r1.iconStateMap && ctx_r1.iconDefinition);
+    const ctx_r3 = i0.ɵɵnextContext();
+    const _r4 = i0.ɵɵreference(9);
+    i0.ɵɵstyleProp("margin-right", !ctx_r3.isIconButton ? "6px" : "0px");
+    i0.ɵɵclassProp("full-icon", ctx_r3.isFullIcon);
+    i0.ɵɵproperty("hideIfTruncated", ctx_r3.collapse)("hideOnTruncatedElement", _r4)("parentResizeElement", ctx_r3.elementRef.nativeElement);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r3.iconStateMap);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r3.iconStateMap && ctx_r3.iconDefinition);
 } }
 function MrdSButtonComponent_span_11_Template(rf, ctx) { if (rf & 1) {
-    const _r6 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "span", 10);
-    i0.ɵɵlistener("hiddenChanged", function MrdSButtonComponent_span_11_Template_span_hiddenChanged_0_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.buttonCollapsed($event)); });
+    const _r15 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "span", 8);
+    i0.ɵɵlistener("hiddenChanged", function MrdSButtonComponent_span_11_Template_span_hiddenChanged_0_listener($event) { i0.ɵɵrestoreView(_r15); const ctx_r14 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r14.buttonCollapsed($event)); });
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("hideIfTruncated", ctx_r1.collapse)("parentResizeElement", ctx_r1.elementRef.nativeElement);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", ctx_r1.defaultButtonText, " ");
+    const ctx_r5 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("hideIfTruncated", ctx_r5.collapse)("parentResizeElement", ctx_r5.elementRef.nativeElement);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", ctx_r5.defaultButtonText, " ");
 } }
 function MrdSButtonComponent_span_12_mrd_icon_group_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon-group", 18);
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    const buttonContainer_r4 = i0.ɵɵreference(1);
-    i0.ɵɵproperty("svgs", ctx_r1.iconStateMap)("hostElement", buttonContainer_r4)("disabled", ctx_r1.disabled)("hovered", ctx_r1.hovered)("loading", ctx_r1.isLoading)("size", ctx_r1.iconSizeNumber);
+    const ctx_r16 = i0.ɵɵnextContext(2);
+    const _r0 = i0.ɵɵreference(1);
+    i0.ɵɵproperty("svgs", ctx_r16.iconStateMap)("hostElement", _r0)("disabled", ctx_r16.disabled)("hovered", ctx_r16.hovered)("loading", ctx_r16.isLoading)("size", ctx_r16.iconSizeNumber);
 } }
 function MrdSButtonComponent_span_12_ng_container_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0, 19);
 } if (rf & 2) {
     i0.ɵɵnextContext(2);
-    const definiertesIcon_r5 = i0.ɵɵreference(17);
-    i0.ɵɵproperty("ngTemplateOutlet", definiertesIcon_r5);
+    const _r10 = i0.ɵɵreference(17);
+    i0.ɵɵproperty("ngTemplateOutlet", _r10);
 } }
 function MrdSButtonComponent_span_12_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 15);
-    i0.ɵɵtemplate(1, MrdSButtonComponent_span_12_mrd_icon_group_1_Template, 1, 6, "mrd-icon-group", 16)(2, MrdSButtonComponent_span_12_ng_container_2_Template, 1, 1, "ng-container", 17);
+    i0.ɵɵtemplate(1, MrdSButtonComponent_span_12_mrd_icon_group_1_Template, 1, 6, "mrd-icon-group", 16);
+    i0.ɵɵtemplate(2, MrdSButtonComponent_span_12_ng_container_2_Template, 1, 1, "ng-container", 17);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    const mrdButtonTextContent_r3 = i0.ɵɵreference(9);
-    i0.ɵɵstyleProp("margin-left", !ctx_r1.isIconButton ? "6px" : "0px");
-    i0.ɵɵclassProp("full-icon", ctx_r1.isFullIcon);
-    i0.ɵɵproperty("hideIfTruncated", ctx_r1.collapse)("hideOnTruncatedElement", mrdButtonTextContent_r3)("parentResizeElement", ctx_r1.elementRef.nativeElement);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.iconStateMap);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r1.iconStateMap && ctx_r1.iconDefinition);
+    const ctx_r6 = i0.ɵɵnextContext();
+    const _r4 = i0.ɵɵreference(9);
+    i0.ɵɵstyleProp("margin-left", !ctx_r6.isIconButton ? "6px" : "0px");
+    i0.ɵɵclassProp("full-icon", ctx_r6.isFullIcon);
+    i0.ɵɵproperty("hideIfTruncated", ctx_r6.collapse)("hideOnTruncatedElement", _r4)("parentResizeElement", ctx_r6.elementRef.nativeElement);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r6.iconStateMap);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r6.iconStateMap && ctx_r6.iconDefinition);
 } }
 function MrdSButtonComponent_span_13_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 15);
     i0.ɵɵprojection(1, 2);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    const mrdButtonTextContent_r3 = i0.ɵɵreference(9);
-    i0.ɵɵclassProp("full-icon", ctx_r1.isFullIcon);
-    i0.ɵɵproperty("hideIfTruncated", ctx_r1.collapse)("hideOnTruncatedElement", mrdButtonTextContent_r3)("parentResizeElement", ctx_r1.elementRef.nativeElement);
+    const ctx_r7 = i0.ɵɵnextContext();
+    const _r4 = i0.ɵɵreference(9);
+    i0.ɵɵclassProp("full-icon", ctx_r7.isFullIcon);
+    i0.ɵɵproperty("hideIfTruncated", ctx_r7.collapse)("hideOnTruncatedElement", _r4)("parentResizeElement", ctx_r7.elementRef.nativeElement);
 } }
 function MrdSButtonComponent_mrd_progress_bar_14_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-progress-bar", 20);
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("value", ctx_r1.loadingProgress == null ? null : ctx_r1.loadingProgress.value)("mode", ctx_r1.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r1.progressColor);
+    const ctx_r8 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("value", ctx_r8.loadingProgress == null ? null : ctx_r8.loadingProgress.value)("mode", ctx_r8.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r8.progressColor);
 } }
 function MrdSButtonComponent_mrd_progress_spinner_15_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-progress-spinner", 21);
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("value", ctx_r1.loadingProgress == null ? null : ctx_r1.loadingProgress.value)("mode", ctx_r1.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r1.progressColor);
+    const ctx_r9 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("value", ctx_r9.loadingProgress == null ? null : ctx_r9.loadingProgress.value)("mode", ctx_r9.loadingProgress ? "determinate" : "indeterminate")("color", ctx_r9.progressColor);
 } }
 function MrdSButtonComponent_ng_template_16_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon", 22);
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("icon", ctx_r1.iconDefinition.symbol)("outline", ctx_r1.iconDefinition.outer === "outline")("full", ctx_r1.iconDefinition.outer === "full")("dashed", ctx_r1.iconDefinition.outer === "dashed")("direction", ctx_r1.iconDefinition.direction)("size", ctx_r1.iconSizeNumber);
+    const ctx_r11 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("icon", ctx_r11.iconDefinition.symbol)("outline", ctx_r11.iconDefinition.outer === "outline")("full", ctx_r11.iconDefinition.outer === "full")("dashed", ctx_r11.iconDefinition.outer === "dashed")("direction", ctx_r11.iconDefinition.direction)("size", ctx_r11.iconSizeNumber);
 } }
+const _c2$1 = [[["", 3, "mrd-icon", "", 5, "mrd-icon"]], [["mrd-icon", 3, "icon-end", ""], ["", "mrd-icon", "", 3, "icon-end", ""]], [["mrd-icon", "icon-end", ""], ["", "mrd-icon", "", "icon-end", ""]]];
+const _c3 = function (a0) { return { "min-width": a0 }; };
+const _c4 = function (a0) { return { "isCollapsed": a0 }; };
+const _c5 = [":not([mrd-icon]):not(mrd-icon)", "mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])", "mrd-icon[icon-end], [mrd-icon][icon-end]"];
 /**
  * Dieses Komponente stellt den Mrd-Button zur Verfügung.
  *
@@ -12982,9 +13135,10 @@ class MrdSButtonComponent extends BasePushStrategyObject {
         event.preventDefault();
         event.stopPropagation();
     };
-    /** @nocollapse */ static ɵfac = function MrdSButtonComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSButtonComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.NgZone), i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function MrdSButtonComponent_Factory(t) { return new (t || MrdSButtonComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(i0.NgZone), i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSButtonComponent, selectors: [["mrd-s-button"]], viewQuery: function MrdSButtonComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(_c0$e, 7)(_c1$7, 7);
+            i0.ɵɵviewQuery(_c0$e, 7);
+            i0.ɵɵviewQuery(_c1$7, 7);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.mrdButtonTextContent = _t.first);
@@ -12993,51 +13147,54 @@ class MrdSButtonComponent extends BasePushStrategyObject {
             i0.ɵɵlistener("mouseenter", function MrdSButtonComponent_mouseenter_HostBindingHandler() { return ctx.onMouseEnter(); })("mouseleave", function MrdSButtonComponent_mouseleave_HostBindingHandler() { return ctx.onMouseLeave(); });
         } if (rf & 2) {
             i0.ɵɵstyleProp("min-width", !ctx.collapse ? "fit-content" : "unset")("margin", ctx.toggle ? "0 -16px" : "unset")("transition", ctx.toggle ? "transform 0.2s" : "unset");
-        } }, inputs: { theme: "theme", editButton: [2, "edit-button", "editButton", booleanAttribute], saveButton: [2, "save-button", "saveButton", booleanAttribute], cancelButton: [2, "cancel-button", "cancelButton", booleanAttribute], closeIconButton: [2, "close-icon-button", "closeIconButton", booleanAttribute], deleteButton: [2, "delete-button", "deleteButton", booleanAttribute], addButton: [2, "add-button", "addButton", booleanAttribute], toggle: [2, "toggle-button", "toggle", booleanAttribute], toggleSelected: [2, "selected", "toggleSelected", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], hovered: [2, "hovered", "hovered", booleanAttribute], loading: "loading", isLoading: [2, "isLoading", "isLoading", booleanAttribute], loadingProgress: "loadingProgress", showTooltip: [2, "tooltip", "showTooltip", booleanAttribute], tooltipText: "tooltipText", tooltipIfTruncated: [2, "tooltipIfTruncated", "tooltipIfTruncated", booleanAttribute], tooltipIfCollapsed: [2, "tooltipIfCollapsed", "tooltipIfCollapsed", booleanAttribute], size: "size", value: "value", iconStateMap: "iconStateMap", iconEnd: [2, "iconEnd", "iconEnd", booleanAttribute] }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c3, decls: 18, vars: 66, consts: [["buttonContainer", ""], ["buttonTouchArea", ""], ["mrdButtonTextContent", ""], ["definiertesIcon", ""], [1, "mrd-button-container", 3, "ngStyle", "mrdToolTip", "showOnTruncatedElement", "showToolTip"], [1, "mrd-button-background"], [1, "mrd-button-touch-area", 3, "mouseenter", "mouseleave", "mousedown", "mouseup"], [1, "mrd-button-content", 3, "ngClass"], ["class", "mrd-button-icon-content", "displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 3, "full-icon", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement", 4, "ngIf"], ["class", "mrd-button-icon-content", "displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 3, "margin-right", "full-icon", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement", 4, "ngIf"], [1, "mrd-button-text-content", 3, "hiddenChanged", "hideIfTruncated", "parentResizeElement"], ["class", "mrd-button-text-content", 3, "hideIfTruncated", "parentResizeElement", "hiddenChanged", 4, "ngIf"], ["class", "mrd-button-icon-content", "displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 3, "margin-left", "full-icon", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement", 4, "ngIf"], ["class", "mrd-button-progress-bar", 3, "value", "mode", "color", 4, "ngIf"], ["class", "mrd-button-progress-spinner", 3, "value", "mode", "color", 4, "ngIf"], ["displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 1, "mrd-button-icon-content", 3, "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement"], [3, "svgs", "hostElement", "disabled", "hovered", "loading", "size", 4, "ngIf"], [3, "ngTemplateOutlet", 4, "ngIf"], [3, "svgs", "hostElement", "disabled", "hovered", "loading", "size"], [3, "ngTemplateOutlet"], [1, "mrd-button-progress-bar", 3, "value", "mode", "color"], [1, "mrd-button-progress-spinner", 3, "value", "mode", "color"], [3, "icon", "outline", "full", "dashed", "direction", "size"]], template: function MrdSButtonComponent_Template(rf, ctx) { if (rf & 1) {
-            const _r1 = i0.ɵɵgetCurrentView();
+        } }, inputs: { theme: "theme", editButton: ["edit-button", "editButton", booleanAttribute], saveButton: ["save-button", "saveButton", booleanAttribute], cancelButton: ["cancel-button", "cancelButton", booleanAttribute], closeIconButton: ["close-icon-button", "closeIconButton", booleanAttribute], deleteButton: ["delete-button", "deleteButton", booleanAttribute], addButton: ["add-button", "addButton", booleanAttribute], toggle: ["toggle-button", "toggle", booleanAttribute], toggleSelected: ["selected", "toggleSelected", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], hovered: ["hovered", "hovered", booleanAttribute], loading: "loading", isLoading: ["isLoading", "isLoading", booleanAttribute], loadingProgress: "loadingProgress", showTooltip: ["tooltip", "showTooltip", booleanAttribute], tooltipText: "tooltipText", tooltipIfTruncated: ["tooltipIfTruncated", "tooltipIfTruncated", booleanAttribute], tooltipIfCollapsed: ["tooltipIfCollapsed", "tooltipIfCollapsed", booleanAttribute], size: "size", value: "value", iconStateMap: "iconStateMap", iconEnd: ["iconEnd", "iconEnd", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c5, decls: 18, vars: 66, consts: [[1, "mrd-button-container", 3, "ngStyle", "mrdToolTip", "showOnTruncatedElement", "showToolTip"], ["buttonContainer", ""], [1, "mrd-button-background"], [1, "mrd-button-touch-area", 3, "mouseenter", "mouseleave", "mousedown", "mouseup"], ["buttonTouchArea", ""], [1, "mrd-button-content", 3, "ngClass"], ["class", "mrd-button-icon-content", "displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 3, "full-icon", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement", 4, "ngIf"], ["class", "mrd-button-icon-content", "displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 3, "margin-right", "full-icon", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement", 4, "ngIf"], [1, "mrd-button-text-content", 3, "hideIfTruncated", "parentResizeElement", "hiddenChanged"], ["mrdButtonTextContent", ""], ["class", "mrd-button-text-content", 3, "hideIfTruncated", "parentResizeElement", "hiddenChanged", 4, "ngIf"], ["class", "mrd-button-icon-content", "displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 3, "margin-left", "full-icon", "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement", 4, "ngIf"], ["class", "mrd-button-progress-bar", 3, "value", "mode", "color", 4, "ngIf"], ["class", "mrd-button-progress-spinner", 3, "value", "mode", "color", 4, "ngIf"], ["definiertesIcon", ""], ["displayState", "flex", "requiredHideAttribute", "icon-collapse", "checkChildrenForAttribute", "", 1, "mrd-button-icon-content", 3, "hideIfTruncated", "hideOnTruncatedElement", "parentResizeElement"], [3, "svgs", "hostElement", "disabled", "hovered", "loading", "size", 4, "ngIf"], [3, "ngTemplateOutlet", 4, "ngIf"], [3, "svgs", "hostElement", "disabled", "hovered", "loading", "size"], [3, "ngTemplateOutlet"], [1, "mrd-button-progress-bar", 3, "value", "mode", "color"], [1, "mrd-button-progress-spinner", 3, "value", "mode", "color"], [3, "icon", "outline", "full", "dashed", "direction", "size"]], template: function MrdSButtonComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c2$1);
-            i0.ɵɵelementStart(0, "button", 4, 0);
-            i0.ɵɵelement(2, "div", 5);
-            i0.ɵɵelementStart(3, "div", 6, 1);
-            i0.ɵɵlistener("mouseenter", function MrdSButtonComponent_Template_div_mouseenter_3_listener() { return ctx.isTouchHovered = true; })("mouseleave", function MrdSButtonComponent_Template_div_mouseleave_3_listener() { i0.ɵɵrestoreView(_r1); ctx.isTouchHovered = false; return i0.ɵɵresetView(ctx.isTouchActive = false); })("mousedown", function MrdSButtonComponent_Template_div_mousedown_3_listener() { return ctx.isTouchActive = true; })("mouseup", function MrdSButtonComponent_Template_div_mouseup_3_listener() { return ctx.isTouchActive = false; });
+            i0.ɵɵelementStart(0, "button", 0, 1);
+            i0.ɵɵelement(2, "div", 2);
+            i0.ɵɵelementStart(3, "div", 3, 4);
+            i0.ɵɵlistener("mouseenter", function MrdSButtonComponent_Template_div_mouseenter_3_listener() { return ctx.isTouchHovered = true; })("mouseleave", function MrdSButtonComponent_Template_div_mouseleave_3_listener() { ctx.isTouchHovered = false; return ctx.isTouchActive = false; })("mousedown", function MrdSButtonComponent_Template_div_mousedown_3_listener() { return ctx.isTouchActive = true; })("mouseup", function MrdSButtonComponent_Template_div_mouseup_3_listener() { return ctx.isTouchActive = false; });
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(5, "span", 7);
-            i0.ɵɵtemplate(6, MrdSButtonComponent_span_6_Template, 2, 5, "span", 8)(7, MrdSButtonComponent_span_7_Template, 3, 9, "span", 9);
-            i0.ɵɵelementStart(8, "span", 10, 2);
+            i0.ɵɵelementStart(5, "span", 5);
+            i0.ɵɵtemplate(6, MrdSButtonComponent_span_6_Template, 2, 5, "span", 6);
+            i0.ɵɵtemplate(7, MrdSButtonComponent_span_7_Template, 3, 9, "span", 7);
+            i0.ɵɵelementStart(8, "span", 8, 9);
             i0.ɵɵlistener("hiddenChanged", function MrdSButtonComponent_Template_span_hiddenChanged_8_listener($event) { return ctx.buttonCollapsed($event); });
             i0.ɵɵprojection(10);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(11, MrdSButtonComponent_span_11_Template, 2, 3, "span", 11)(12, MrdSButtonComponent_span_12_Template, 3, 9, "span", 12)(13, MrdSButtonComponent_span_13_Template, 2, 5, "span", 8);
+            i0.ɵɵtemplate(11, MrdSButtonComponent_span_11_Template, 2, 3, "span", 10);
+            i0.ɵɵtemplate(12, MrdSButtonComponent_span_12_Template, 3, 9, "span", 11);
+            i0.ɵɵtemplate(13, MrdSButtonComponent_span_13_Template, 2, 5, "span", 6);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(14, MrdSButtonComponent_mrd_progress_bar_14_Template, 1, 3, "mrd-progress-bar", 13)(15, MrdSButtonComponent_mrd_progress_spinner_15_Template, 1, 3, "mrd-progress-spinner", 14);
+            i0.ɵɵtemplate(14, MrdSButtonComponent_mrd_progress_bar_14_Template, 1, 3, "mrd-progress-bar", 12);
+            i0.ɵɵtemplate(15, MrdSButtonComponent_mrd_progress_spinner_15_Template, 1, 3, "mrd-progress-spinner", 13);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(16, MrdSButtonComponent_ng_template_16_Template, 1, 6, "ng-template", null, 3, i0.ɵɵtemplateRefExtractor);
+            i0.ɵɵtemplate(16, MrdSButtonComponent_ng_template_16_Template, 1, 6, "ng-template", null, 14, i0.ɵɵtemplateRefExtractor);
         } if (rf & 2) {
-            const mrdButtonTextContent_r3 = i0.ɵɵreference(9);
+            const _r4 = i0.ɵɵreference(9);
             i0.ɵɵstyleProp("--text-color", ctx.textColor)("--hover-text-color", ctx.hoverTextColor)("--disabled-text-color", ctx.disabledTextColor)("--active-text-color", ctx.activeTextColor)("--bg-color", ctx.bgColor)("--hover-bg-color", ctx.hoverBgColor)("--disabled-bg-color", ctx.disabledBgColor)("--active-bg-color", ctx.activeBgColor)("--border", ctx.border)("--hover-border", ctx.hoverBorder)("--disabled-border", ctx.disabledBorder)("--active-border", ctx.activeBorder)("--border-radius", ctx.borderRadius)("--min-height", ctx.minHeight)("--font-size", ctx.fontSize)("--font-family", ctx.fontFamily)("--font-weight", ctx.fontWeight)("--padding", ctx.padding)("--unselected-color", ctx.toggleUnselectedColor);
             i0.ɵɵclassProp("hovered", ctx.hovered)("touch-hovered", ctx.isTouchHovered)("touch-active", ctx.isTouchActive)("disabled", ctx.disabled)("mrd-icon-button", ctx.isIconButton);
-            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(62, _c4, !ctx.collapse ? "fit-content" : "unset"))("mrdToolTip", ctx.tooltipText)("showOnTruncatedElement", ctx.tooltipIfTruncated ? mrdButtonTextContent_r3 : undefined)("showToolTip", ctx.showTooltip || ctx.tooltipIfCollapsed && ctx.isCollapsed);
+            i0.ɵɵproperty("ngStyle", i0.ɵɵpureFunction1(62, _c3, !ctx.collapse ? "fit-content" : "unset"))("mrdToolTip", ctx.tooltipText)("showOnTruncatedElement", ctx.tooltipIfTruncated ? _r4 : undefined)("showToolTip", ctx.showTooltip || ctx.tooltipIfCollapsed && ctx.isCollapsed);
             i0.ɵɵadvance(5);
-            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(64, _c5, ctx.isCollapsed));
-            i0.ɵɵadvance();
+            i0.ɵɵproperty("ngClass", i0.ɵɵpureFunction1(64, _c4, ctx.isCollapsed));
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.isSpecificButton && !ctx.iconStateMap);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", (ctx.iconStateMap || ctx.iconDefinition) && !ctx.iconEnd);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("hideIfTruncated", ctx.collapse)("parentResizeElement", ctx.elementRef.nativeElement);
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", !ctx.isIconButton && !(ctx.buttonText == null ? null : ctx.buttonText.length));
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", (ctx.iconStateMap || ctx.iconDefinition) && ctx.iconEnd);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.isSpecificButton && !ctx.iconStateMap);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.isIconButton && (ctx.isLoading || (ctx.loading == null ? null : ctx.loading.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) === 0));
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.isIconButton && (ctx.isLoading || (ctx.loading == null ? null : ctx.loading.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) || (ctx.loadingProgress == null ? null : ctx.loadingProgress.value) === 0));
-        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, i1$1.NgTemplateOutlet, i1$1.NgStyle, ToolTipRendererDirective, HideIfTruncatedDirective, MrdProgressBarComponent, MrdProgressSpinnerComponent, MrdIconGroupComponent, MrdIconComponent], styles: ["[_nghost-%COMP%]{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}.active[_nghost-%COMP%]{z-index:10}.mrd-button-container[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:var(--padding);font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-icon-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:20px}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     mrd-icon{margin:0 2px}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{padding:0 16px}.mrd-button-container.disabled[_ngcontent-%COMP%]{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{border:var(--disabled-border);background-color:var(--disabled-bg-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.hovered[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.touch-hovered[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]{border:var(--hover-border);background-color:var(--hover-bg-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled), .mrd-button-container.hovered[_ngcontent-%COMP%]:not(.disabled), .mrd-button-container.touch-hovered[_ngcontent-%COMP%]:not(.disabled){color:var(--hover-text-color)}.mrd-button-container[_ngcontent-%COMP%]:active:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.touch-active[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]{border:var(--active-border, var(--hover-border));background-color:var(--active-bg-color, var(--hover-bg-color))}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{position:absolute;inset:0;border:var(--border);border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-touch-area[_ngcontent-%COMP%]{position:absolute;inset:-8px}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{min-height:unset}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     mrd-icon{margin:0!important}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected[_ngcontent-%COMP%]{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:hover{z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{transition:background-color .2s}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:not(.mrd-toggle-selected)   .mrd-button-background[_ngcontent-%COMP%]{background-color:var(--unselected-color)}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon{margin-right:4px;margin-top:2px}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon][icon-end], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon]:not(.mrd-icon-sized), .mrd-button-container[_ngcontent-%COMP%]     mrd-icon:not(.mrd-icon-sized){font-size:1.5em;min-width:1em}.mrd-button-progress-bar[_ngcontent-%COMP%]{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner[_ngcontent-%COMP%]{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgClass, i1$1.NgIf, i1$1.NgTemplateOutlet, i1$1.NgStyle, ToolTipRendererDirective, HideIfTruncatedDirective, MrdProgressBarComponent, MrdProgressSpinnerComponent, MrdIconGroupComponent, MrdIconComponent], styles: ["[_nghost-%COMP%]{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}.active[_nghost-%COMP%]{z-index:10}.mrd-button-container[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:var(--padding);font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-icon-content[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:20px}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]     mrd-icon{margin:0 2px}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-content.isCollapsed[_ngcontent-%COMP%]   .mrd-button-text-content[_ngcontent-%COMP%]{padding:0 16px}.mrd-button-container.disabled[_ngcontent-%COMP%]{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{border:var(--disabled-border);background-color:var(--disabled-bg-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled), .mrd-button-container.hovered[_ngcontent-%COMP%]:not(.disabled), .mrd-button-container.touch-hovered[_ngcontent-%COMP%]:not(.disabled){color:var(--hover-text-color)}.mrd-button-container[_ngcontent-%COMP%]:hover:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.hovered[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.touch-hovered[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]{border:var(--hover-border);background-color:var(--hover-bg-color)}.mrd-button-container[_ngcontent-%COMP%]:active:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%], .mrd-button-container.touch-active[_ngcontent-%COMP%]:not(.disabled)   .mrd-button-background[_ngcontent-%COMP%]{border:var(--active-border, var(--hover-border));background-color:var(--active-bg-color, var(--hover-bg-color))}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{position:absolute;inset:0;border:var(--border);border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container[_ngcontent-%COMP%]   .mrd-button-touch-area[_ngcontent-%COMP%]{position:absolute;inset:-8px}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{min-height:unset}.mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container.mrd-icon-button[_ngcontent-%COMP%]     mrd-icon{margin:0!important}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected[_ngcontent-%COMP%]{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:hover{z-index:5}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]   .mrd-button-background[_ngcontent-%COMP%]{transition:background-color .2s}.mrd-button-container.mrd-toggle-button[_ngcontent-%COMP%]:not(.mrd-toggle-selected)   .mrd-button-background[_ngcontent-%COMP%]{background-color:var(--unselected-color)}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon{margin-right:4px;margin-top:2px}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon][icon-end], .mrd-button-container[_ngcontent-%COMP%]     mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-container[_ngcontent-%COMP%]     [mrd-icon]:not(.mrd-icon-sized), .mrd-button-container[_ngcontent-%COMP%]     mrd-icon:not(.mrd-icon-sized){font-size:1.5em;min-width:1em}.mrd-button-progress-bar[_ngcontent-%COMP%]{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner[_ngcontent-%COMP%]{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSButtonComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSButtonComponent, [{
         type: Component,
         args: [{ selector: 'mrd-s-button', host: {
                     '[style.min-width]': '!collapse ? "fit-content" : "unset"',
@@ -13046,8 +13203,8 @@ class MrdSButtonComponent extends BasePushStrategyObject {
                     // Die Klasse active setzt updateStyle(), weil eine Toggle-Gruppe toggleSelected erst nach dem Check der Eltern setzt
                     '(mouseenter)': 'onMouseEnter()',
                     '(mouseleave)': 'onMouseLeave()'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<!-- Der eigentlich HTML-Button -->\r\n<button class=\"mrd-button-container\"\r\n  #buttonContainer\r\n  [style.--text-color]=\"textColor\"\r\n  [style.--hover-text-color]=\"hoverTextColor\"\r\n  [style.--disabled-text-color]=\"disabledTextColor\"\r\n  [style.--active-text-color]=\"activeTextColor\"\r\n  [style.--bg-color]=\"bgColor\"\r\n  [style.--hover-bg-color]=\"hoverBgColor\"\r\n  [style.--disabled-bg-color]=\"disabledBgColor\"\r\n  [style.--active-bg-color]=\"activeBgColor\"\r\n  [style.--border]=\"border\"\r\n  [style.--hover-border]=\"hoverBorder\"\r\n  [style.--disabled-border]=\"disabledBorder\"\r\n  [style.--active-border]=\"activeBorder\"\r\n\r\n  [style.--border-radius]=\"borderRadius\"\r\n  [style.--min-height]=\"minHeight\"\r\n  [style.--font-size]=\"fontSize\"\r\n  [style.--font-family]=\"fontFamily\"\r\n  [style.--font-weight]=\"fontWeight\"\r\n  [style.--padding]=\"padding\"\r\n  [style.--unselected-color]=\"toggleUnselectedColor\"\r\n\r\n  [ngStyle]=\"{'min-width': !collapse ? 'fit-content' : 'unset'}\"\r\n  [class.hovered]=\"hovered\"\r\n  [class.touch-hovered]=\"isTouchHovered\"\r\n  [class.touch-active]=\"isTouchActive\"\r\n  [class.disabled]=\"disabled\"\r\n  [class.mrd-icon-button]=\"isIconButton\"\r\n  [mrdToolTip]=\"tooltipText\" [showOnTruncatedElement]=\"tooltipIfTruncated ? mrdButtonTextContent : undefined\" [showToolTip]=\"showTooltip || (tooltipIfCollapsed && isCollapsed)\">\r\n  <div class=\"mrd-button-background\"></div>\r\n  <div class=\"mrd-button-touch-area\" #buttonTouchArea\r\n    (mouseenter)=\"isTouchHovered = true\"\r\n    (mouseleave)=\"isTouchHovered = false; isTouchActive = false\"\r\n    (mousedown)=\"isTouchActive = true\"\r\n    (mouseup)=\"isTouchActive = false\"></div>\r\n  <!-- Der Content des Buttons -->\r\n  <span class=\"mrd-button-content\" [ngClass]=\"{'isCollapsed': isCollapsed}\">\r\n    <!-- Linker Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"!isSpecificButton && !iconStateMap\"\r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])\"></ng-content>\r\n    </span>\r\n\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"(iconStateMap || iconDefinition) && !iconEnd\"\r\n          [style.margin-right]=\"!isIconButton ? '6px' : '0px'\"\r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n        <mrd-icon-group *ngIf=\"iconStateMap\" [svgs]=\"iconStateMap\" [hostElement]=\"buttonContainer\" [disabled]=\"disabled\" [hovered]=\"hovered\" [loading]=\"isLoading\" [size]=\"iconSizeNumber\"></mrd-icon-group>\r\n        <ng-container *ngIf=\"!iconStateMap && iconDefinition\" [ngTemplateOutlet]=\"definiertesIcon\"></ng-container>\r\n    </span>\r\n    \r\n    <!-- Der Text des Buttons -->\r\n    <span class=\"mrd-button-text-content\" \r\n          (hiddenChanged)=\"buttonCollapsed($event)\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          #mrdButtonTextContent \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\":not([mrd-icon]):not(mrd-icon)\"></ng-content>\r\n    </span>\r\n    <span class=\"mrd-button-text-content\" *ngIf=\"!isIconButton && !buttonText?.length\"\r\n      (hiddenChanged)=\"buttonCollapsed($event)\" \r\n      [hideIfTruncated]=\"collapse\" \r\n      [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n        {{defaultButtonText}}\r\n      </span>\r\n\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"(iconStateMap || iconDefinition) && iconEnd\"\r\n          [style.margin-left]=\"!isIconButton ? '6px' : '0px'\"\r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n        <mrd-icon-group *ngIf=\"iconStateMap\" [svgs]=\"iconStateMap\" [hostElement]=\"buttonContainer\" [disabled]=\"disabled\" [hovered]=\"hovered\" [loading]=\"isLoading\" [size]=\"iconSizeNumber\"></mrd-icon-group>\r\n        <ng-container *ngIf=\"!iconStateMap && iconDefinition\" [ngTemplateOutlet]=\"definiertesIcon\"></ng-container>\r\n    </span>\r\n\r\n\r\n   \r\n    <!-- Rechter Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"!isSpecificButton && !iconStateMap\" \r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon[icon-end], [mrd-icon][icon-end]\"></ng-content>\r\n    </span>\r\n  </span>\r\n\r\n  <!-- Die Progress-Bar eines Buttons (nicht f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-bar class=\"mrd-button-progress-bar\"\r\n    *ngIf=\"!isIconButton && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-bar>\r\n  <!-- Der Progress-Spinner eines Buttons (nur f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-spinner class=\"mrd-button-progress-spinner\"\r\n    *ngIf=\"isIconButton && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-spinner>\r\n</button>\r\n\r\n<ng-template #definiertesIcon>\r\n  <mrd-icon [icon]=\"iconDefinition.symbol\"\r\n    [outline]=\"iconDefinition.outer === 'outline'\"\r\n    [full]=\"iconDefinition.outer === 'full'\"\r\n    [dashed]=\"iconDefinition.outer === 'dashed'\"\r\n    [direction]=\"iconDefinition.direction\"\r\n    [size]=\"iconSizeNumber\"></mrd-icon>\r\n</ng-template>\r\n", styles: [":host{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}:host.active{z-index:10}.mrd-button-container{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:var(--padding);font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container .mrd-button-content{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container .mrd-button-content .mrd-button-icon-content{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container .mrd-button-content .mrd-button-text-content{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:20px}.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep [mrd-icon],.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep mrd-icon{margin:0 2px}.mrd-button-container .mrd-button-content.isCollapsed .mrd-button-text-content{padding:0 16px}.mrd-button-container.disabled{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled .mrd-button-background{border:var(--disabled-border);background-color:var(--disabled-bg-color)}.mrd-button-container:hover:not(.disabled) .mrd-button-background,.mrd-button-container.hovered:not(.disabled) .mrd-button-background,.mrd-button-container.touch-hovered:not(.disabled) .mrd-button-background{border:var(--hover-border);background-color:var(--hover-bg-color)}.mrd-button-container:hover:not(.disabled),.mrd-button-container.hovered:not(.disabled),.mrd-button-container.touch-hovered:not(.disabled){color:var(--hover-text-color)}.mrd-button-container:active:not(.disabled) .mrd-button-background,.mrd-button-container.touch-active:not(.disabled) .mrd-button-background{border:var(--active-border, var(--hover-border));background-color:var(--active-bg-color, var(--hover-bg-color))}.mrd-button-container .mrd-button-background{position:absolute;inset:0;border:var(--border);border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container .mrd-button-touch-area{position:absolute;inset:-8px}.mrd-button-container.mrd-icon-button,.mrd-button-container.mrd-icon-button .mrd-button-background{min-height:unset}.mrd-button-container.mrd-icon-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-icon-button ::ng-deep mrd-icon{margin:0!important}.mrd-button-container.mrd-toggle-button{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button:hover{z-index:5}.mrd-button-container.mrd-toggle-button .mrd-button-background{transition:background-color .2s}.mrd-button-container.mrd-toggle-button:not(.mrd-toggle-selected) .mrd-button-background{background-color:var(--unselected-color)}.mrd-button-container ::ng-deep [mrd-icon],.mrd-button-container ::ng-deep mrd-icon{margin-right:4px;margin-top:2px}.mrd-button-container ::ng-deep [mrd-icon][icon-end],.mrd-button-container ::ng-deep mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-container ::ng-deep [mrd-icon]:not(.mrd-icon-sized),.mrd-button-container ::ng-deep mrd-icon:not(.mrd-icon-sized){font-size:1.5em;min-width:1em}.mrd-button-progress-bar{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: i0.NgZone }, { type: i0.ElementRef }], { mrdButtonTextContent: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<!-- Der eigentlich HTML-Button -->\r\n<button class=\"mrd-button-container\"\r\n  #buttonContainer\r\n  [style.--text-color]=\"textColor\"\r\n  [style.--hover-text-color]=\"hoverTextColor\"\r\n  [style.--disabled-text-color]=\"disabledTextColor\"\r\n  [style.--active-text-color]=\"activeTextColor\"\r\n  [style.--bg-color]=\"bgColor\"\r\n  [style.--hover-bg-color]=\"hoverBgColor\"\r\n  [style.--disabled-bg-color]=\"disabledBgColor\"\r\n  [style.--active-bg-color]=\"activeBgColor\"\r\n  [style.--border]=\"border\"\r\n  [style.--hover-border]=\"hoverBorder\"\r\n  [style.--disabled-border]=\"disabledBorder\"\r\n  [style.--active-border]=\"activeBorder\"\r\n\r\n  [style.--border-radius]=\"borderRadius\"\r\n  [style.--min-height]=\"minHeight\"\r\n  [style.--font-size]=\"fontSize\"\r\n  [style.--font-family]=\"fontFamily\"\r\n  [style.--font-weight]=\"fontWeight\"\r\n  [style.--padding]=\"padding\"\r\n  [style.--unselected-color]=\"toggleUnselectedColor\"\r\n\r\n  [ngStyle]=\"{'min-width': !collapse ? 'fit-content' : 'unset'}\"\r\n  [class.hovered]=\"hovered\"\r\n  [class.touch-hovered]=\"isTouchHovered\"\r\n  [class.touch-active]=\"isTouchActive\"\r\n  [class.disabled]=\"disabled\"\r\n  [class.mrd-icon-button]=\"isIconButton\"\r\n  [mrdToolTip]=\"tooltipText\" [showOnTruncatedElement]=\"tooltipIfTruncated ? mrdButtonTextContent : undefined\" [showToolTip]=\"showTooltip || (tooltipIfCollapsed && isCollapsed)\">\r\n  <div class=\"mrd-button-background\"></div>\r\n  <div class=\"mrd-button-touch-area\" #buttonTouchArea\r\n    (mouseenter)=\"isTouchHovered = true\"\r\n    (mouseleave)=\"isTouchHovered = false; isTouchActive = false\"\r\n    (mousedown)=\"isTouchActive = true\"\r\n    (mouseup)=\"isTouchActive = false\"></div>\r\n  <!-- Der Content des Buttons -->\r\n  <span class=\"mrd-button-content\" [ngClass]=\"{'isCollapsed': isCollapsed}\">\r\n    <!-- Linker Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"!isSpecificButton && !iconStateMap\"\r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon:not([icon-end]), [mrd-icon]:not([icon-end])\"></ng-content>\r\n    </span>\r\n\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"(iconStateMap || iconDefinition) && !iconEnd\"\r\n          [style.margin-right]=\"!isIconButton ? '6px' : '0px'\"\r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n        <mrd-icon-group *ngIf=\"iconStateMap\" [svgs]=\"iconStateMap\" [hostElement]=\"buttonContainer\" [disabled]=\"disabled\" [hovered]=\"hovered\" [loading]=\"isLoading\" [size]=\"iconSizeNumber\"></mrd-icon-group>\r\n        <ng-container *ngIf=\"!iconStateMap && iconDefinition\" [ngTemplateOutlet]=\"definiertesIcon\"></ng-container>\r\n    </span>\r\n    \r\n    <!-- Der Text des Buttons -->\r\n    <span class=\"mrd-button-text-content\" \r\n          (hiddenChanged)=\"buttonCollapsed($event)\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          #mrdButtonTextContent \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\":not([mrd-icon]):not(mrd-icon)\"></ng-content>\r\n    </span>\r\n    <span class=\"mrd-button-text-content\" *ngIf=\"!isIconButton && !buttonText?.length\"\r\n      (hiddenChanged)=\"buttonCollapsed($event)\" \r\n      [hideIfTruncated]=\"collapse\" \r\n      [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n        {{defaultButtonText}}\r\n      </span>\r\n\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"(iconStateMap || iconDefinition) && iconEnd\"\r\n          [style.margin-left]=\"!isIconButton ? '6px' : '0px'\"\r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n        <mrd-icon-group *ngIf=\"iconStateMap\" [svgs]=\"iconStateMap\" [hostElement]=\"buttonContainer\" [disabled]=\"disabled\" [hovered]=\"hovered\" [loading]=\"isLoading\" [size]=\"iconSizeNumber\"></mrd-icon-group>\r\n        <ng-container *ngIf=\"!iconStateMap && iconDefinition\" [ngTemplateOutlet]=\"definiertesIcon\"></ng-container>\r\n    </span>\r\n\r\n\r\n   \r\n    <!-- Rechter Icon-Container -->\r\n    <span class=\"mrd-button-icon-content\" *ngIf=\"!isSpecificButton && !iconStateMap\" \r\n          [class.full-icon]=\"isFullIcon\" \r\n          [hideIfTruncated]=\"collapse\" \r\n          displayState=\"flex\" \r\n          requiredHideAttribute=\"icon-collapse\"\r\n          checkChildrenForAttribute \r\n          [hideOnTruncatedElement]=\"mrdButtonTextContent\" \r\n          [parentResizeElement]=\"this.elementRef.nativeElement\">\r\n      <ng-content select=\"mrd-icon[icon-end], [mrd-icon][icon-end]\"></ng-content>\r\n    </span>\r\n  </span>\r\n\r\n  <!-- Die Progress-Bar eines Buttons (nicht f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-bar class=\"mrd-button-progress-bar\"\r\n    *ngIf=\"!isIconButton && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-bar>\r\n  <!-- Der Progress-Spinner eines Buttons (nur f\u00FCr Icon-, Fab- und Mini-Fab-Buttons) -->\r\n  <mrd-progress-spinner class=\"mrd-button-progress-spinner\"\r\n    *ngIf=\"isIconButton && (isLoading || loading?.value || loadingProgress?.value || loadingProgress?.value === 0)\"\r\n    [value]=\"loadingProgress?.value\" [mode]=\"loadingProgress ? 'determinate' : 'indeterminate'\" [color]=\"progressColor\"></mrd-progress-spinner>\r\n</button>\r\n\r\n<ng-template #definiertesIcon>\r\n  <mrd-icon [icon]=\"iconDefinition.symbol\"\r\n    [outline]=\"iconDefinition.outer === 'outline'\"\r\n    [full]=\"iconDefinition.outer === 'full'\"\r\n    [dashed]=\"iconDefinition.outer === 'dashed'\"\r\n    [direction]=\"iconDefinition.direction\"\r\n    [size]=\"iconSizeNumber\"></mrd-icon>\r\n</ng-template>\r\n", styles: [":host{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;max-width:100%}:host.active{z-index:10}.mrd-button-container{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:var(--min-height);height:inherit;max-width:100%;width:100%;padding:var(--padding);font-size:var(--font-size);font-family:var(--font-family);font-weight:var(--font-weight);letter-spacing:.1px;border-radius:var(--border-radius);color:var(--text-color)}.mrd-button-container .mrd-button-content{display:flex;flex-direction:row;align-items:center;justify-content:center;flex:1;z-index:1;width:100%}.mrd-button-container .mrd-button-content .mrd-button-icon-content{display:flex;flex-direction:row;align-items:center;justify-content:center}.mrd-button-container .mrd-button-content .mrd-button-text-content{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:20px}.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep [mrd-icon],.mrd-button-container .mrd-button-content.isCollapsed ::ng-deep mrd-icon{margin:0 2px}.mrd-button-container .mrd-button-content.isCollapsed .mrd-button-text-content{padding:0 16px}.mrd-button-container.disabled{color:var(--disabled-text-color);cursor:initial}.mrd-button-container.disabled .mrd-button-background{border:var(--disabled-border);background-color:var(--disabled-bg-color)}.mrd-button-container:hover:not(.disabled),.mrd-button-container.hovered:not(.disabled),.mrd-button-container.touch-hovered:not(.disabled){color:var(--hover-text-color)}.mrd-button-container:hover:not(.disabled) .mrd-button-background,.mrd-button-container.hovered:not(.disabled) .mrd-button-background,.mrd-button-container.touch-hovered:not(.disabled) .mrd-button-background{border:var(--hover-border);background-color:var(--hover-bg-color)}.mrd-button-container:active:not(.disabled) .mrd-button-background,.mrd-button-container.touch-active:not(.disabled) .mrd-button-background{border:var(--active-border, var(--hover-border));background-color:var(--active-bg-color, var(--hover-bg-color))}.mrd-button-container .mrd-button-background{position:absolute;inset:0;border:var(--border);border-radius:var(--border-radius);background-color:var(--bg-color)}.mrd-button-container .mrd-button-touch-area{position:absolute;inset:-8px}.mrd-button-container.mrd-icon-button,.mrd-button-container.mrd-icon-button .mrd-button-background{min-height:unset}.mrd-button-container.mrd-icon-button ::ng-deep [mrd-icon],.mrd-button-container.mrd-icon-button ::ng-deep mrd-icon{margin:0!important}.mrd-button-container.mrd-toggle-button{padding:0 44px;transition:color .2s}.mrd-button-container.mrd-toggle-button.mrd-toggle-selected{--webkit-box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, .25);box-shadow:1px 1px 6px 2px #00000040;transform:scale(1.15);z-index:10}.mrd-button-container.mrd-toggle-button:active{--webkit-box-shadow: 2px 2px 6px 3px rgba(0, 0, 0, .25);box-shadow:2px 2px 6px 3px #00000040;z-index:5}.mrd-button-container.mrd-toggle-button:hover{z-index:5}.mrd-button-container.mrd-toggle-button .mrd-button-background{transition:background-color .2s}.mrd-button-container.mrd-toggle-button:not(.mrd-toggle-selected) .mrd-button-background{background-color:var(--unselected-color)}.mrd-button-container ::ng-deep [mrd-icon],.mrd-button-container ::ng-deep mrd-icon{margin-right:4px;margin-top:2px}.mrd-button-container ::ng-deep [mrd-icon][icon-end],.mrd-button-container ::ng-deep mrd-icon[icon-end]{margin-right:0;margin-left:4px}.mrd-button-container ::ng-deep [mrd-icon]:not(.mrd-icon-sized),.mrd-button-container ::ng-deep mrd-icon:not(.mrd-icon-sized){font-size:1.5em;min-width:1em}.mrd-button-progress-bar{position:absolute;bottom:10%;left:5px;right:5px;height:10%;min-height:10%}.mrd-button-progress-spinner{position:absolute;top:3px;left:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: i0.NgZone }, { type: i0.ElementRef }]; }, { mrdButtonTextContent: [{
             type: ViewChild,
             args: ['mrdButtonTextContent', { static: true }]
         }], buttonTouchArea: [{
@@ -13113,10 +13270,9 @@ class MrdSButtonComponent extends BasePushStrategyObject {
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSButtonComponent, { className: "MrdSButtonComponent", filePath: "lib/s-modules/mrd-s-button/components/mrd-s-button/mrd-s-button.component.ts", lineNumber: 45 }); })();
 
 class MrdSButtonModule {
-    /** @nocollapse */ static ɵfac = function MrdSButtonModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSButtonModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdSButtonModule_Factory(t) { return new (t || MrdSButtonModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdSButtonModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdTooltipModule,
@@ -13125,7 +13281,7 @@ class MrdSButtonModule {
             MrdProgressSpinnerModule,
             MrdIconModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSButtonModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSButtonModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -13167,33 +13323,31 @@ class MrdListItemTemplateDirective {
     static ngTemplateContextGuard(dir, ctx) {
         return true;
     }
-    /** @nocollapse */ static ɵfac = function MrdListItemTemplateDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdListItemTemplateDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdListItemTemplateDirective, selectors: [["ng-template", "mrdListItem", ""]], inputs: { mrdListItem: "mrdListItem" }, standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdListItemTemplateDirective_Factory(t) { return new (t || MrdListItemTemplateDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdListItemTemplateDirective, selectors: [["ng-template", "mrdListItem", ""]], inputs: { mrdListItem: "mrdListItem" } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListItemTemplateDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListItemTemplateDirective, [{
         type: Directive,
         args: [{
-                selector: 'ng-template[mrdListItem]',
-                standalone: false
+                selector: 'ng-template[mrdListItem]'
             }]
-    }], () => [{ type: i0.TemplateRef }], { mrdListItem: [{
+    }], function () { return [{ type: i0.TemplateRef }]; }, { mrdListItem: [{
             type: Input
         }] }); })();
 
-const _c0$d = ["*"];
-const _c1$6 = (a0, a1) => ({ $implicit: a0, index: a1 });
 function MrdListComponent_mrd_virtual_scroll_1_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r3 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-virtual-scroll", 2);
-    i0.ɵɵlistener("visibleRangeChange", function MrdListComponent_mrd_virtual_scroll_1_Template_mrd_virtual_scroll_visibleRangeChange_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.visibleRangeChange.emit($event)); })("sichtbarerBereichChange", function MrdListComponent_mrd_virtual_scroll_1_Template_mrd_virtual_scroll_sichtbarerBereichChange_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.sichtbarerBereichGeaendert($event)); });
+    i0.ɵɵlistener("visibleRangeChange", function MrdListComponent_mrd_virtual_scroll_1_Template_mrd_virtual_scroll_visibleRangeChange_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.visibleRangeChange.emit($event)); })("sichtbarerBereichChange", function MrdListComponent_mrd_virtual_scroll_1_Template_mrd_virtual_scroll_sichtbarerBereichChange_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r4 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r4.sichtbarerBereichGeaendert($event)); });
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("items", ctx_r1.items)("itemSize", ctx_r1.itemSize)("buffer", ctx_r1.buffer)("maxHeight", ctx_r1.maxHeight)("trackBy", ctx_r1.trackBy)("itemTemplate", ctx_r1.itemTemplate == null ? null : ctx_r1.itemTemplate.templateRef);
+    const ctx_r0 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("items", ctx_r0.items)("itemSize", ctx_r0.itemSize)("buffer", ctx_r0.buffer)("maxHeight", ctx_r0.maxHeight)("trackBy", ctx_r0.trackBy)("itemTemplate", ctx_r0.itemTemplate == null ? null : ctx_r0.itemTemplate.templateRef);
 } }
 function MrdListComponent_div_2_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0);
 } }
+const _c0$d = function (a0, a1) { return { $implicit: a0, index: a1 }; };
 function MrdListComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 3);
     i0.ɵɵtemplate(1, MrdListComponent_div_2_ng_container_1_Template, 1, 0, "ng-container", 4);
@@ -13202,9 +13356,10 @@ function MrdListComponent_div_2_Template(rf, ctx) { if (rf & 1) {
     const ctx_r1 = i0.ɵɵnextContext();
     i0.ɵɵstyleProp("height", ctx_r1.anheftHoehe, "px")("right", ctx_r1.scrollbarBreite, "px");
     i0.ɵɵclassProp("mrd-list-angeheftet-unten", ctx_r1.anheftPosition === "unten");
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngTemplateOutlet", ctx_r1.itemTemplate == null ? null : ctx_r1.itemTemplate.templateRef)("ngTemplateOutletContext", i0.ɵɵpureFunction2(8, _c1$6, ctx_r1.angeheftet, ctx_r1.anheftIndex));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngTemplateOutlet", ctx_r1.itemTemplate == null ? null : ctx_r1.itemTemplate.templateRef)("ngTemplateOutletContext", i0.ɵɵpureFunction2(8, _c0$d, ctx_r1.angeheftet, ctx_r1.anheftIndex));
 } }
+const _c1$6 = ["*"];
 /**
  * Liste aus `mrd-list-item`s. Ohne `virtualScroll` werden die Eintraege normal projiziert,
  * mit `virtualScroll` kommen sie ueber `[items]` und ein `<ng-template mrdListItem>`.
@@ -13322,14 +13477,15 @@ class MrdListComponent {
             this.cdr.markForCheck();
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdListComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdListComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdListComponent_Factory(t) { return new (t || MrdListComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdListComponent, selectors: [["mrd-list"]], contentQueries: function MrdListComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdListItemTemplateDirective, 5);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.itemTemplate = _t.first);
         } }, viewQuery: function MrdListComponent_Query(rf, ctx) { if (rf & 1) {
-            i0.ɵɵviewQuery(MrdVirtualScrollComponent, 5)(MrdVirtualScrollComponent, 5, ElementRef);
+            i0.ɵɵviewQuery(MrdVirtualScrollComponent, 5);
+            i0.ɵɵviewQuery(MrdVirtualScrollComponent, 5, ElementRef);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.virtualScrollComponent = _t.first);
@@ -13337,18 +13493,19 @@ class MrdListComponent {
         } }, hostAttrs: ["role", "list"], hostVars: 14, hostBindings: function MrdListComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("--mrd-list-item-height", ctx.mindestZeilenhoehe + "px")("--mrd-list-selected-background", ctx.selectedBackgroundColor || ctx.config.list.selectedBackgroundColor)("--mrd-list-selected-text", ctx.selectedTextColor || ctx.config.list.selectedTextColor)("--mrd-list-hover", ctx.selectable ? ctx.hoverColor || ctx.config.list.hoverColor : "transparent")("--mrd-list-cursor", ctx.selectable ? "pointer" : "default")("--mrd-list-divider", ctx.divider ? "1px solid " + (ctx.dividerColor || ctx.config.list.dividerColor) : "none");
             i0.ɵɵclassProp("mrd-list-virtual", ctx.virtualScroll);
-        } }, inputs: { divider: [2, "divider", "divider", booleanAttribute], selectable: [2, "selectable", "selectable", booleanAttribute], virtualScroll: [2, "virtualScroll", "virtualScroll", booleanAttribute], items: "items", angeheftet: "angeheftet", itemSize: [2, "itemSize", "itemSize", itemSizeAttribute], buffer: [2, "buffer", "buffer", numberAttribute], maxHeight: [2, "maxHeight", "maxHeight", numberAttribute], trackBy: "trackBy", selectedBackgroundColor: [2, "selectedBackgroundColor", "selectedBackgroundColor", colorAttribute], selectedTextColor: [2, "selectedTextColor", "selectedTextColor", colorAttribute], hoverColor: [2, "hoverColor", "hoverColor", colorAttribute], dividerColor: [2, "dividerColor", "dividerColor", colorAttribute] }, outputs: { visibleRangeChange: "visibleRangeChange" }, standalone: false, ngContentSelectors: _c0$d, decls: 3, vars: 2, consts: [["class", "mrd-list-virtual-scroll", 3, "items", "itemSize", "buffer", "maxHeight", "trackBy", "itemTemplate", "visibleRangeChange", "sichtbarerBereichChange", 4, "ngIf"], ["class", "mrd-list-angeheftet", 3, "mrd-list-angeheftet-unten", "height", "right", 4, "ngIf"], [1, "mrd-list-virtual-scroll", 3, "visibleRangeChange", "sichtbarerBereichChange", "items", "itemSize", "buffer", "maxHeight", "trackBy", "itemTemplate"], [1, "mrd-list-angeheftet"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function MrdListComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { divider: ["divider", "divider", booleanAttribute], selectable: ["selectable", "selectable", booleanAttribute], virtualScroll: ["virtualScroll", "virtualScroll", booleanAttribute], items: "items", angeheftet: "angeheftet", itemSize: ["itemSize", "itemSize", itemSizeAttribute], buffer: ["buffer", "buffer", numberAttribute], maxHeight: ["maxHeight", "maxHeight", numberAttribute], trackBy: "trackBy", selectedBackgroundColor: ["selectedBackgroundColor", "selectedBackgroundColor", colorAttribute], selectedTextColor: ["selectedTextColor", "selectedTextColor", colorAttribute], hoverColor: ["hoverColor", "hoverColor", colorAttribute], dividerColor: ["dividerColor", "dividerColor", colorAttribute] }, outputs: { visibleRangeChange: "visibleRangeChange" }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c1$6, decls: 3, vars: 2, consts: [["class", "mrd-list-virtual-scroll", 3, "items", "itemSize", "buffer", "maxHeight", "trackBy", "itemTemplate", "visibleRangeChange", "sichtbarerBereichChange", 4, "ngIf"], ["class", "mrd-list-angeheftet", 3, "mrd-list-angeheftet-unten", "height", "right", 4, "ngIf"], [1, "mrd-list-virtual-scroll", 3, "items", "itemSize", "buffer", "maxHeight", "trackBy", "itemTemplate", "visibleRangeChange", "sichtbarerBereichChange"], [1, "mrd-list-angeheftet"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function MrdListComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
-            i0.ɵɵtemplate(1, MrdListComponent_mrd_virtual_scroll_1_Template, 1, 6, "mrd-virtual-scroll", 0)(2, MrdListComponent_div_2_Template, 2, 11, "div", 1);
+            i0.ɵɵtemplate(1, MrdListComponent_mrd_virtual_scroll_1_Template, 1, 6, "mrd-virtual-scroll", 0);
+            i0.ɵɵtemplate(2, MrdListComponent_div_2_Template, 2, 11, "div", 1);
         } if (rf & 2) {
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.virtualScroll);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.virtualScroll && ctx.anheftPosition);
         } }, dependencies: [i1$1.NgIf, i1$1.NgTemplateOutlet, MrdVirtualScrollComponent], styles: ["[_nghost-%COMP%]{display:block}.mrd-list-virtual[_nghost-%COMP%]{display:flex;flex-direction:column;position:relative;min-height:0}.mrd-list-virtual[_nghost-%COMP%]   .mrd-list-virtual-scroll[_ngcontent-%COMP%]{flex:1 1 auto;min-height:0}.mrd-list-angeheftet[_ngcontent-%COMP%]{position:absolute;top:0;left:0;z-index:1;overflow:hidden;background-color:#fff;box-shadow:0 2px 4px #0003}.mrd-list-angeheftet.mrd-list-angeheftet-unten[_ngcontent-%COMP%]{top:auto;bottom:0;box-shadow:0 -2px 4px #0003}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListComponent, [{
         type: Component,
         args: [{ selector: 'mrd-list', host: {
                     'role': 'list',
@@ -13359,8 +13516,8 @@ class MrdListComponent {
                     '[style.--mrd-list-hover]': "selectable ? (hoverColor || config.list.hoverColor) : 'transparent'",
                     '[style.--mrd-list-cursor]': "selectable ? 'pointer' : 'default'",
                     '[style.--mrd-list-divider]': "divider ? '1px solid ' + (dividerColor || config.list.dividerColor) : 'none'"
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n<mrd-virtual-scroll *ngIf=\"virtualScroll\"\r\n  class=\"mrd-list-virtual-scroll\"\r\n  [items]=\"items\"\r\n  [itemSize]=\"itemSize\"\r\n  [buffer]=\"buffer\"\r\n  [maxHeight]=\"maxHeight\"\r\n  [trackBy]=\"trackBy\"\r\n  [itemTemplate]=\"itemTemplate?.templateRef\"\r\n  (visibleRangeChange)=\"visibleRangeChange.emit($event)\"\r\n  (sichtbarerBereichChange)=\"sichtbarerBereichGeaendert($event)\">\r\n</mrd-virtual-scroll>\r\n<div *ngIf=\"virtualScroll && anheftPosition\"\r\n  class=\"mrd-list-angeheftet\"\r\n  [class.mrd-list-angeheftet-unten]=\"anheftPosition === 'unten'\"\r\n  [style.height.px]=\"anheftHoehe\"\r\n  [style.right.px]=\"scrollbarBreite\">\r\n  <ng-container *ngTemplateOutlet=\"itemTemplate?.templateRef; context: {$implicit: angeheftet, index: anheftIndex}\"></ng-container>\r\n</div>\r\n", styles: [":host{display:block}:host(.mrd-list-virtual){display:flex;flex-direction:column;position:relative;min-height:0}:host(.mrd-list-virtual) .mrd-list-virtual-scroll{flex:1 1 auto;min-height:0}.mrd-list-angeheftet{position:absolute;top:0;left:0;z-index:1;overflow:hidden;background-color:#fff;box-shadow:0 2px 4px #0003}.mrd-list-angeheftet.mrd-list-angeheftet-unten{top:auto;bottom:0;box-shadow:0 -2px 4px #0003}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { itemTemplate: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n<mrd-virtual-scroll *ngIf=\"virtualScroll\"\r\n  class=\"mrd-list-virtual-scroll\"\r\n  [items]=\"items\"\r\n  [itemSize]=\"itemSize\"\r\n  [buffer]=\"buffer\"\r\n  [maxHeight]=\"maxHeight\"\r\n  [trackBy]=\"trackBy\"\r\n  [itemTemplate]=\"itemTemplate?.templateRef\"\r\n  (visibleRangeChange)=\"visibleRangeChange.emit($event)\"\r\n  (sichtbarerBereichChange)=\"sichtbarerBereichGeaendert($event)\">\r\n</mrd-virtual-scroll>\r\n<div *ngIf=\"virtualScroll && anheftPosition\"\r\n  class=\"mrd-list-angeheftet\"\r\n  [class.mrd-list-angeheftet-unten]=\"anheftPosition === 'unten'\"\r\n  [style.height.px]=\"anheftHoehe\"\r\n  [style.right.px]=\"scrollbarBreite\">\r\n  <ng-container *ngTemplateOutlet=\"itemTemplate?.templateRef; context: {$implicit: angeheftet, index: anheftIndex}\"></ng-container>\r\n</div>\r\n", styles: [":host{display:block}:host(.mrd-list-virtual){display:flex;flex-direction:column;position:relative;min-height:0}:host(.mrd-list-virtual) .mrd-list-virtual-scroll{flex:1 1 auto;min-height:0}.mrd-list-angeheftet{position:absolute;top:0;left:0;z-index:1;overflow:hidden;background-color:#fff;box-shadow:0 2px 4px #0003}.mrd-list-angeheftet.mrd-list-angeheftet-unten{top:auto;bottom:0;box-shadow:0 -2px 4px #0003}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { itemTemplate: [{
             type: ContentChild,
             args: [MrdListItemTemplateDirective]
         }], virtualScrollComponent: [{
@@ -13408,22 +13565,21 @@ class MrdListComponent {
         }], visibleRangeChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdListComponent, { className: "MrdListComponent", filePath: "lib/modules/mrd-list/components/mrd-list/mrd-list.component.ts", lineNumber: 32 }); })();
 
 const _c0$c = ["*"];
 class MrdListItemComponent {
     selected = false;
     disabled = false;
-    /** @nocollapse */ static ɵfac = function MrdListItemComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdListItemComponent)(); };
+    /** @nocollapse */ static ɵfac = function MrdListItemComponent_Factory(t) { return new (t || MrdListItemComponent)(); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdListItemComponent, selectors: [["mrd-list-item"]], hostAttrs: ["role", "listitem"], hostVars: 6, hostBindings: function MrdListItemComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵattribute("aria-current", ctx.selected ? "true" : null)("aria-disabled", ctx.disabled ? "true" : null);
             i0.ɵɵclassProp("mrd-list-item-selected", ctx.selected)("mrd-list-item-disabled", ctx.disabled);
-        } }, inputs: { selected: [2, "selected", "selected", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute] }, standalone: false, ngContentSelectors: _c0$c, decls: 1, vars: 0, template: function MrdListItemComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { selected: ["selected", "selected", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c0$c, decls: 1, vars: 0, template: function MrdListItemComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
         } }, styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;align-items:center;box-sizing:border-box;width:100%;min-height:var(--mrd-list-item-height, 48px);padding:0 16px;border-bottom:var(--mrd-list-divider, none);cursor:var(--mrd-list-cursor, default)}[_nghost-%COMP%]:hover{background-color:var(--mrd-list-hover, transparent)}.mrd-list-item-selected[_nghost-%COMP%]{background-color:var(--mrd-list-selected-background, #65B32E);color:var(--mrd-list-selected-text, #FFFFFF)}.mrd-list-item-disabled[_nghost-%COMP%]{opacity:.5;pointer-events:none}.mrd-list-virtual[_nghost-%COMP%], .mrd-list-virtual   [_nghost-%COMP%]{height:100%;min-height:0}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListItemComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListItemComponent, [{
         type: Component,
         args: [{ selector: 'mrd-list-item', host: {
                     'role': 'listitem',
@@ -13431,7 +13587,7 @@ class MrdListItemComponent {
                     '[class.mrd-list-item-disabled]': 'disabled',
                     '[attr.aria-current]': "selected ? 'true' : null",
                     '[attr.aria-disabled]': "disabled ? 'true' : null"
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;box-sizing:border-box;width:100%;min-height:var(--mrd-list-item-height, 48px);padding:0 16px;border-bottom:var(--mrd-list-divider, none);cursor:var(--mrd-list-cursor, default)}:host(:hover){background-color:var(--mrd-list-hover, transparent)}:host(.mrd-list-item-selected){background-color:var(--mrd-list-selected-background, #65B32E);color:var(--mrd-list-selected-text, #FFFFFF)}:host(.mrd-list-item-disabled){opacity:.5;pointer-events:none}:host-context(.mrd-list-virtual){height:100%;min-height:0}\n"] }]
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;box-sizing:border-box;width:100%;min-height:var(--mrd-list-item-height, 48px);padding:0 16px;border-bottom:var(--mrd-list-divider, none);cursor:var(--mrd-list-cursor, default)}:host(:hover){background-color:var(--mrd-list-hover, transparent)}:host(.mrd-list-item-selected){background-color:var(--mrd-list-selected-background, #65B32E);color:var(--mrd-list-selected-text, #FFFFFF)}:host(.mrd-list-item-disabled){opacity:.5;pointer-events:none}:host-context(.mrd-list-virtual){height:100%;min-height:0}\n"] }]
     }], null, { selected: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
@@ -13439,15 +13595,14 @@ class MrdListItemComponent {
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdListItemComponent, { className: "MrdListItemComponent", filePath: "lib/modules/mrd-list/components/mrd-list-item/mrd-list-item.component.ts", lineNumber: 17 }); })();
 
 class MrdListModule {
-    /** @nocollapse */ static ɵfac = function MrdListModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdListModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdListModule_Factory(t) { return new (t || MrdListModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdListModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdVirtualScrollModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdListModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -13507,15 +13662,15 @@ class MrdToolbarComponent {
         }
         return null;
     }
-    /** @nocollapse */ static ɵfac = function MrdToolbarComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdToolbarComponent)(); };
+    /** @nocollapse */ static ɵfac = function MrdToolbarComponent_Factory(t) { return new (t || MrdToolbarComponent)(); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdToolbarComponent, selectors: [["mrd-toolbar"]], hostVars: 12, hostBindings: function MrdToolbarComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("--mrd-toolbar-background", ctx.hintergrundfarbe)("--mrd-toolbar-text", ctx.textfarbe)("--mrd-toolbar-height", ctx.height || ctx.config.toolbar.height)("--mrd-toolbar-padding", ctx.padding || ctx.config.toolbar.padding)("--mrd-toolbar-font-size", ctx.fontSize || ctx.config.toolbar.fontSize)("--mrd-toolbar-font-weight", ctx.config.toolbar.fontWeight);
-        } }, inputs: { color: [2, "color", "color", colorAttribute], textColor: [2, "textColor", "textColor", colorAttribute], green: [2, "green", "green", booleanAttribute], grey: [2, "grey", "grey", booleanAttribute], blue: [2, "blue", "blue", booleanAttribute], height: [2, "height", "height", sizeAttribute], padding: "padding", fontSize: [2, "fontSize", "fontSize", sizeAttribute] }, standalone: false, ngContentSelectors: _c0$b, decls: 1, vars: 0, template: function MrdToolbarComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { color: ["color", "color", colorAttribute], textColor: ["textColor", "textColor", colorAttribute], green: ["green", "green", booleanAttribute], grey: ["grey", "grey", booleanAttribute], blue: ["blue", "blue", booleanAttribute], height: ["height", "height", sizeAttribute], padding: "padding", fontSize: ["fontSize", "fontSize", sizeAttribute] }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c0$b, decls: 1, vars: 0, template: function MrdToolbarComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
         } }, styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;align-items:center;box-sizing:border-box;position:relative;width:100%;height:var(--mrd-toolbar-height);min-height:var(--mrd-toolbar-height);max-height:var(--mrd-toolbar-height);padding:var(--mrd-toolbar-padding);background-color:var(--mrd-toolbar-background);color:var(--mrd-toolbar-text);font-size:var(--mrd-toolbar-font-size);font-weight:var(--mrd-toolbar-font-weight);line-height:32px;white-space:nowrap}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToolbarComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToolbarComponent, [{
         type: Component,
         args: [{ selector: 'mrd-toolbar', host: {
                     '[style.--mrd-toolbar-background]': 'hintergrundfarbe',
@@ -13524,7 +13679,7 @@ class MrdToolbarComponent {
                     '[style.--mrd-toolbar-padding]': 'padding || config.toolbar.padding',
                     '[style.--mrd-toolbar-font-size]': 'fontSize || config.toolbar.fontSize',
                     '[style.--mrd-toolbar-font-weight]': 'config.toolbar.fontWeight'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;box-sizing:border-box;position:relative;width:100%;height:var(--mrd-toolbar-height);min-height:var(--mrd-toolbar-height);max-height:var(--mrd-toolbar-height);padding:var(--mrd-toolbar-padding);background-color:var(--mrd-toolbar-background);color:var(--mrd-toolbar-text);font-size:var(--mrd-toolbar-font-size);font-weight:var(--mrd-toolbar-font-weight);line-height:32px;white-space:nowrap}\n"] }]
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;box-sizing:border-box;position:relative;width:100%;height:var(--mrd-toolbar-height);min-height:var(--mrd-toolbar-height);max-height:var(--mrd-toolbar-height);padding:var(--mrd-toolbar-padding);background-color:var(--mrd-toolbar-background);color:var(--mrd-toolbar-text);font-size:var(--mrd-toolbar-font-size);font-weight:var(--mrd-toolbar-font-weight);line-height:32px;white-space:nowrap}\n"] }]
     }], null, { color: [{
             type: Input,
             args: [{ transform: colorAttribute }]
@@ -13549,14 +13704,13 @@ class MrdToolbarComponent {
             type: Input,
             args: [{ transform: sizeAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdToolbarComponent, { className: "MrdToolbarComponent", filePath: "lib/modules/mrd-toolbar/components/mrd-toolbar/mrd-toolbar.component.ts", lineNumber: 26 }); })();
 
 class MrdToolbarModule {
-    /** @nocollapse */ static ɵfac = function MrdToolbarModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdToolbarModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdToolbarModule_Factory(t) { return new (t || MrdToolbarModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdToolbarModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToolbarModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdToolbarModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -13645,22 +13799,22 @@ class MrdSidenavComponent {
             this.renderer.removeClass(element, 'mrd-sidenav-mobile');
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdSidenavComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSidenavComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.Renderer2)); };
+    /** @nocollapse */ static ɵfac = function MrdSidenavComponent_Factory(t) { return new (t || MrdSidenavComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.Renderer2)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSidenavComponent, selectors: [["mrd-sidenav"]], hostVars: 6, hostBindings: function MrdSidenavComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("--mrd-sidenav-width", ctx.width || ctx.config.sidenav.width)("--mrd-sidenav-max-width", ctx.maxWidth || ctx.config.sidenav.maxWidth)("--mrd-sidenav-border", ctx.borderWidth ? ctx.borderWidth + " solid " + (ctx.borderColor || "transparent") : "none");
-        } }, inputs: { opened: [2, "opened", "opened", booleanAttribute], autoOpen: [2, "autoOpen", "autoOpen", booleanAttribute], width: [2, "width", "width", sizeAttribute], maxWidth: [2, "maxWidth", "maxWidth", sizeAttribute], borderWidth: [2, "borderWidth", "borderWidth", sizeAttribute], borderColor: [2, "borderColor", "borderColor", colorAttribute] }, outputs: { openedChange: "openedChange" }, standalone: false, ngContentSelectors: _c0$a, decls: 1, vars: 0, template: function MrdSidenavComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { opened: ["opened", "opened", booleanAttribute], autoOpen: ["autoOpen", "autoOpen", booleanAttribute], width: ["width", "width", sizeAttribute], maxWidth: ["maxWidth", "maxWidth", sizeAttribute], borderWidth: ["borderWidth", "borderWidth", sizeAttribute], borderColor: ["borderColor", "borderColor", colorAttribute] }, outputs: { openedChange: "openedChange" }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c0$a, decls: 1, vars: 0, template: function MrdSidenavComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
         } }, styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;flex:0 0 auto;box-sizing:border-box;height:100%;width:var(--mrd-sidenav-width);max-width:var(--mrd-sidenav-max-width);border-right:var(--mrd-sidenav-border);overflow:hidden}.mrd-sidenav-mobile[_nghost-%COMP%]{width:100%;max-width:none;border-right:none}.mrd-sidenav-geschlossen[_nghost-%COMP%]{display:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavComponent, [{
         type: Component,
         args: [{ selector: 'mrd-sidenav', host: {
                     '[style.--mrd-sidenav-width]': 'width || config.sidenav.width',
                     '[style.--mrd-sidenav-max-width]': 'maxWidth || config.sidenav.maxWidth',
                     '[style.--mrd-sidenav-border]': "borderWidth ? borderWidth + ' solid ' + (borderColor || 'transparent') : 'none'"
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:column;flex:0 0 auto;box-sizing:border-box;height:100%;width:var(--mrd-sidenav-width);max-width:var(--mrd-sidenav-max-width);border-right:var(--mrd-sidenav-border);overflow:hidden}:host(.mrd-sidenav-mobile){width:100%;max-width:none;border-right:none}:host(.mrd-sidenav-geschlossen){display:none}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: i0.Renderer2 }], { opened: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host{display:flex;flex-direction:column;flex:0 0 auto;box-sizing:border-box;height:100%;width:var(--mrd-sidenav-width);max-width:var(--mrd-sidenav-max-width);border-right:var(--mrd-sidenav-border);overflow:hidden}:host(.mrd-sidenav-mobile){width:100%;max-width:none;border-right:none}:host(.mrd-sidenav-geschlossen){display:none}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: i0.Renderer2 }]; }, { opened: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }], autoOpen: [{
@@ -13681,7 +13835,6 @@ class MrdSidenavComponent {
         }], openedChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSidenavComponent, { className: "MrdSidenavComponent", filePath: "lib/modules/mrd-sidenav/components/mrd-sidenav/mrd-sidenav.component.ts", lineNumber: 20 }); })();
 
 const _c0$9 = ["*"];
 class MrdSidenavContentComponent {
@@ -13700,17 +13853,16 @@ class MrdSidenavContentComponent {
             this.renderer.removeClass(this.elementRef.nativeElement, 'mrd-sidenav-content-verborgen');
         }
     }
-    /** @nocollapse */ static ɵfac = function MrdSidenavContentComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSidenavContentComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.Renderer2)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSidenavContentComponent, selectors: [["mrd-sidenav-content"]], standalone: false, ngContentSelectors: _c0$9, decls: 1, vars: 0, template: function MrdSidenavContentComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdSidenavContentComponent_Factory(t) { return new (t || MrdSidenavContentComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.Renderer2)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSidenavContentComponent, selectors: [["mrd-sidenav-content"]], ngContentSelectors: _c0$9, decls: 1, vars: 0, template: function MrdSidenavContentComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
         } }, styles: ["[_nghost-%COMP%]{display:block;flex:1 1 auto;box-sizing:border-box;min-width:0;height:100%;overflow:auto}.mrd-sidenav-content-verborgen[_nghost-%COMP%]{display:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavContentComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavContentComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-sidenav-content', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:block;flex:1 1 auto;box-sizing:border-box;min-width:0;height:100%;overflow:auto}:host(.mrd-sidenav-content-verborgen){display:none}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: i0.Renderer2 }], null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSidenavContentComponent, { className: "MrdSidenavContentComponent", filePath: "lib/modules/mrd-sidenav/components/mrd-sidenav-content/mrd-sidenav-content.component.ts", lineNumber: 10 }); })();
+        args: [{ selector: 'mrd-sidenav-content', changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host{display:block;flex:1 1 auto;box-sizing:border-box;min-width:0;height:100%;overflow:auto}:host(.mrd-sidenav-content-verborgen){display:none}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: i0.Renderer2 }]; }, null); })();
 
 const _c0$8 = [[["mrd-sidenav"]], [["mrd-sidenav-content"]]];
 const _c1$5 = ["mrd-sidenav", "mrd-sidenav-content"];
@@ -13791,27 +13943,28 @@ class MrdSidenavContainerComponent {
         this.sidenav?.mobilSetzen(this.mobile);
         this.content?.verborgenSetzen(this.mobile && !!this.sidenav?.opened);
     }
-    /** @nocollapse */ static ɵfac = function MrdSidenavContainerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSidenavContainerComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdSidenavContainerComponent_Factory(t) { return new (t || MrdSidenavContainerComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSidenavContainerComponent, selectors: [["mrd-sidenav-container"]], contentQueries: function MrdSidenavContainerComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
-            i0.ɵɵcontentQuery(dirIndex, MrdSidenavComponent, 4)(dirIndex, MrdSidenavContentComponent, 4);
+            i0.ɵɵcontentQuery(dirIndex, MrdSidenavComponent, 4);
+            i0.ɵɵcontentQuery(dirIndex, MrdSidenavContentComponent, 4);
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.sidenav = _t.first);
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.content = _t.first);
         } }, hostVars: 2, hostBindings: function MrdSidenavContainerComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("mrd-sidenav-container-mobile", ctx.mobile);
-        } }, inputs: { breakpoint: [2, "breakpoint", "breakpoint", numberAttribute] }, outputs: { mobileChange: "mobileChange" }, standalone: false, ngContentSelectors: _c1$5, decls: 2, vars: 0, template: function MrdSidenavContainerComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { breakpoint: ["breakpoint", "breakpoint", numberAttribute] }, outputs: { mobileChange: "mobileChange" }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c1$5, decls: 2, vars: 0, template: function MrdSidenavContainerComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c0$8);
             i0.ɵɵprojection(0);
             i0.ɵɵprojection(1, 1);
         } }, styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;box-sizing:border-box;position:relative;width:100%;height:100%;overflow:hidden}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavContainerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavContainerComponent, [{
         type: Component,
         args: [{ selector: 'mrd-sidenav-container', host: {
                     '[class.mrd-sidenav-container-mobile]': 'mobile'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content select=\"mrd-sidenav\"></ng-content>\r\n<ng-content select=\"mrd-sidenav-content\"></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;box-sizing:border-box;position:relative;width:100%;height:100%;overflow:hidden}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { sidenav: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content select=\"mrd-sidenav\"></ng-content>\r\n<ng-content select=\"mrd-sidenav-content\"></ng-content>\r\n", styles: [":host{display:flex;flex-direction:row;box-sizing:border-box;position:relative;width:100%;height:100%;overflow:hidden}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { sidenav: [{
             type: ContentChild,
             args: [MrdSidenavComponent, { descendants: false }]
         }], content: [{
@@ -13823,14 +13976,13 @@ class MrdSidenavContainerComponent {
         }], mobileChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSidenavContainerComponent, { className: "MrdSidenavContainerComponent", filePath: "lib/modules/mrd-sidenav/components/mrd-sidenav-container/mrd-sidenav-container.component.ts", lineNumber: 21 }); })();
 
 class MrdSidenavModule {
-    /** @nocollapse */ static ɵfac = function MrdSidenavModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSidenavModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdSidenavModule_Factory(t) { return new (t || MrdSidenavModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdSidenavModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSidenavModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -13941,20 +14093,19 @@ class MrdAccordionComponent {
     closeAll() {
         this.panels.forEach((p) => p.close());
     }
-    /** @nocollapse */ static ɵfac = function MrdAccordionComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdAccordionComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdAccordionComponent, selectors: [["mrd-accordion"]], inputs: { multi: [2, "multi", "multi", booleanAttribute] }, standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: MRD_ACCORDION, useExisting: MrdAccordionComponent }])], ngContentSelectors: _c0$7, decls: 1, vars: 0, template: function MrdAccordionComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdAccordionComponent_Factory(t) { return new (t || MrdAccordionComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdAccordionComponent, selectors: [["mrd-accordion"]], inputs: { multi: ["multi", "multi", booleanAttribute] }, features: [i0.ɵɵProvidersFeature([{ provide: MRD_ACCORDION, useExisting: MrdAccordionComponent }]), i0.ɵɵInputTransformsFeature], ngContentSelectors: _c0$7, decls: 1, vars: 0, template: function MrdAccordionComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵprojection(0);
         } }, styles: ["[_nghost-%COMP%]{display:block}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdAccordionComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdAccordionComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-accordion', providers: [{ provide: MRD_ACCORDION, useExisting: MrdAccordionComponent }], changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content></ng-content>\r\n", styles: [":host{display:block}\n"] }]
+        args: [{ selector: 'mrd-accordion', providers: [{ provide: MRD_ACCORDION, useExisting: MrdAccordionComponent }], changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content></ng-content>\r\n", styles: [":host{display:block}\n"] }]
     }], null, { multi: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdAccordionComponent, { className: "MrdAccordionComponent", filePath: "lib/modules/mrd-expansion/components/mrd-accordion/mrd-accordion.component.ts", lineNumber: 15 }); })();
 
 /**
  * Inhalt eines Panels, der erst beim ersten Aufklappen erzeugt wird (danach bleibt er bestehen):
@@ -13965,25 +14116,24 @@ class MrdExpansionPanelContentDirective {
     constructor(templateRef) {
         this.templateRef = templateRef;
     }
-    /** @nocollapse */ static ɵfac = function MrdExpansionPanelContentDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdExpansionPanelContentDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdExpansionPanelContentDirective, selectors: [["ng-template", "mrdExpansionPanelContent", ""]], standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdExpansionPanelContentDirective_Factory(t) { return new (t || MrdExpansionPanelContentDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdExpansionPanelContentDirective, selectors: [["ng-template", "mrdExpansionPanelContent", ""]] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionPanelContentDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionPanelContentDirective, [{
         type: Directive,
         args: [{
-                selector: 'ng-template[mrdExpansionPanelContent]',
-                standalone: false
+                selector: 'ng-template[mrdExpansionPanelContent]'
             }]
-    }], () => [{ type: i0.TemplateRef }], null); })();
+    }], function () { return [{ type: i0.TemplateRef }]; }, null); })();
 
-const _c0$6 = [[["mrd-expansion-panel-header"]], "*"];
-const _c1$4 = ["mrd-expansion-panel-header", "*"];
 function MrdExpansionPanelComponent_ng_container_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0, 3);
 } if (rf & 2) {
     const ctx_r0 = i0.ɵɵnextContext();
     i0.ɵɵproperty("ngTemplateOutlet", ctx_r0.lazyInhalt.templateRef);
 } }
+const _c0$6 = [[["mrd-expansion-panel-header"]], "*"];
+const _c1$4 = ["mrd-expansion-panel-header", "*"];
 let naechsteId = 0;
 /**
  * Aufklappbarer Bereich mit `mrd-expansion-panel-header` als Kopf. Einzeln nutzbar oder innerhalb von `mrd-accordion`.
@@ -14072,7 +14222,7 @@ class MrdExpansionPanelComponent {
         this.zustandGeaendert.next();
         this.cdr.markForCheck();
     }
-    /** @nocollapse */ static ɵfac = function MrdExpansionPanelComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdExpansionPanelComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(MRD_ACCORDION, 8)); };
+    /** @nocollapse */ static ɵfac = function MrdExpansionPanelComponent_Factory(t) { return new (t || MrdExpansionPanelComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef), i0.ɵɵdirectiveInject(MRD_ACCORDION, 8)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdExpansionPanelComponent, selectors: [["mrd-expansion-panel"]], contentQueries: function MrdExpansionPanelComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdExpansionPanelContentDirective, 5);
         } if (rf & 2) {
@@ -14081,7 +14231,7 @@ class MrdExpansionPanelComponent {
         } }, hostVars: 16, hostBindings: function MrdExpansionPanelComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("--mrd-expansion-panel-header-height", ctx.headerHeight || ctx.config.expansionPanel.headerHeight)("--mrd-expansion-panel-header-padding", ctx.headerPadding || ctx.config.expansionPanel.headerPadding)("--mrd-expansion-panel-header-background", ctx.headerBackground || ctx.config.expansionPanel.headerBackground)("--mrd-expansion-panel-header-color", ctx.headerColor || ctx.config.expansionPanel.headerColor)("--mrd-expansion-panel-background", ctx.background || ctx.config.expansionPanel.background)("--mrd-expansion-panel-dauer", ctx.config.expansionPanel.animationDuration);
             i0.ɵɵclassProp("mrd-expansion-panel-offen", ctx.expanded)("mrd-expansion-panel-disabled", ctx.disabled);
-        } }, inputs: { expanded: [2, "expanded", "expanded", booleanAttribute], disabled: [2, "disabled", "disabled", booleanAttribute], hideToggle: [2, "hideToggle", "hideToggle", booleanAttribute], togglePosition: "togglePosition", headerHeight: [2, "headerHeight", "headerHeight", sizeAttribute], headerPadding: "headerPadding", headerBackground: [2, "headerBackground", "headerBackground", colorAttribute], headerColor: [2, "headerColor", "headerColor", colorAttribute], background: [2, "background", "background", colorAttribute] }, outputs: { expandedChange: "expandedChange", opened: "opened", closed: "closed" }, standalone: false, ngContentSelectors: _c1$4, decls: 5, vars: 3, consts: [["role", "region", 1, "mrd-expansion-panel-koerper"], [1, "mrd-expansion-panel-inhalt"], [3, "ngTemplateOutlet", 4, "ngIf"], [3, "ngTemplateOutlet"]], template: function MrdExpansionPanelComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { expanded: ["expanded", "expanded", booleanAttribute], disabled: ["disabled", "disabled", booleanAttribute], hideToggle: ["hideToggle", "hideToggle", booleanAttribute], togglePosition: "togglePosition", headerHeight: ["headerHeight", "headerHeight", sizeAttribute], headerPadding: "headerPadding", headerBackground: ["headerBackground", "headerBackground", colorAttribute], headerColor: ["headerColor", "headerColor", colorAttribute], background: ["background", "background", colorAttribute] }, outputs: { expandedChange: "expandedChange", opened: "opened", closed: "closed" }, features: [i0.ɵɵInputTransformsFeature], ngContentSelectors: _c1$4, decls: 5, vars: 3, consts: [["role", "region", 1, "mrd-expansion-panel-koerper"], [1, "mrd-expansion-panel-inhalt"], [3, "ngTemplateOutlet", 4, "ngIf"], [3, "ngTemplateOutlet"]], template: function MrdExpansionPanelComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c0$6);
             i0.ɵɵprojection(0);
             i0.ɵɵelementStart(1, "div", 0)(2, "div", 1);
@@ -14089,13 +14239,13 @@ class MrdExpansionPanelComponent {
             i0.ɵɵtemplate(4, MrdExpansionPanelComponent_ng_container_4_Template, 1, 1, "ng-container", 2);
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵattribute("id", ctx.inhaltId)("aria-labelledby", ctx.headerId);
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", ctx.lazyInhalt && ctx.inhaltErzeugt);
         } }, dependencies: [i1$1.NgIf, i1$1.NgTemplateOutlet], styles: ["[_nghost-%COMP%]{display:block;background:var(--mrd-expansion-panel-background)}.mrd-expansion-panel-koerper[_ngcontent-%COMP%]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--mrd-expansion-panel-dauer) ease,visibility 0s linear var(--mrd-expansion-panel-dauer)}.mrd-expansion-panel-offen[_nghost-%COMP%]   .mrd-expansion-panel-koerper[_ngcontent-%COMP%]{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--mrd-expansion-panel-dauer) ease,visibility 0s}.mrd-expansion-panel-inhalt[_ngcontent-%COMP%]{min-height:0;overflow:hidden}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionPanelComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionPanelComponent, [{
         type: Component,
         args: [{ selector: 'mrd-expansion-panel', host: {
                     '[class.mrd-expansion-panel-offen]': 'expanded',
@@ -14106,13 +14256,13 @@ class MrdExpansionPanelComponent {
                     '[style.--mrd-expansion-panel-header-color]': 'headerColor || config.expansionPanel.headerColor',
                     '[style.--mrd-expansion-panel-background]': 'background || config.expansionPanel.background',
                     '[style.--mrd-expansion-panel-dauer]': 'config.expansionPanel.animationDuration'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-content select=\"mrd-expansion-panel-header\"></ng-content>\r\n<div class=\"mrd-expansion-panel-koerper\" role=\"region\" [attr.id]=\"inhaltId\" [attr.aria-labelledby]=\"headerId\">\r\n  <div class=\"mrd-expansion-panel-inhalt\">\r\n    <ng-content></ng-content>\r\n    <ng-container *ngIf=\"lazyInhalt && inhaltErzeugt\" [ngTemplateOutlet]=\"lazyInhalt.templateRef\"></ng-container>\r\n  </div>\r\n</div>\r\n", styles: [":host{display:block;background:var(--mrd-expansion-panel-background)}.mrd-expansion-panel-koerper{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--mrd-expansion-panel-dauer) ease,visibility 0s linear var(--mrd-expansion-panel-dauer)}:host(.mrd-expansion-panel-offen) .mrd-expansion-panel-koerper{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--mrd-expansion-panel-dauer) ease,visibility 0s}.mrd-expansion-panel-inhalt{min-height:0;overflow:hidden}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }, { type: undefined, decorators: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-content select=\"mrd-expansion-panel-header\"></ng-content>\r\n<div class=\"mrd-expansion-panel-koerper\" role=\"region\" [attr.id]=\"inhaltId\" [attr.aria-labelledby]=\"headerId\">\r\n  <div class=\"mrd-expansion-panel-inhalt\">\r\n    <ng-content></ng-content>\r\n    <ng-container *ngIf=\"lazyInhalt && inhaltErzeugt\" [ngTemplateOutlet]=\"lazyInhalt.templateRef\"></ng-container>\r\n  </div>\r\n</div>\r\n", styles: [":host{display:block;background:var(--mrd-expansion-panel-background)}.mrd-expansion-panel-koerper{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--mrd-expansion-panel-dauer) ease,visibility 0s linear var(--mrd-expansion-panel-dauer)}:host(.mrd-expansion-panel-offen) .mrd-expansion-panel-koerper{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--mrd-expansion-panel-dauer) ease,visibility 0s}.mrd-expansion-panel-inhalt{min-height:0;overflow:hidden}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }, { type: undefined, decorators: [{
                 type: Optional
             }, {
                 type: Inject,
                 args: [MRD_ACCORDION]
-            }] }], { expanded: [{
+            }] }]; }, { expanded: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }], disabled: [{
@@ -14147,22 +14297,20 @@ class MrdExpansionPanelComponent {
             type: ContentChild,
             args: [MrdExpansionPanelContentDirective]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdExpansionPanelComponent, { className: "MrdExpansionPanelComponent", filePath: "lib/modules/mrd-expansion/components/mrd-expansion-panel/mrd-expansion-panel.component.ts", lineNumber: 33 }); })();
 
-const _c0$5 = ["*"];
 function MrdExpansionPanelHeaderComponent_ng_container_0_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0, 3);
 } if (rf & 2) {
     i0.ɵɵnextContext();
-    const pfeil_r1 = i0.ɵɵreference(5);
-    i0.ɵɵproperty("ngTemplateOutlet", pfeil_r1);
+    const _r2 = i0.ɵɵreference(5);
+    i0.ɵɵproperty("ngTemplateOutlet", _r2);
 } }
 function MrdExpansionPanelHeaderComponent_ng_container_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0, 3);
 } if (rf & 2) {
     i0.ɵɵnextContext();
-    const pfeil_r1 = i0.ɵɵreference(5);
-    i0.ɵɵproperty("ngTemplateOutlet", pfeil_r1);
+    const _r2 = i0.ɵɵreference(5);
+    i0.ɵɵproperty("ngTemplateOutlet", _r2);
 } }
 function MrdExpansionPanelHeaderComponent_ng_template_4_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵnamespaceSVG();
@@ -14170,6 +14318,7 @@ function MrdExpansionPanelHeaderComponent_ng_template_4_Template(rf, ctx) { if (
     i0.ɵɵelement(1, "path", 5);
     i0.ɵɵelementEnd();
 } }
+const _c0$5 = ["*"];
 /** Kopf eines `mrd-expansion-panel`; Klick, Enter und Leertaste klappen das Panel auf und zu */
 class MrdExpansionPanelHeaderComponent {
     panel;
@@ -14195,26 +14344,27 @@ class MrdExpansionPanelHeaderComponent {
         event.preventDefault();
         this.umschalten();
     }
-    /** @nocollapse */ static ɵfac = function MrdExpansionPanelHeaderComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdExpansionPanelHeaderComponent)(i0.ɵɵdirectiveInject(MrdExpansionPanelComponent), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdExpansionPanelHeaderComponent_Factory(t) { return new (t || MrdExpansionPanelHeaderComponent)(i0.ɵɵdirectiveInject(MrdExpansionPanelComponent), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdExpansionPanelHeaderComponent, selectors: [["mrd-expansion-panel-header"]], hostAttrs: ["role", "button"], hostVars: 7, hostBindings: function MrdExpansionPanelHeaderComponent_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("click", function MrdExpansionPanelHeaderComponent_click_HostBindingHandler() { return ctx.umschalten(); })("keydown.enter", function MrdExpansionPanelHeaderComponent_keydown_enter_HostBindingHandler($event) { return ctx.tasteGedrueckt($event); })("keydown.space", function MrdExpansionPanelHeaderComponent_keydown_space_HostBindingHandler($event) { return ctx.tasteGedrueckt($event); });
         } if (rf & 2) {
             i0.ɵɵattribute("id", ctx.panel.headerId)("tabindex", ctx.panel.disabled ? -1 : 0)("aria-expanded", ctx.panel.expanded)("aria-controls", ctx.panel.inhaltId)("aria-disabled", ctx.panel.disabled);
             i0.ɵɵclassProp("mrd-expansion-panel-header-disabled", ctx.panel.disabled);
-        } }, standalone: false, ngContentSelectors: _c0$5, decls: 6, vars: 2, consts: [["pfeil", ""], [3, "ngTemplateOutlet", 4, "ngIf"], [1, "mrd-expansion-panel-header-inhalt"], [3, "ngTemplateOutlet"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "mrd-expansion-panel-header-pfeil"], ["d", "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"]], template: function MrdExpansionPanelHeaderComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, ngContentSelectors: _c0$5, decls: 6, vars: 2, consts: [[3, "ngTemplateOutlet", 4, "ngIf"], [1, "mrd-expansion-panel-header-inhalt"], ["pfeil", ""], [3, "ngTemplateOutlet"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "mrd-expansion-panel-header-pfeil"], ["d", "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"]], template: function MrdExpansionPanelHeaderComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
-            i0.ɵɵtemplate(0, MrdExpansionPanelHeaderComponent_ng_container_0_Template, 1, 1, "ng-container", 1);
-            i0.ɵɵelementStart(1, "div", 2);
+            i0.ɵɵtemplate(0, MrdExpansionPanelHeaderComponent_ng_container_0_Template, 1, 1, "ng-container", 0);
+            i0.ɵɵelementStart(1, "div", 1);
             i0.ɵɵprojection(2);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(3, MrdExpansionPanelHeaderComponent_ng_container_3_Template, 1, 1, "ng-container", 1)(4, MrdExpansionPanelHeaderComponent_ng_template_4_Template, 2, 0, "ng-template", null, 0, i0.ɵɵtemplateRefExtractor);
+            i0.ɵɵtemplate(3, MrdExpansionPanelHeaderComponent_ng_container_3_Template, 1, 1, "ng-container", 0);
+            i0.ɵɵtemplate(4, MrdExpansionPanelHeaderComponent_ng_template_4_Template, 2, 0, "ng-template", null, 2, i0.ɵɵtemplateRefExtractor);
         } if (rf & 2) {
             i0.ɵɵproperty("ngIf", !ctx.panel.hideToggle && ctx.panel.togglePosition === "before");
             i0.ɵɵadvance(3);
             i0.ɵɵproperty("ngIf", !ctx.panel.hideToggle && ctx.panel.togglePosition !== "before");
-        } }, dependencies: [i1$1.NgIf, i1$1.NgTemplateOutlet], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:16px;box-sizing:border-box;min-height:var(--mrd-expansion-panel-header-height);padding:var(--mrd-expansion-panel-header-padding);background:var(--mrd-expansion-panel-header-background);color:var(--mrd-expansion-panel-header-color);cursor:pointer;-webkit-user-select:none;user-select:none;outline:none}[_nghost-%COMP%]:focus-visible{box-shadow:inset 0 0 0 2px currentColor}.mrd-expansion-panel-header-disabled[_nghost-%COMP%]{cursor:default;opacity:.5}.mrd-expansion-panel-header-inhalt[_ngcontent-%COMP%]{display:flex;flex:1 1 auto;align-items:center;min-width:0}.mrd-expansion-panel-header-pfeil[_ngcontent-%COMP%]{flex:0 0 auto;width:24px;height:24px;fill:currentColor;transition:transform var(--mrd-expansion-panel-dauer) ease}[aria-expanded=true][_nghost-%COMP%]   .mrd-expansion-panel-header-pfeil[_ngcontent-%COMP%]{transform:rotate(180deg)}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgIf, i1$1.NgTemplateOutlet], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:16px;box-sizing:border-box;min-height:var(--mrd-expansion-panel-header-height);padding:var(--mrd-expansion-panel-header-padding);background:var(--mrd-expansion-panel-header-background);color:var(--mrd-expansion-panel-header-color);cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;outline:none}[_nghost-%COMP%]:focus-visible{box-shadow:inset 0 0 0 2px currentColor}.mrd-expansion-panel-header-disabled[_nghost-%COMP%]{cursor:default;opacity:.5}.mrd-expansion-panel-header-inhalt[_ngcontent-%COMP%]{display:flex;flex:1 1 auto;align-items:center;min-width:0}.mrd-expansion-panel-header-pfeil[_ngcontent-%COMP%]{flex:0 0 auto;width:24px;height:24px;fill:currentColor;transition:transform var(--mrd-expansion-panel-dauer) ease}[aria-expanded=true][_nghost-%COMP%]   .mrd-expansion-panel-header-pfeil[_ngcontent-%COMP%]{transform:rotate(180deg)}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionPanelHeaderComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionPanelHeaderComponent, [{
         type: Component,
         args: [{ selector: 'mrd-expansion-panel-header', host: {
                     'role': 'button',
@@ -14227,16 +14377,15 @@ class MrdExpansionPanelHeaderComponent {
                     '(click)': 'umschalten()',
                     '(keydown.enter)': 'tasteGedrueckt($event)',
                     '(keydown.space)': 'tasteGedrueckt($event)'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-container *ngIf=\"!panel.hideToggle && panel.togglePosition === 'before'\" [ngTemplateOutlet]=\"pfeil\"></ng-container>\r\n<div class=\"mrd-expansion-panel-header-inhalt\">\r\n  <ng-content></ng-content>\r\n</div>\r\n<ng-container *ngIf=\"!panel.hideToggle && panel.togglePosition !== 'before'\" [ngTemplateOutlet]=\"pfeil\"></ng-container>\r\n\r\n<ng-template #pfeil>\r\n  <svg class=\"mrd-expansion-panel-header-pfeil\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n    <path d=\"M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z\"></path>\r\n  </svg>\r\n</ng-template>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;gap:16px;box-sizing:border-box;min-height:var(--mrd-expansion-panel-header-height);padding:var(--mrd-expansion-panel-header-padding);background:var(--mrd-expansion-panel-header-background);color:var(--mrd-expansion-panel-header-color);cursor:pointer;-webkit-user-select:none;user-select:none;outline:none}:host(:focus-visible){box-shadow:inset 0 0 0 2px currentColor}:host(.mrd-expansion-panel-header-disabled){cursor:default;opacity:.5}.mrd-expansion-panel-header-inhalt{display:flex;flex:1 1 auto;align-items:center;min-width:0}.mrd-expansion-panel-header-pfeil{flex:0 0 auto;width:24px;height:24px;fill:currentColor;transition:transform var(--mrd-expansion-panel-dauer) ease}:host([aria-expanded=true]) .mrd-expansion-panel-header-pfeil{transform:rotate(180deg)}\n"] }]
-    }], () => [{ type: MrdExpansionPanelComponent }, { type: i0.ChangeDetectorRef }], null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdExpansionPanelHeaderComponent, { className: "MrdExpansionPanelHeaderComponent", filePath: "lib/modules/mrd-expansion/components/mrd-expansion-panel-header/mrd-expansion-panel-header.component.ts", lineNumber: 25 }); })();
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-container *ngIf=\"!panel.hideToggle && panel.togglePosition === 'before'\" [ngTemplateOutlet]=\"pfeil\"></ng-container>\r\n<div class=\"mrd-expansion-panel-header-inhalt\">\r\n  <ng-content></ng-content>\r\n</div>\r\n<ng-container *ngIf=\"!panel.hideToggle && panel.togglePosition !== 'before'\" [ngTemplateOutlet]=\"pfeil\"></ng-container>\r\n\r\n<ng-template #pfeil>\r\n  <svg class=\"mrd-expansion-panel-header-pfeil\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n    <path d=\"M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z\"></path>\r\n  </svg>\r\n</ng-template>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;gap:16px;box-sizing:border-box;min-height:var(--mrd-expansion-panel-header-height);padding:var(--mrd-expansion-panel-header-padding);background:var(--mrd-expansion-panel-header-background);color:var(--mrd-expansion-panel-header-color);cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;outline:none}:host(:focus-visible){box-shadow:inset 0 0 0 2px currentColor}:host(.mrd-expansion-panel-header-disabled){cursor:default;opacity:.5}.mrd-expansion-panel-header-inhalt{display:flex;flex:1 1 auto;align-items:center;min-width:0}.mrd-expansion-panel-header-pfeil{flex:0 0 auto;width:24px;height:24px;fill:currentColor;transition:transform var(--mrd-expansion-panel-dauer) ease}:host([aria-expanded=true]) .mrd-expansion-panel-header-pfeil{transform:rotate(180deg)}\n"] }]
+    }], function () { return [{ type: MrdExpansionPanelComponent }, { type: i0.ChangeDetectorRef }]; }, null); })();
 
 class MrdExpansionModule {
-    /** @nocollapse */ static ɵfac = function MrdExpansionModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdExpansionModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdExpansionModule_Factory(t) { return new (t || MrdExpansionModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdExpansionModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdExpansionModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -14314,15 +14463,14 @@ class MrdSortDirective {
         }
         return this.clear ? '' : erste;
     }
-    /** @nocollapse */ static ɵfac = function MrdSortDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSortDirective)(); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdSortDirective, selectors: [["", "mrdSort", ""]], inputs: { sortierung: [0, "mrdSort", "sortierung"], start: [0, "mrdSortStart", "start"], clear: [2, "mrdSortClear", "clear", booleanAttribute], disabled: [2, "mrdSortDisabled", "disabled", booleanAttribute] }, outputs: { mrdSortChange: "mrdSortChange" }, exportAs: ["mrdSort"], standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdSortDirective_Factory(t) { return new (t || MrdSortDirective)(); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdSortDirective, selectors: [["", "mrdSort", ""]], inputs: { sortierung: ["mrdSort", "sortierung"], start: ["mrdSortStart", "start"], clear: ["mrdSortClear", "clear", booleanAttribute], disabled: ["mrdSortDisabled", "disabled", booleanAttribute] }, outputs: { mrdSortChange: "mrdSortChange" }, exportAs: ["mrdSort"], features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSortDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSortDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdSort]',
-                exportAs: 'mrdSort',
-                standalone: false
+                exportAs: 'mrdSort'
             }]
     }], null, { sortierung: [{
             type: Input,
@@ -14394,14 +14542,14 @@ class MrdSortHeaderComponent {
         event.preventDefault();
         this.sortieren();
     }
-    /** @nocollapse */ static ɵfac = function MrdSortHeaderComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSortHeaderComponent)(i0.ɵɵdirectiveInject(MrdSortDirective, 8), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdSortHeaderComponent_Factory(t) { return new (t || MrdSortHeaderComponent)(i0.ɵɵdirectiveInject(MrdSortDirective, 8), i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdSortHeaderComponent, selectors: [["", "mrd-sort-header", ""]], hostAttrs: [1, "mrd-sort-header"], hostVars: 8, hostBindings: function MrdSortHeaderComponent_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("click", function MrdSortHeaderComponent_click_HostBindingHandler() { return ctx.sortieren(); })("keydown.enter", function MrdSortHeaderComponent_keydown_enter_HostBindingHandler($event) { return ctx.tasteGedrueckt($event); })("keydown.space", function MrdSortHeaderComponent_keydown_space_HostBindingHandler($event) { return ctx.tasteGedrueckt($event); });
         } if (rf & 2) {
             i0.ɵɵattribute("aria-sort", ctx.ariaSort)("tabindex", ctx.gesperrt ? null : 0);
             i0.ɵɵstyleProp("--mrd-sort-pfeil-groesse", ctx.arrowSize || ctx.config.sort.arrowSize);
             i0.ɵɵclassProp("mrd-sort-header-aktiv", ctx.aktiv)("mrd-sort-header-disabled", ctx.gesperrt);
-        } }, inputs: { id: [0, "mrd-sort-header", "id"], start: "start", disabled: [2, "disabled", "disabled", booleanAttribute], arrowPosition: "arrowPosition", arrowSize: [2, "arrowSize", "arrowSize", sizeAttribute] }, standalone: false, attrs: _c0$4, ngContentSelectors: _c1$3, decls: 5, vars: 4, consts: [[1, "mrd-sort-header-container"], [1, "mrd-sort-header-inhalt"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "mrd-sort-header-pfeil"], ["d", "M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"]], template: function MrdSortHeaderComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { id: ["mrd-sort-header", "id"], start: "start", disabled: ["disabled", "disabled", booleanAttribute], arrowPosition: "arrowPosition", arrowSize: ["arrowSize", "arrowSize", sizeAttribute] }, features: [i0.ɵɵInputTransformsFeature], attrs: _c0$4, ngContentSelectors: _c1$3, decls: 5, vars: 4, consts: [[1, "mrd-sort-header-container"], [1, "mrd-sort-header-inhalt"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "mrd-sort-header-pfeil"], ["d", "M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"]], template: function MrdSortHeaderComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵelementStart(0, "span", 0)(1, "span", 1);
             i0.ɵɵprojection(2);
@@ -14414,9 +14562,9 @@ class MrdSortHeaderComponent {
             i0.ɵɵclassProp("mrd-sort-header-pfeil-vorne", ctx.arrowPosition === "before");
             i0.ɵɵadvance(3);
             i0.ɵɵclassProp("mrd-sort-header-pfeil-absteigend", ctx.absteigend);
-        } }, styles: ["[_nghost-%COMP%]{cursor:pointer;-webkit-user-select:none;user-select:none;outline:none}[_nghost-%COMP%]:focus-visible   .mrd-sort-header-container[_ngcontent-%COMP%]{box-shadow:0 0 0 2px currentColor;border-radius:2px}.mrd-sort-header-disabled[_nghost-%COMP%]{cursor:default}.mrd-sort-header-container[_ngcontent-%COMP%]{display:inline-flex;flex-direction:row;align-items:center;gap:4px;max-width:100%}.mrd-sort-header-container.mrd-sort-header-pfeil-vorne[_ngcontent-%COMP%]{flex-direction:row-reverse}.mrd-sort-header-inhalt[_ngcontent-%COMP%]{min-width:0}.mrd-sort-header-pfeil[_ngcontent-%COMP%]{flex:0 0 auto;width:var(--mrd-sort-pfeil-groesse);height:var(--mrd-sort-pfeil-groesse);fill:currentColor;opacity:0;transition:opacity .15s ease,transform .15s ease}.mrd-sort-header-pfeil.mrd-sort-header-pfeil-absteigend[_ngcontent-%COMP%]{transform:rotate(180deg)}[_nghost-%COMP%]:not(.mrd-sort-header-disabled):hover   .mrd-sort-header-pfeil[_ngcontent-%COMP%]{opacity:.5}.mrd-sort-header-aktiv[_nghost-%COMP%]   .mrd-sort-header-pfeil[_ngcontent-%COMP%]{opacity:1}"], changeDetection: 0 });
+        } }, styles: ["[_nghost-%COMP%]{cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;outline:none}[_nghost-%COMP%]:focus-visible   .mrd-sort-header-container[_ngcontent-%COMP%]{box-shadow:0 0 0 2px currentColor;border-radius:2px}.mrd-sort-header-disabled[_nghost-%COMP%]{cursor:default}.mrd-sort-header-container[_ngcontent-%COMP%]{display:inline-flex;flex-direction:row;align-items:center;gap:4px;max-width:100%}.mrd-sort-header-container.mrd-sort-header-pfeil-vorne[_ngcontent-%COMP%]{flex-direction:row-reverse}.mrd-sort-header-inhalt[_ngcontent-%COMP%]{min-width:0}.mrd-sort-header-pfeil[_ngcontent-%COMP%]{flex:0 0 auto;width:var(--mrd-sort-pfeil-groesse);height:var(--mrd-sort-pfeil-groesse);fill:currentColor;opacity:0;transition:opacity .15s ease,transform .15s ease}.mrd-sort-header-pfeil.mrd-sort-header-pfeil-absteigend[_ngcontent-%COMP%]{transform:rotate(180deg)}[_nghost-%COMP%]:not(.mrd-sort-header-disabled):hover   .mrd-sort-header-pfeil[_ngcontent-%COMP%]{opacity:.5}.mrd-sort-header-aktiv[_nghost-%COMP%]   .mrd-sort-header-pfeil[_ngcontent-%COMP%]{opacity:1}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSortHeaderComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSortHeaderComponent, [{
         type: Component,
         args: [{ selector: '[mrd-sort-header]', host: {
                     'class': 'mrd-sort-header',
@@ -14428,10 +14576,10 @@ class MrdSortHeaderComponent {
                     '(click)': 'sortieren()',
                     '(keydown.enter)': 'tasteGedrueckt($event)',
                     '(keydown.space)': 'tasteGedrueckt($event)'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<span class=\"mrd-sort-header-container\" [class.mrd-sort-header-pfeil-vorne]=\"arrowPosition === 'before'\">\r\n  <span class=\"mrd-sort-header-inhalt\"><ng-content></ng-content></span>\r\n  <svg class=\"mrd-sort-header-pfeil\" [class.mrd-sort-header-pfeil-absteigend]=\"absteigend\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n    <path d=\"M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z\"></path>\r\n  </svg>\r\n</span>\r\n", styles: [":host{cursor:pointer;-webkit-user-select:none;user-select:none;outline:none}:host(:focus-visible) .mrd-sort-header-container{box-shadow:0 0 0 2px currentColor;border-radius:2px}:host(.mrd-sort-header-disabled){cursor:default}.mrd-sort-header-container{display:inline-flex;flex-direction:row;align-items:center;gap:4px;max-width:100%}.mrd-sort-header-container.mrd-sort-header-pfeil-vorne{flex-direction:row-reverse}.mrd-sort-header-inhalt{min-width:0}.mrd-sort-header-pfeil{flex:0 0 auto;width:var(--mrd-sort-pfeil-groesse);height:var(--mrd-sort-pfeil-groesse);fill:currentColor;opacity:0;transition:opacity .15s ease,transform .15s ease}.mrd-sort-header-pfeil.mrd-sort-header-pfeil-absteigend{transform:rotate(180deg)}:host(:not(.mrd-sort-header-disabled):hover) .mrd-sort-header-pfeil{opacity:.5}:host(.mrd-sort-header-aktiv) .mrd-sort-header-pfeil{opacity:1}\n"] }]
-    }], () => [{ type: MrdSortDirective, decorators: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<span class=\"mrd-sort-header-container\" [class.mrd-sort-header-pfeil-vorne]=\"arrowPosition === 'before'\">\r\n  <span class=\"mrd-sort-header-inhalt\"><ng-content></ng-content></span>\r\n  <svg class=\"mrd-sort-header-pfeil\" [class.mrd-sort-header-pfeil-absteigend]=\"absteigend\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n    <path d=\"M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z\"></path>\r\n  </svg>\r\n</span>\r\n", styles: [":host{cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;outline:none}:host(:focus-visible) .mrd-sort-header-container{box-shadow:0 0 0 2px currentColor;border-radius:2px}:host(.mrd-sort-header-disabled){cursor:default}.mrd-sort-header-container{display:inline-flex;flex-direction:row;align-items:center;gap:4px;max-width:100%}.mrd-sort-header-container.mrd-sort-header-pfeil-vorne{flex-direction:row-reverse}.mrd-sort-header-inhalt{min-width:0}.mrd-sort-header-pfeil{flex:0 0 auto;width:var(--mrd-sort-pfeil-groesse);height:var(--mrd-sort-pfeil-groesse);fill:currentColor;opacity:0;transition:opacity .15s ease,transform .15s ease}.mrd-sort-header-pfeil.mrd-sort-header-pfeil-absteigend{transform:rotate(180deg)}:host(:not(.mrd-sort-header-disabled):hover) .mrd-sort-header-pfeil{opacity:.5}:host(.mrd-sort-header-aktiv) .mrd-sort-header-pfeil{opacity:1}\n"] }]
+    }], function () { return [{ type: MrdSortDirective, decorators: [{
                 type: Optional
-            }] }, { type: i0.ChangeDetectorRef }], { id: [{
+            }] }, { type: i0.ChangeDetectorRef }]; }, { id: [{
             type: Input,
             args: [{ alias: 'mrd-sort-header', required: true }]
         }], start: [{
@@ -14445,14 +14593,13 @@ class MrdSortHeaderComponent {
             type: Input,
             args: [{ transform: sizeAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdSortHeaderComponent, { className: "MrdSortHeaderComponent", filePath: "lib/modules/mrd-sort/components/mrd-sort-header/mrd-sort-header.component.ts", lineNumber: 31 }); })();
 
 class MrdSortModule {
-    /** @nocollapse */ static ɵfac = function MrdSortModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSortModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdSortModule_Factory(t) { return new (t || MrdSortModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdSortModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSortModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSortModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -14475,13 +14622,13 @@ class MrdSortModule {
 const MRD_MENU = new InjectionToken('MRD_MENU');
 
 const _c0$3 = ["mrd-menu-item", ""];
-const _c1$2 = ["*"];
 function MrdMenuItemComponent_mrd_icon_0_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon", 2);
 } if (rf & 2) {
     const ctx_r0 = i0.ɵɵnextContext();
     i0.ɵɵproperty("icon", ctx_r0.icon)("svgIcon", ctx_r0.svgIcon);
 } }
+const _c1$2 = ["*"];
 /**
  * Eintrag in einem `mrd-menu`, am besten auf einem `button`. Ein Klick schliesst das Menue.
  * Das Icon steht vor dem Text: `icon` fuer Symbole der IconFactory, `svgIcon` fuer registrierte Icons.
@@ -14509,13 +14656,13 @@ class MrdMenuItemComponent {
     hatFokus() {
         return document.activeElement === this.elementRef.nativeElement;
     }
-    /** @nocollapse */ static ɵfac = function MrdMenuItemComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdMenuItemComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(MRD_MENU, 8)); };
+    /** @nocollapse */ static ɵfac = function MrdMenuItemComponent_Factory(t) { return new (t || MrdMenuItemComponent)(i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(MRD_MENU, 8)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdMenuItemComponent, selectors: [["", "mrd-menu-item", ""]], hostAttrs: ["role", "menuitem", "tabindex", "-1", 1, "mrd-menu-item"], hostVars: 4, hostBindings: function MrdMenuItemComponent_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("click", function MrdMenuItemComponent_click_HostBindingHandler() { return ctx.geklickt(); });
         } if (rf & 2) {
             i0.ɵɵattribute("aria-disabled", ctx.disabled)("disabled", ctx.disabled && ctx.istButton ? "" : null);
             i0.ɵɵclassProp("mrd-menu-item-disabled", ctx.disabled);
-        } }, inputs: { icon: "icon", svgIcon: "svgIcon", disabled: [2, "disabled", "disabled", booleanAttribute] }, standalone: false, attrs: _c0$3, ngContentSelectors: _c1$2, decls: 3, vars: 1, consts: [["class", "mrd-menu-item-icon", "size", "20", 3, "icon", "svgIcon", 4, "ngIf"], [1, "mrd-menu-item-text"], ["size", "20", 1, "mrd-menu-item-icon", 3, "icon", "svgIcon"]], template: function MrdMenuItemComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { icon: "icon", svgIcon: "svgIcon", disabled: ["disabled", "disabled", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature], attrs: _c0$3, ngContentSelectors: _c1$2, decls: 3, vars: 1, consts: [["class", "mrd-menu-item-icon", "size", "20", 3, "icon", "svgIcon", 4, "ngIf"], [1, "mrd-menu-item-text"], ["size", "20", 1, "mrd-menu-item-icon", 3, "icon", "svgIcon"]], template: function MrdMenuItemComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵtemplate(0, MrdMenuItemComponent_mrd_icon_0_Template, 1, 2, "mrd-icon", 0);
             i0.ɵɵelementStart(1, "span", 1);
@@ -14525,7 +14672,7 @@ class MrdMenuItemComponent {
             i0.ɵɵproperty("ngIf", ctx.icon || ctx.svgIcon);
         } }, dependencies: [i1$1.NgIf, MrdIconComponent], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 16px;border:none;background:transparent;color:#293d4f;font:inherit;text-align:left;white-space:nowrap;cursor:pointer;outline:none}[_nghost-%COMP%]:hover, [_nghost-%COMP%]:focus-visible, [_nghost-%COMP%]:focus{background-color:#ebeff3}.mrd-menu-item-disabled[_nghost-%COMP%]{color:#949ea7;cursor:default;pointer-events:none;background:transparent}.mrd-menu-item-icon[_ngcontent-%COMP%]{flex:0 0 auto}.mrd-menu-item-text[_ngcontent-%COMP%]{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuItemComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuItemComponent, [{
         type: Component,
         args: [{ selector: '[mrd-menu-item]', host: {
                     'class': 'mrd-menu-item',
@@ -14536,13 +14683,13 @@ class MrdMenuItemComponent {
                     // Bei einem button verhindert erst das native Attribut, dass (click) des Nutzers ausloest
                     '[attr.disabled]': 'disabled && istButton ? "" : null',
                     '(click)': 'geklickt()'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<mrd-icon *ngIf=\"icon || svgIcon\" class=\"mrd-menu-item-icon\" [icon]=\"icon\" [svgIcon]=\"svgIcon\" size=\"20\"></mrd-icon>\r\n<span class=\"mrd-menu-item-text\"><ng-content></ng-content></span>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 16px;border:none;background:transparent;color:#293d4f;font:inherit;text-align:left;white-space:nowrap;cursor:pointer;outline:none}:host:hover,:host:focus-visible,:host:focus{background-color:#ebeff3}:host.mrd-menu-item-disabled{color:#949ea7;cursor:default;pointer-events:none;background:transparent}.mrd-menu-item-icon{flex:0 0 auto}.mrd-menu-item-text{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}\n"] }]
-    }], () => [{ type: i0.ElementRef }, { type: undefined, decorators: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<mrd-icon *ngIf=\"icon || svgIcon\" class=\"mrd-menu-item-icon\" [icon]=\"icon\" [svgIcon]=\"svgIcon\" size=\"20\"></mrd-icon>\r\n<span class=\"mrd-menu-item-text\"><ng-content></ng-content></span>\r\n", styles: [":host{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 16px;border:none;background:transparent;color:#293d4f;font:inherit;text-align:left;white-space:nowrap;cursor:pointer;outline:none}:host:hover,:host:focus-visible,:host:focus{background-color:#ebeff3}:host.mrd-menu-item-disabled{color:#949ea7;cursor:default;pointer-events:none;background:transparent}.mrd-menu-item-icon{flex:0 0 auto}.mrd-menu-item-text{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}\n"] }]
+    }], function () { return [{ type: i0.ElementRef }, { type: undefined, decorators: [{
                 type: Optional
             }, {
                 type: Inject,
                 args: [MRD_MENU]
-            }] }], { icon: [{
+            }] }]; }, { icon: [{
             type: Input
         }], svgIcon: [{
             type: Input
@@ -14550,19 +14697,18 @@ class MrdMenuItemComponent {
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdMenuItemComponent, { className: "MrdMenuItemComponent", filePath: "lib/modules/mrd-menu/components/mrd-menu-item/mrd-menu-item.component.ts", lineNumber: 26 }); })();
 
-const _c0$2 = ["*"];
 function MrdMenuComponent_ng_template_0_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r2 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "div", 0);
-    i0.ɵɵlistener("keydown", function MrdMenuComponent_ng_template_0_Template_div_keydown_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.tasteGedrueckt($event)); });
+    i0.ɵɵlistener("keydown", function MrdMenuComponent_ng_template_0_Template_div_keydown_0_listener($event) { i0.ɵɵrestoreView(_r2); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.tasteGedrueckt($event)); });
     i0.ɵɵprojection(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("ngClass", ctx_r1.panelClass);
+    const ctx_r0 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("ngClass", ctx_r0.panelClass);
 } }
+const _c0$2 = ["*"];
 /**
  * Aufklappmenue, das ueber `[mrdMenuTriggerFor]` geoeffnet wird. Der Inhalt erscheint erst beim Oeffnen im Overlay.
  *
@@ -14618,7 +14764,7 @@ class MrdMenuComponent {
     aktiveEintraege() {
         return this.eintraege ? this.eintraege.filter((eintrag) => !eintrag.disabled) : [];
     }
-    /** @nocollapse */ static ɵfac = function MrdMenuComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdMenuComponent)(); };
+    /** @nocollapse */ static ɵfac = function MrdMenuComponent_Factory(t) { return new (t || MrdMenuComponent)(); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdMenuComponent, selectors: [["mrd-menu"]], contentQueries: function MrdMenuComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdMenuItemComponent, 5);
         } if (rf & 2) {
@@ -14629,14 +14775,14 @@ class MrdMenuComponent {
         } if (rf & 2) {
             let _t;
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.panelTemplate = _t.first);
-        } }, inputs: { xPosition: "xPosition", yPosition: "yPosition", panelClass: "panelClass" }, outputs: { opened: "opened", closed: "closed" }, exportAs: ["mrdMenu"], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: MRD_MENU, useExisting: MrdMenuComponent }])], ngContentSelectors: _c0$2, decls: 1, vars: 0, consts: [["role", "menu", 1, "mrd-menu-panel", 3, "keydown", "ngClass"]], template: function MrdMenuComponent_Template(rf, ctx) { if (rf & 1) {
+        } }, inputs: { xPosition: "xPosition", yPosition: "yPosition", panelClass: "panelClass" }, outputs: { opened: "opened", closed: "closed" }, exportAs: ["mrdMenu"], features: [i0.ɵɵProvidersFeature([{ provide: MRD_MENU, useExisting: MrdMenuComponent }])], ngContentSelectors: _c0$2, decls: 1, vars: 0, consts: [["role", "menu", 1, "mrd-menu-panel", 3, "ngClass", "keydown"]], template: function MrdMenuComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef();
             i0.ɵɵtemplate(0, MrdMenuComponent_ng_template_0_Template, 2, 1, "ng-template");
         } }, dependencies: [i1$1.NgClass], styles: [".mrd-menu-panel[_ngcontent-%COMP%]{display:flex;flex-direction:column;min-width:180px;max-width:320px;max-height:calc(100vh - 48px);overflow-y:auto;padding:8px 0;background-color:#fff;color:#293d4f;border-radius:8px;box-shadow:0 4px 16px #16222e33;outline:none}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-menu', exportAs: 'mrdMenu', providers: [{ provide: MRD_MENU, useExisting: MrdMenuComponent }], changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<ng-template>\r\n  <div class=\"mrd-menu-panel\" [ngClass]=\"panelClass\" role=\"menu\" (keydown)=\"tasteGedrueckt($event)\">\r\n    <ng-content></ng-content>\r\n  </div>\r\n</ng-template>\r\n", styles: [".mrd-menu-panel{display:flex;flex-direction:column;min-width:180px;max-width:320px;max-height:calc(100vh - 48px);overflow-y:auto;padding:8px 0;background-color:#fff;color:#293d4f;border-radius:8px;box-shadow:0 4px 16px #16222e33;outline:none}\n"] }]
+        args: [{ selector: 'mrd-menu', exportAs: 'mrdMenu', providers: [{ provide: MRD_MENU, useExisting: MrdMenuComponent }], changeDetection: ChangeDetectionStrategy.OnPush, template: "<ng-template>\r\n  <div class=\"mrd-menu-panel\" [ngClass]=\"panelClass\" role=\"menu\" (keydown)=\"tasteGedrueckt($event)\">\r\n    <ng-content></ng-content>\r\n  </div>\r\n</ng-template>\r\n", styles: [".mrd-menu-panel{display:flex;flex-direction:column;min-width:180px;max-width:320px;max-height:calc(100vh - 48px);overflow-y:auto;padding:8px 0;background-color:#fff;color:#293d4f;border-radius:8px;box-shadow:0 4px 16px #16222e33;outline:none}\n"] }]
     }], null, { panelTemplate: [{
             type: ViewChild,
             args: [TemplateRef, { static: true }]
@@ -14654,20 +14800,18 @@ class MrdMenuComponent {
         }], closed: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdMenuComponent, { className: "MrdMenuComponent", filePath: "lib/modules/mrd-menu/components/mrd-menu/mrd-menu.component.ts", lineNumber: 21 }); })();
 
 /** Trennlinie zwischen Gruppen von Menueeintraegen */
 class MrdMenuDividerComponent {
-    /** @nocollapse */ static ɵfac = function MrdMenuDividerComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdMenuDividerComponent)(); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdMenuDividerComponent, selectors: [["mrd-menu-divider"]], hostAttrs: ["role", "separator"], standalone: false, decls: 0, vars: 0, template: function MrdMenuDividerComponent_Template(rf, ctx) { }, styles: ["[_nghost-%COMP%]{display:block;height:1px;margin:8px 0;background-color:#d8dfe8}"], changeDetection: 0 });
+    /** @nocollapse */ static ɵfac = function MrdMenuDividerComponent_Factory(t) { return new (t || MrdMenuDividerComponent)(); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdMenuDividerComponent, selectors: [["mrd-menu-divider"]], hostAttrs: ["role", "separator"], decls: 0, vars: 0, template: function MrdMenuDividerComponent_Template(rf, ctx) { }, styles: ["[_nghost-%COMP%]{display:block;height:1px;margin:8px 0;background-color:#d8dfe8}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuDividerComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuDividerComponent, [{
         type: Component,
         args: [{ selector: 'mrd-menu-divider', template: '', host: {
                     'role': 'separator'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, styles: [":host{display:block;height:1px;margin:8px 0;background-color:#d8dfe8}\n"] }]
+                }, changeDetection: ChangeDetectionStrategy.OnPush, styles: [":host{display:block;height:1px;margin:8px 0;background-color:#d8dfe8}\n"] }]
     }], null, null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdMenuDividerComponent, { className: "MrdMenuDividerComponent", filePath: "lib/modules/mrd-menu/components/mrd-menu-divider/mrd-menu-divider.component.ts", lineNumber: 14 }); })();
 
 /**
  * Oeffnet ein `mrd-menu` beim Klick auf das Element (auch auf `mrd-s-button`) in einem Overlay.
@@ -14769,14 +14913,14 @@ class MrdMenuTriggerDirective {
             { ...dann, originX: gegenOriginX, overlayX: gegenOriginX }
         ];
     }
-    /** @nocollapse */ static ɵfac = function MrdMenuTriggerDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdMenuTriggerDirective)(i0.ɵɵdirectiveInject(i1$2.Overlay), i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.ViewContainerRef)); };
+    /** @nocollapse */ static ɵfac = function MrdMenuTriggerDirective_Factory(t) { return new (t || MrdMenuTriggerDirective)(i0.ɵɵdirectiveInject(i1$2.Overlay), i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.ViewContainerRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdMenuTriggerDirective, selectors: [["", "mrdMenuTriggerFor", ""]], hostAttrs: ["aria-haspopup", "menu"], hostVars: 2, hostBindings: function MrdMenuTriggerDirective_HostBindings(rf, ctx) { if (rf & 1) {
             i0.ɵɵlistener("click", function MrdMenuTriggerDirective_click_HostBindingHandler() { return ctx.toggle(); });
         } if (rf & 2) {
             i0.ɵɵattribute("aria-expanded", ctx.offen)("aria-disabled", ctx.disabled || null);
-        } }, inputs: { menu: [0, "mrdMenuTriggerFor", "menu"], disabled: [2, "mrdMenuTriggerDisabled", "disabled", booleanAttribute] }, outputs: { menuOpened: "menuOpened", menuClosed: "menuClosed" }, exportAs: ["mrdMenuTrigger"], standalone: false });
+        } }, inputs: { menu: ["mrdMenuTriggerFor", "menu"], disabled: ["mrdMenuTriggerDisabled", "disabled", booleanAttribute] }, outputs: { menuOpened: "menuOpened", menuClosed: "menuClosed" }, exportAs: ["mrdMenuTrigger"], features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuTriggerDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuTriggerDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdMenuTriggerFor]',
@@ -14786,10 +14930,9 @@ class MrdMenuTriggerDirective {
                     '[attr.aria-expanded]': 'offen',
                     '[attr.aria-disabled]': 'disabled || null',
                     '(click)': 'toggle()'
-                },
-                standalone: false
+                }
             }]
-    }], () => [{ type: i1$2.Overlay }, { type: i0.ElementRef }, { type: i0.ViewContainerRef }], { menu: [{
+    }], function () { return [{ type: i1$2.Overlay }, { type: i0.ElementRef }, { type: i0.ViewContainerRef }]; }, { menu: [{
             type: Input,
             args: [{ alias: 'mrdMenuTriggerFor', required: true }]
         }], disabled: [{
@@ -14802,13 +14945,13 @@ class MrdMenuTriggerDirective {
         }] }); })();
 
 class MrdMenuModule {
-    /** @nocollapse */ static ɵfac = function MrdMenuModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdMenuModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdMenuModule_Factory(t) { return new (t || MrdMenuModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdMenuModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             OverlayModule,
             MrdIconModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdMenuModule, [{
         type: NgModule,
         args: [{
                 declarations: [
@@ -14842,20 +14985,6 @@ class MrdMenuModule {
 
 const _c0$1 = [[["caption"]], [["colgroup"], ["col"]]];
 const _c1$1 = ["caption", "colgroup, col"];
-function MrdTableComponent_Conditional_2_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "thead", 0);
-    i0.ɵɵelementContainer(1, 1);
-    i0.ɵɵelementEnd();
-    i0.ɵɵelementStart(2, "tbody", 0);
-    i0.ɵɵelementContainer(3, 2)(4, 3);
-    i0.ɵɵelementEnd();
-    i0.ɵɵelementStart(5, "tfoot", 0);
-    i0.ɵɵelementContainer(6, 4);
-    i0.ɵɵelementEnd();
-} }
-function MrdTableComponent_Conditional_3_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementContainer(0, 1)(1, 2)(2, 3)(3, 4);
-} }
 /**
  * Tabelle auf Basis der CDK-Tabelle, als natives `<table mrd-table>` oder als Element `<mrd-table>`.
  * `dataSource` nimmt ein Array, ein Observable oder eine `MrdTableDataSource`; sortiert wird mit `mrdSort` + `mrd-sort-header`.
@@ -14870,25 +14999,24 @@ class MrdTableComponent extends CdkTable {
     needsPositionStickyOnElement = false;
     /** Vertikale Linien zwischen allen Spalten; einzelne Linien ueber `trennlinieVor`/`trennlinieNach` an `mrdColumnDef` */
     spaltenTrennlinien = false;
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdTableComponent_BaseFactory; return function MrdTableComponent_Factory(__ngFactoryType__) { return (ɵMrdTableComponent_BaseFactory || (ɵMrdTableComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdTableComponent)))(__ngFactoryType__ || MrdTableComponent); }; })();
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdTableComponent_BaseFactory; return function MrdTableComponent_Factory(t) { return (ɵMrdTableComponent_BaseFactory || (ɵMrdTableComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdTableComponent)))(t || MrdTableComponent); }; }();
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdTableComponent, selectors: [["mrd-table"], ["table", "mrd-table", ""]], hostAttrs: ["ngSkipHydration", "", 1, "mrd-table"], hostVars: 4, hostBindings: function MrdTableComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("mrd-table-fixed-layout", ctx.fixedLayout)("mrd-table-spaltenlinien", ctx.spaltenTrennlinien);
-        } }, inputs: { spaltenTrennlinien: [2, "spaltenTrennlinien", "spaltenTrennlinien", booleanAttribute] }, exportAs: ["mrdTable"], standalone: false, features: [i0.ɵɵProvidersFeature([
+        } }, inputs: { spaltenTrennlinien: ["spaltenTrennlinien", "spaltenTrennlinien", booleanAttribute] }, exportAs: ["mrdTable"], features: [i0.ɵɵProvidersFeature([
                 { provide: CdkTable, useExisting: MrdTableComponent },
                 { provide: CDK_TABLE, useExisting: MrdTableComponent },
+                { provide: _COALESCED_STYLE_SCHEDULER, useClass: _CoalescedStyleScheduler },
+                { provide: _VIEW_REPEATER_STRATEGY, useClass: _DisposeViewRepeaterStrategy },
                 // Verschachtelte Tabellen sollen nicht den Sticky-Listener dieser Tabelle erben
                 { provide: STICKY_POSITIONING_LISTENER, useValue: null }
-            ]), i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c1$1, decls: 4, vars: 1, consts: [["role", "rowgroup"], ["headerRowOutlet", ""], ["rowOutlet", ""], ["noDataRowOutlet", ""], ["footerRowOutlet", ""]], template: function MrdTableComponent_Template(rf, ctx) { if (rf & 1) {
+            ]), i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], ngContentSelectors: _c1$1, decls: 6, vars: 0, consts: [["headerRowOutlet", ""], ["rowOutlet", ""], ["noDataRowOutlet", ""], ["footerRowOutlet", ""]], template: function MrdTableComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵprojectionDef(_c0$1);
             i0.ɵɵprojection(0);
             i0.ɵɵprojection(1, 1);
-            i0.ɵɵconditionalCreate(2, MrdTableComponent_Conditional_2_Template, 7, 0)(3, MrdTableComponent_Conditional_3_Template, 4, 0);
-        } if (rf & 2) {
-            i0.ɵɵadvance(2);
-            i0.ɵɵconditional(ctx._isNativeHtmlTable ? 2 : 3);
+            i0.ɵɵelementContainer(2, 0)(3, 1)(4, 2)(5, 3);
         } }, dependencies: [i1$4.DataRowOutlet, i1$4.HeaderRowOutlet, i1$4.FooterRowOutlet, i1$4.NoDataRowOutlet], styles: [".mrd-table{--mrd-table-hintergrund: #FFFFFF;--mrd-table-kopf-hintergrund: #FFFFFF;--mrd-table-kopf-farbe: #293D4F;--mrd-table-farbe: #293D4F;--mrd-table-linie: #D8DFE8;--mrd-table-zeile-hover: #EBEFF3;--mrd-table-zelle-padding: 8px 16px;--mrd-table-kopf-padding: 12px 16px;--mrd-table-spaltenlinie: var(--mrd-table-linie);--mrd-table-spaltenlinie-breite: 1px;border-collapse:separate;border-spacing:0;min-width:100%;background-color:var(--mrd-table-hintergrund);color:var(--mrd-table-farbe)}.mrd-table.mrd-table-fixed-layout{table-layout:fixed}.mrd-table thead,.mrd-table tbody,.mrd-table tfoot{background:inherit}.mrd-table .mrd-header-cell,.mrd-table .mrd-cell,.mrd-table .mrd-footer-cell{box-sizing:border-box;text-align:left;vertical-align:middle}.mrd-table .mrd-header-row{background-color:var(--mrd-table-kopf-hintergrund)}.mrd-table .mrd-header-cell{padding:var(--mrd-table-kopf-padding);font-weight:700;color:var(--mrd-table-kopf-farbe);white-space:nowrap;border-bottom:2px solid var(--mrd-table-linie);background-color:var(--mrd-table-kopf-hintergrund)}.mrd-table .mrd-cell,.mrd-table .mrd-footer-cell{padding:var(--mrd-table-zelle-padding);border-bottom:1px solid var(--mrd-table-linie);background:inherit}.mrd-table .mrd-row{background-color:var(--mrd-table-hintergrund)}.mrd-table .mrd-row:hover{background-color:var(--mrd-table-zeile-hover)}.mrd-table .mrd-row:last-child .mrd-cell{border-bottom:none}.mrd-table .mrd-footer-row{background-color:var(--mrd-table-hintergrund);font-weight:700}.mrd-table .mrd-footer-row .mrd-footer-cell{border-top:2px solid var(--mrd-table-linie);border-bottom:none}.mrd-table .mrd-header-row:has(+.mrd-header-row) .mrd-header-cell{border-bottom-width:1px}.mrd-table .mrd-footer-row+.mrd-footer-row .mrd-footer-cell{border-top-width:1px}.mrd-table.mrd-table-spaltenlinien .mrd-header-cell:not(:last-child),.mrd-table.mrd-table-spaltenlinien .mrd-cell:not(:last-child),.mrd-table.mrd-table-spaltenlinien .mrd-footer-cell:not(:last-child){border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-table-sticky-border-elem-left{border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-table-sticky-border-elem-right,.mrd-table .mrd-trennlinie-vor{border-left:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-trennlinie-nach{border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-header-cell[colspan]{text-align:center}.mrd-table .mrd-no-data-row{color:#949ea7}.mrd-table .mrd-no-data-row>td,.mrd-table .mrd-no-data-row>*{padding:var(--mrd-table-zelle-padding)}.mrd-table.mrd-table-virtual .mrd-row{height:var(--mrd-table-zeilen-hoehe);box-sizing:border-box}.mrd-table.mrd-table-virtual .mrd-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-table .mrd-table-virtual-platzhalter,.mrd-table .mrd-table-virtual-platzhalter>td{padding:0;border:none;background:transparent}.mrd-table .mrd-table-sticky{position:sticky!important;z-index:1}mrd-table.mrd-table{display:block}mrd-table.mrd-table .mrd-header-row,mrd-table.mrd-table .mrd-row,mrd-table.mrd-table .mrd-footer-row{display:flex;align-items:stretch}mrd-table.mrd-table .mrd-header-cell,mrd-table.mrd-table .mrd-cell,mrd-table.mrd-table .mrd-footer-cell{display:flex;flex:1 1 0;align-items:center;min-width:0;overflow:hidden}\n"], encapsulation: 2 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTableComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTableComponent, [{
         type: Component,
         args: [{ selector: 'mrd-table, table[mrd-table]', exportAs: 'mrdTable', host: {
                     'class': 'mrd-table',
@@ -14898,99 +15026,94 @@ class MrdTableComponent extends CdkTable {
                 }, providers: [
                     { provide: CdkTable, useExisting: MrdTableComponent },
                     { provide: CDK_TABLE, useExisting: MrdTableComponent },
+                    { provide: _COALESCED_STYLE_SCHEDULER, useClass: _CoalescedStyleScheduler },
+                    { provide: _VIEW_REPEATER_STRATEGY, useClass: _DisposeViewRepeaterStrategy },
                     // Verschachtelte Tabellen sollen nicht den Sticky-Listener dieser Tabelle erben
                     { provide: STICKY_POSITIONING_LISTENER, useValue: null }
-                ], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, standalone: false, template: "<ng-content select=\"caption\"></ng-content>\r\n<ng-content select=\"colgroup, col\"></ng-content>\r\n<!-- In CDK 21 legt die CDK-Tabelle thead/tbody/tfoot nicht mehr selbst an, das Template muss sie rendern (wie MatTable) -->\r\n@if (_isNativeHtmlTable) {\r\n  <thead role=\"rowgroup\">\r\n    <ng-container headerRowOutlet></ng-container>\r\n  </thead>\r\n  <tbody role=\"rowgroup\">\r\n    <ng-container rowOutlet></ng-container>\r\n    <ng-container noDataRowOutlet></ng-container>\r\n  </tbody>\r\n  <tfoot role=\"rowgroup\">\r\n    <ng-container footerRowOutlet></ng-container>\r\n  </tfoot>\r\n} @else {\r\n  <ng-container headerRowOutlet></ng-container>\r\n  <ng-container rowOutlet></ng-container>\r\n  <ng-container noDataRowOutlet></ng-container>\r\n  <ng-container footerRowOutlet></ng-container>\r\n}\r\n", styles: [".mrd-table{--mrd-table-hintergrund: #FFFFFF;--mrd-table-kopf-hintergrund: #FFFFFF;--mrd-table-kopf-farbe: #293D4F;--mrd-table-farbe: #293D4F;--mrd-table-linie: #D8DFE8;--mrd-table-zeile-hover: #EBEFF3;--mrd-table-zelle-padding: 8px 16px;--mrd-table-kopf-padding: 12px 16px;--mrd-table-spaltenlinie: var(--mrd-table-linie);--mrd-table-spaltenlinie-breite: 1px;border-collapse:separate;border-spacing:0;min-width:100%;background-color:var(--mrd-table-hintergrund);color:var(--mrd-table-farbe)}.mrd-table.mrd-table-fixed-layout{table-layout:fixed}.mrd-table thead,.mrd-table tbody,.mrd-table tfoot{background:inherit}.mrd-table .mrd-header-cell,.mrd-table .mrd-cell,.mrd-table .mrd-footer-cell{box-sizing:border-box;text-align:left;vertical-align:middle}.mrd-table .mrd-header-row{background-color:var(--mrd-table-kopf-hintergrund)}.mrd-table .mrd-header-cell{padding:var(--mrd-table-kopf-padding);font-weight:700;color:var(--mrd-table-kopf-farbe);white-space:nowrap;border-bottom:2px solid var(--mrd-table-linie);background-color:var(--mrd-table-kopf-hintergrund)}.mrd-table .mrd-cell,.mrd-table .mrd-footer-cell{padding:var(--mrd-table-zelle-padding);border-bottom:1px solid var(--mrd-table-linie);background:inherit}.mrd-table .mrd-row{background-color:var(--mrd-table-hintergrund)}.mrd-table .mrd-row:hover{background-color:var(--mrd-table-zeile-hover)}.mrd-table .mrd-row:last-child .mrd-cell{border-bottom:none}.mrd-table .mrd-footer-row{background-color:var(--mrd-table-hintergrund);font-weight:700}.mrd-table .mrd-footer-row .mrd-footer-cell{border-top:2px solid var(--mrd-table-linie);border-bottom:none}.mrd-table .mrd-header-row:has(+.mrd-header-row) .mrd-header-cell{border-bottom-width:1px}.mrd-table .mrd-footer-row+.mrd-footer-row .mrd-footer-cell{border-top-width:1px}.mrd-table.mrd-table-spaltenlinien .mrd-header-cell:not(:last-child),.mrd-table.mrd-table-spaltenlinien .mrd-cell:not(:last-child),.mrd-table.mrd-table-spaltenlinien .mrd-footer-cell:not(:last-child){border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-table-sticky-border-elem-left{border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-table-sticky-border-elem-right,.mrd-table .mrd-trennlinie-vor{border-left:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-trennlinie-nach{border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-header-cell[colspan]{text-align:center}.mrd-table .mrd-no-data-row{color:#949ea7}.mrd-table .mrd-no-data-row>td,.mrd-table .mrd-no-data-row>*{padding:var(--mrd-table-zelle-padding)}.mrd-table.mrd-table-virtual .mrd-row{height:var(--mrd-table-zeilen-hoehe);box-sizing:border-box}.mrd-table.mrd-table-virtual .mrd-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-table .mrd-table-virtual-platzhalter,.mrd-table .mrd-table-virtual-platzhalter>td{padding:0;border:none;background:transparent}.mrd-table .mrd-table-sticky{position:sticky!important;z-index:1}mrd-table.mrd-table{display:block}mrd-table.mrd-table .mrd-header-row,mrd-table.mrd-table .mrd-row,mrd-table.mrd-table .mrd-footer-row{display:flex;align-items:stretch}mrd-table.mrd-table .mrd-header-cell,mrd-table.mrd-table .mrd-cell,mrd-table.mrd-table .mrd-footer-cell{display:flex;flex:1 1 0;align-items:center;min-width:0;overflow:hidden}\n"] }]
+                ], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, template: "<ng-content select=\"caption\"></ng-content>\r\n<ng-content select=\"colgroup, col\"></ng-content>\r\n<ng-container headerRowOutlet></ng-container>\r\n<ng-container rowOutlet></ng-container>\r\n<ng-container noDataRowOutlet></ng-container>\r\n<ng-container footerRowOutlet></ng-container>\r\n", styles: [".mrd-table{--mrd-table-hintergrund: #FFFFFF;--mrd-table-kopf-hintergrund: #FFFFFF;--mrd-table-kopf-farbe: #293D4F;--mrd-table-farbe: #293D4F;--mrd-table-linie: #D8DFE8;--mrd-table-zeile-hover: #EBEFF3;--mrd-table-zelle-padding: 8px 16px;--mrd-table-kopf-padding: 12px 16px;--mrd-table-spaltenlinie: var(--mrd-table-linie);--mrd-table-spaltenlinie-breite: 1px;border-collapse:separate;border-spacing:0;min-width:100%;background-color:var(--mrd-table-hintergrund);color:var(--mrd-table-farbe)}.mrd-table.mrd-table-fixed-layout{table-layout:fixed}.mrd-table thead,.mrd-table tbody,.mrd-table tfoot{background:inherit}.mrd-table .mrd-header-cell,.mrd-table .mrd-cell,.mrd-table .mrd-footer-cell{box-sizing:border-box;text-align:left;vertical-align:middle}.mrd-table .mrd-header-row{background-color:var(--mrd-table-kopf-hintergrund)}.mrd-table .mrd-header-cell{padding:var(--mrd-table-kopf-padding);font-weight:700;color:var(--mrd-table-kopf-farbe);white-space:nowrap;border-bottom:2px solid var(--mrd-table-linie);background-color:var(--mrd-table-kopf-hintergrund)}.mrd-table .mrd-cell,.mrd-table .mrd-footer-cell{padding:var(--mrd-table-zelle-padding);border-bottom:1px solid var(--mrd-table-linie);background:inherit}.mrd-table .mrd-row{background-color:var(--mrd-table-hintergrund)}.mrd-table .mrd-row:hover{background-color:var(--mrd-table-zeile-hover)}.mrd-table .mrd-row:last-child .mrd-cell{border-bottom:none}.mrd-table .mrd-footer-row{background-color:var(--mrd-table-hintergrund);font-weight:700}.mrd-table .mrd-footer-row .mrd-footer-cell{border-top:2px solid var(--mrd-table-linie);border-bottom:none}.mrd-table .mrd-header-row:has(+.mrd-header-row) .mrd-header-cell{border-bottom-width:1px}.mrd-table .mrd-footer-row+.mrd-footer-row .mrd-footer-cell{border-top-width:1px}.mrd-table.mrd-table-spaltenlinien .mrd-header-cell:not(:last-child),.mrd-table.mrd-table-spaltenlinien .mrd-cell:not(:last-child),.mrd-table.mrd-table-spaltenlinien .mrd-footer-cell:not(:last-child){border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-table-sticky-border-elem-left{border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-table-sticky-border-elem-right,.mrd-table .mrd-trennlinie-vor{border-left:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-trennlinie-nach{border-right:var(--mrd-table-spaltenlinie-breite) solid var(--mrd-table-spaltenlinie)}.mrd-table .mrd-header-cell[colspan]{text-align:center}.mrd-table .mrd-no-data-row{color:#949ea7}.mrd-table .mrd-no-data-row>td,.mrd-table .mrd-no-data-row>*{padding:var(--mrd-table-zelle-padding)}.mrd-table.mrd-table-virtual .mrd-row{height:var(--mrd-table-zeilen-hoehe);box-sizing:border-box}.mrd-table.mrd-table-virtual .mrd-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrd-table .mrd-table-virtual-platzhalter,.mrd-table .mrd-table-virtual-platzhalter>td{padding:0;border:none;background:transparent}.mrd-table .mrd-table-sticky{position:sticky!important;z-index:1}mrd-table.mrd-table{display:block}mrd-table.mrd-table .mrd-header-row,mrd-table.mrd-table .mrd-row,mrd-table.mrd-table .mrd-footer-row{display:flex;align-items:stretch}mrd-table.mrd-table .mrd-header-cell,mrd-table.mrd-table .mrd-cell,mrd-table.mrd-table .mrd-footer-cell{display:flex;flex:1 1 0;align-items:center;min-width:0;overflow:hidden}\n"] }]
     }], null, { spaltenTrennlinien: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdTableComponent, { className: "MrdTableComponent", filePath: "lib/modules/mrd-table/components/mrd-table/mrd-table.component.ts", lineNumber: 36 }); })();
 
 // Default statt OnPush aus demselben Grund wie bei MrdTableComponent
 /** Kopfzeile, gerendert aus `*mrdHeaderRowDef` */
 class MrdHeaderRowComponent extends CdkHeaderRow {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdHeaderRowComponent_BaseFactory; return function MrdHeaderRowComponent_Factory(__ngFactoryType__) { return (ɵMrdHeaderRowComponent_BaseFactory || (ɵMrdHeaderRowComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdHeaderRowComponent)))(__ngFactoryType__ || MrdHeaderRowComponent); }; })();
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdHeaderRowComponent, selectors: [["mrd-header-row"], ["tr", "mrd-header-row", ""]], hostAttrs: ["role", "row", 1, "mrd-header-row"], exportAs: ["mrdHeaderRow"], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkHeaderRow, useExisting: MrdHeaderRowComponent }]), i0.ɵɵInheritDefinitionFeature], decls: 1, vars: 0, consts: [["cdkCellOutlet", ""]], template: function MrdHeaderRowComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdHeaderRowComponent_BaseFactory; return function MrdHeaderRowComponent_Factory(t) { return (ɵMrdHeaderRowComponent_BaseFactory || (ɵMrdHeaderRowComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdHeaderRowComponent)))(t || MrdHeaderRowComponent); }; }();
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdHeaderRowComponent, selectors: [["mrd-header-row"], ["tr", "mrd-header-row", ""]], hostAttrs: ["role", "row", 1, "mrd-header-row"], exportAs: ["mrdHeaderRow"], features: [i0.ɵɵProvidersFeature([{ provide: CdkHeaderRow, useExisting: MrdHeaderRowComponent }]), i0.ɵɵInheritDefinitionFeature], decls: 1, vars: 0, consts: [["cdkCellOutlet", ""]], template: function MrdHeaderRowComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementContainer(0, 0);
         } }, dependencies: [i1$4.CdkCellOutlet], encapsulation: 2 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderRowComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderRowComponent, [{
         type: Component,
         args: [{ selector: 'mrd-header-row, tr[mrd-header-row]', exportAs: 'mrdHeaderRow', host: {
                     'class': 'mrd-header-row',
                     'role': 'row'
-                }, providers: [{ provide: CdkHeaderRow, useExisting: MrdHeaderRowComponent }], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, standalone: false, template: "<ng-container cdkCellOutlet></ng-container>\r\n" }]
+                }, providers: [{ provide: CdkHeaderRow, useExisting: MrdHeaderRowComponent }], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, template: "<ng-container cdkCellOutlet></ng-container>\r\n" }]
     }], null, null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdHeaderRowComponent, { className: "MrdHeaderRowComponent", filePath: "lib/modules/mrd-table/components/mrd-row/mrd-row.component.ts", lineNumber: 21 }); })();
 /** Fusszeile, gerendert aus `*mrdFooterRowDef` */
 class MrdFooterRowComponent extends CdkFooterRow {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdFooterRowComponent_BaseFactory; return function MrdFooterRowComponent_Factory(__ngFactoryType__) { return (ɵMrdFooterRowComponent_BaseFactory || (ɵMrdFooterRowComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdFooterRowComponent)))(__ngFactoryType__ || MrdFooterRowComponent); }; })();
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdFooterRowComponent, selectors: [["mrd-footer-row"], ["tr", "mrd-footer-row", ""]], hostAttrs: ["role", "row", 1, "mrd-footer-row"], exportAs: ["mrdFooterRow"], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkFooterRow, useExisting: MrdFooterRowComponent }]), i0.ɵɵInheritDefinitionFeature], decls: 1, vars: 0, consts: [["cdkCellOutlet", ""]], template: function MrdFooterRowComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdFooterRowComponent_BaseFactory; return function MrdFooterRowComponent_Factory(t) { return (ɵMrdFooterRowComponent_BaseFactory || (ɵMrdFooterRowComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdFooterRowComponent)))(t || MrdFooterRowComponent); }; }();
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdFooterRowComponent, selectors: [["mrd-footer-row"], ["tr", "mrd-footer-row", ""]], hostAttrs: ["role", "row", 1, "mrd-footer-row"], exportAs: ["mrdFooterRow"], features: [i0.ɵɵProvidersFeature([{ provide: CdkFooterRow, useExisting: MrdFooterRowComponent }]), i0.ɵɵInheritDefinitionFeature], decls: 1, vars: 0, consts: [["cdkCellOutlet", ""]], template: function MrdFooterRowComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementContainer(0, 0);
         } }, dependencies: [i1$4.CdkCellOutlet], encapsulation: 2 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterRowComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterRowComponent, [{
         type: Component,
         args: [{ selector: 'mrd-footer-row, tr[mrd-footer-row]', exportAs: 'mrdFooterRow', host: {
                     'class': 'mrd-footer-row',
                     'role': 'row'
-                }, providers: [{ provide: CdkFooterRow, useExisting: MrdFooterRowComponent }], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, standalone: false, template: "<ng-container cdkCellOutlet></ng-container>\r\n" }]
+                }, providers: [{ provide: CdkFooterRow, useExisting: MrdFooterRowComponent }], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, template: "<ng-container cdkCellOutlet></ng-container>\r\n" }]
     }], null, null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdFooterRowComponent, { className: "MrdFooterRowComponent", filePath: "lib/modules/mrd-table/components/mrd-row/mrd-row.component.ts", lineNumber: 38 }); })();
 /** Datenzeile, gerendert aus `*mrdRowDef` */
 class MrdRowComponent extends CdkRow {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdRowComponent_BaseFactory; return function MrdRowComponent_Factory(__ngFactoryType__) { return (ɵMrdRowComponent_BaseFactory || (ɵMrdRowComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdRowComponent)))(__ngFactoryType__ || MrdRowComponent); }; })();
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdRowComponent, selectors: [["mrd-row"], ["tr", "mrd-row", ""]], hostAttrs: ["role", "row", 1, "mrd-row"], exportAs: ["mrdRow"], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkRow, useExisting: MrdRowComponent }]), i0.ɵɵInheritDefinitionFeature], decls: 1, vars: 0, consts: [["cdkCellOutlet", ""]], template: function MrdRowComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdRowComponent_BaseFactory; return function MrdRowComponent_Factory(t) { return (ɵMrdRowComponent_BaseFactory || (ɵMrdRowComponent_BaseFactory = i0.ɵɵgetInheritedFactory(MrdRowComponent)))(t || MrdRowComponent); }; }();
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdRowComponent, selectors: [["mrd-row"], ["tr", "mrd-row", ""]], hostAttrs: ["role", "row", 1, "mrd-row"], exportAs: ["mrdRow"], features: [i0.ɵɵProvidersFeature([{ provide: CdkRow, useExisting: MrdRowComponent }]), i0.ɵɵInheritDefinitionFeature], decls: 1, vars: 0, consts: [["cdkCellOutlet", ""]], template: function MrdRowComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵelementContainer(0, 0);
         } }, dependencies: [i1$4.CdkCellOutlet], encapsulation: 2 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRowComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRowComponent, [{
         type: Component,
         args: [{ selector: 'mrd-row, tr[mrd-row]', exportAs: 'mrdRow', host: {
                     'class': 'mrd-row',
                     'role': 'row'
-                }, providers: [{ provide: CdkRow, useExisting: MrdRowComponent }], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, standalone: false, template: "<ng-container cdkCellOutlet></ng-container>\r\n" }]
+                }, providers: [{ provide: CdkRow, useExisting: MrdRowComponent }], encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.Default, template: "<ng-container cdkCellOutlet></ng-container>\r\n" }]
     }], null, null); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdRowComponent, { className: "MrdRowComponent", filePath: "lib/modules/mrd-table/components/mrd-row/mrd-row.component.ts", lineNumber: 55 }); })();
 
 /** Template der Datenzelle einer Spalte: `<td mrd-cell *mrdCellDef="let zeile">` */
 class MrdCellDefDirective extends CdkCellDef {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdCellDefDirective_BaseFactory; return function MrdCellDefDirective_Factory(__ngFactoryType__) { return (ɵMrdCellDefDirective_BaseFactory || (ɵMrdCellDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdCellDefDirective)))(__ngFactoryType__ || MrdCellDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdCellDefDirective, selectors: [["", "mrdCellDef", ""]], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkCellDef, useExisting: MrdCellDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdCellDefDirective_BaseFactory; return function MrdCellDefDirective_Factory(t) { return (ɵMrdCellDefDirective_BaseFactory || (ɵMrdCellDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdCellDefDirective)))(t || MrdCellDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdCellDefDirective, selectors: [["", "mrdCellDef", ""]], features: [i0.ɵɵProvidersFeature([{ provide: CdkCellDef, useExisting: MrdCellDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCellDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCellDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdCellDef]',
-                providers: [{ provide: CdkCellDef, useExisting: MrdCellDefDirective }],
-                standalone: false
+                providers: [{ provide: CdkCellDef, useExisting: MrdCellDefDirective }]
             }]
     }], null, null); })();
 /** Template der Kopfzelle einer Spalte: `<th mrd-header-cell *mrdHeaderCellDef>` */
 class MrdHeaderCellDefDirective extends CdkHeaderCellDef {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdHeaderCellDefDirective_BaseFactory; return function MrdHeaderCellDefDirective_Factory(__ngFactoryType__) { return (ɵMrdHeaderCellDefDirective_BaseFactory || (ɵMrdHeaderCellDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdHeaderCellDefDirective)))(__ngFactoryType__ || MrdHeaderCellDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdHeaderCellDefDirective, selectors: [["", "mrdHeaderCellDef", ""]], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkHeaderCellDef, useExisting: MrdHeaderCellDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdHeaderCellDefDirective_BaseFactory; return function MrdHeaderCellDefDirective_Factory(t) { return (ɵMrdHeaderCellDefDirective_BaseFactory || (ɵMrdHeaderCellDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdHeaderCellDefDirective)))(t || MrdHeaderCellDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdHeaderCellDefDirective, selectors: [["", "mrdHeaderCellDef", ""]], features: [i0.ɵɵProvidersFeature([{ provide: CdkHeaderCellDef, useExisting: MrdHeaderCellDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderCellDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderCellDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdHeaderCellDef]',
-                providers: [{ provide: CdkHeaderCellDef, useExisting: MrdHeaderCellDefDirective }],
-                standalone: false
+                providers: [{ provide: CdkHeaderCellDef, useExisting: MrdHeaderCellDefDirective }]
             }]
     }], null, null); })();
 /** Template der Fusszelle einer Spalte: `<td mrd-footer-cell *mrdFooterCellDef>` */
 class MrdFooterCellDefDirective extends CdkFooterCellDef {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdFooterCellDefDirective_BaseFactory; return function MrdFooterCellDefDirective_Factory(__ngFactoryType__) { return (ɵMrdFooterCellDefDirective_BaseFactory || (ɵMrdFooterCellDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdFooterCellDefDirective)))(__ngFactoryType__ || MrdFooterCellDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdFooterCellDefDirective, selectors: [["", "mrdFooterCellDef", ""]], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkFooterCellDef, useExisting: MrdFooterCellDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdFooterCellDefDirective_BaseFactory; return function MrdFooterCellDefDirective_Factory(t) { return (ɵMrdFooterCellDefDirective_BaseFactory || (ɵMrdFooterCellDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdFooterCellDefDirective)))(t || MrdFooterCellDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdFooterCellDefDirective, selectors: [["", "mrdFooterCellDef", ""]], features: [i0.ɵɵProvidersFeature([{ provide: CdkFooterCellDef, useExisting: MrdFooterCellDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterCellDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterCellDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdFooterCellDef]',
-                providers: [{ provide: CdkFooterCellDef, useExisting: MrdFooterCellDefDirective }],
-                standalone: false
+                providers: [{ provide: CdkFooterCellDef, useExisting: MrdFooterCellDefDirective }]
             }]
     }], null, null); })();
 /**
@@ -15011,15 +15134,15 @@ class MrdColumnDefDirective extends CdkColumnDef {
         super._updateColumnCssClassName();
         this._columnCssClassName.push(`mrd-column-${this.cssClassFriendlyName}`);
     }
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdColumnDefDirective_BaseFactory; return function MrdColumnDefDirective_Factory(__ngFactoryType__) { return (ɵMrdColumnDefDirective_BaseFactory || (ɵMrdColumnDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdColumnDefDirective)))(__ngFactoryType__ || MrdColumnDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdColumnDefDirective, selectors: [["", "mrdColumnDef", ""]], inputs: { name: [0, "mrdColumnDef", "name"], trennlinieVor: [2, "trennlinieVor", "trennlinieVor", booleanAttribute], trennlinieNach: [2, "trennlinieNach", "trennlinieNach", booleanAttribute] }, standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkColumnDef, useExisting: MrdColumnDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdColumnDefDirective_BaseFactory; return function MrdColumnDefDirective_Factory(t) { return (ɵMrdColumnDefDirective_BaseFactory || (ɵMrdColumnDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdColumnDefDirective)))(t || MrdColumnDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdColumnDefDirective, selectors: [["", "mrdColumnDef", ""]], inputs: { sticky: "sticky", name: ["mrdColumnDef", "name"], trennlinieVor: ["trennlinieVor", "trennlinieVor", booleanAttribute], trennlinieNach: ["trennlinieNach", "trennlinieNach", booleanAttribute] }, features: [i0.ɵɵProvidersFeature([{ provide: CdkColumnDef, useExisting: MrdColumnDefDirective }]), i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdColumnDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdColumnDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdColumnDef]',
-                providers: [{ provide: CdkColumnDef, useExisting: MrdColumnDefDirective }],
-                standalone: false
+                inputs: ['sticky'],
+                providers: [{ provide: CdkColumnDef, useExisting: MrdColumnDefDirective }]
             }]
     }], null, { name: [{
             type: Input,
@@ -15037,12 +15160,12 @@ class MrdHeaderCellDirective extends CdkHeaderCell {
         super(spalte, elementRef);
         this.spalte = spalte;
     }
-    /** @nocollapse */ static ɵfac = function MrdHeaderCellDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdHeaderCellDirective)(i0.ɵɵdirectiveInject(MrdColumnDefDirective), i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function MrdHeaderCellDirective_Factory(t) { return new (t || MrdHeaderCellDirective)(i0.ɵɵdirectiveInject(MrdColumnDefDirective), i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdHeaderCellDirective, selectors: [["mrd-header-cell"], ["th", "mrd-header-cell", ""]], hostAttrs: ["role", "columnheader", 1, "mrd-header-cell"], hostVars: 4, hostBindings: function MrdHeaderCellDirective_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("mrd-trennlinie-vor", ctx.spalte.trennlinieVor)("mrd-trennlinie-nach", ctx.spalte.trennlinieNach);
-        } }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature] });
+        } }, features: [i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderCellDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderCellDirective, [{
         type: Directive,
         args: [{
                 selector: 'mrd-header-cell, th[mrd-header-cell]',
@@ -15051,22 +15174,21 @@ class MrdHeaderCellDirective extends CdkHeaderCell {
                     '[class.mrd-trennlinie-vor]': 'spalte.trennlinieVor',
                     '[class.mrd-trennlinie-nach]': 'spalte.trennlinieNach',
                     'role': 'columnheader'
-                },
-                standalone: false
+                }
             }]
-    }], () => [{ type: MrdColumnDefDirective }, { type: i0.ElementRef }], null); })();
+    }], function () { return [{ type: MrdColumnDefDirective }, { type: i0.ElementRef }]; }, null); })();
 class MrdCellDirective extends CdkCell {
     spalte;
     constructor(spalte, elementRef) {
         super(spalte, elementRef);
         this.spalte = spalte;
     }
-    /** @nocollapse */ static ɵfac = function MrdCellDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdCellDirective)(i0.ɵɵdirectiveInject(MrdColumnDefDirective), i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function MrdCellDirective_Factory(t) { return new (t || MrdCellDirective)(i0.ɵɵdirectiveInject(MrdColumnDefDirective), i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdCellDirective, selectors: [["mrd-cell"], ["td", "mrd-cell", ""]], hostAttrs: [1, "mrd-cell"], hostVars: 4, hostBindings: function MrdCellDirective_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("mrd-trennlinie-vor", ctx.spalte.trennlinieVor)("mrd-trennlinie-nach", ctx.spalte.trennlinieNach);
-        } }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature] });
+        } }, features: [i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCellDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdCellDirective, [{
         type: Directive,
         args: [{
                 selector: 'mrd-cell, td[mrd-cell]',
@@ -15074,22 +15196,21 @@ class MrdCellDirective extends CdkCell {
                     'class': 'mrd-cell',
                     '[class.mrd-trennlinie-vor]': 'spalte.trennlinieVor',
                     '[class.mrd-trennlinie-nach]': 'spalte.trennlinieNach'
-                },
-                standalone: false
+                }
             }]
-    }], () => [{ type: MrdColumnDefDirective }, { type: i0.ElementRef }], null); })();
+    }], function () { return [{ type: MrdColumnDefDirective }, { type: i0.ElementRef }]; }, null); })();
 class MrdFooterCellDirective extends CdkFooterCell {
     spalte;
     constructor(spalte, elementRef) {
         super(spalte, elementRef);
         this.spalte = spalte;
     }
-    /** @nocollapse */ static ɵfac = function MrdFooterCellDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdFooterCellDirective)(i0.ɵɵdirectiveInject(MrdColumnDefDirective), i0.ɵɵdirectiveInject(i0.ElementRef)); };
+    /** @nocollapse */ static ɵfac = function MrdFooterCellDirective_Factory(t) { return new (t || MrdFooterCellDirective)(i0.ɵɵdirectiveInject(MrdColumnDefDirective), i0.ɵɵdirectiveInject(i0.ElementRef)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdFooterCellDirective, selectors: [["mrd-footer-cell"], ["td", "mrd-footer-cell", ""]], hostAttrs: [1, "mrd-footer-cell"], hostVars: 4, hostBindings: function MrdFooterCellDirective_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("mrd-trennlinie-vor", ctx.spalte.trennlinieVor)("mrd-trennlinie-nach", ctx.spalte.trennlinieNach);
-        } }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature] });
+        } }, features: [i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterCellDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterCellDirective, [{
         type: Directive,
         args: [{
                 selector: 'mrd-footer-cell, td[mrd-footer-cell]',
@@ -15097,66 +15218,60 @@ class MrdFooterCellDirective extends CdkFooterCell {
                     'class': 'mrd-footer-cell',
                     '[class.mrd-trennlinie-vor]': 'spalte.trennlinieVor',
                     '[class.mrd-trennlinie-nach]': 'spalte.trennlinieNach'
-                },
-                standalone: false
+                }
             }]
-    }], () => [{ type: MrdColumnDefDirective }, { type: i0.ElementRef }], null); })();
+    }], function () { return [{ type: MrdColumnDefDirective }, { type: i0.ElementRef }]; }, null); })();
 
 /** Kopfzeile mit ihren Spalten: `<tr mrd-header-row *mrdHeaderRowDef="spalten; sticky: true">` */
 class MrdHeaderRowDefDirective extends CdkHeaderRowDef {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdHeaderRowDefDirective_BaseFactory; return function MrdHeaderRowDefDirective_Factory(__ngFactoryType__) { return (ɵMrdHeaderRowDefDirective_BaseFactory || (ɵMrdHeaderRowDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdHeaderRowDefDirective)))(__ngFactoryType__ || MrdHeaderRowDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdHeaderRowDefDirective, selectors: [["", "mrdHeaderRowDef", ""]], inputs: { columns: [0, "mrdHeaderRowDef", "columns"], sticky: [0, "mrdHeaderRowDefSticky", "sticky"] }, standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkHeaderRowDef, useExisting: MrdHeaderRowDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdHeaderRowDefDirective_BaseFactory; return function MrdHeaderRowDefDirective_Factory(t) { return (ɵMrdHeaderRowDefDirective_BaseFactory || (ɵMrdHeaderRowDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdHeaderRowDefDirective)))(t || MrdHeaderRowDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdHeaderRowDefDirective, selectors: [["", "mrdHeaderRowDef", ""]], inputs: { columns: ["mrdHeaderRowDef", "columns"], sticky: ["mrdHeaderRowDefSticky", "sticky"] }, features: [i0.ɵɵProvidersFeature([{ provide: CdkHeaderRowDef, useExisting: MrdHeaderRowDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderRowDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdHeaderRowDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdHeaderRowDef]',
                 providers: [{ provide: CdkHeaderRowDef, useExisting: MrdHeaderRowDefDirective }],
-                inputs: ['columns: mrdHeaderRowDef', 'sticky: mrdHeaderRowDefSticky'],
-                standalone: false
+                inputs: ['columns: mrdHeaderRowDef', 'sticky: mrdHeaderRowDefSticky']
             }]
     }], null, null); })();
 /** Fusszeile mit ihren Spalten: `<tr mrd-footer-row *mrdFooterRowDef="spalten; sticky: true">` */
 class MrdFooterRowDefDirective extends CdkFooterRowDef {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdFooterRowDefDirective_BaseFactory; return function MrdFooterRowDefDirective_Factory(__ngFactoryType__) { return (ɵMrdFooterRowDefDirective_BaseFactory || (ɵMrdFooterRowDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdFooterRowDefDirective)))(__ngFactoryType__ || MrdFooterRowDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdFooterRowDefDirective, selectors: [["", "mrdFooterRowDef", ""]], inputs: { columns: [0, "mrdFooterRowDef", "columns"], sticky: [0, "mrdFooterRowDefSticky", "sticky"] }, standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkFooterRowDef, useExisting: MrdFooterRowDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdFooterRowDefDirective_BaseFactory; return function MrdFooterRowDefDirective_Factory(t) { return (ɵMrdFooterRowDefDirective_BaseFactory || (ɵMrdFooterRowDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdFooterRowDefDirective)))(t || MrdFooterRowDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdFooterRowDefDirective, selectors: [["", "mrdFooterRowDef", ""]], inputs: { columns: ["mrdFooterRowDef", "columns"], sticky: ["mrdFooterRowDefSticky", "sticky"] }, features: [i0.ɵɵProvidersFeature([{ provide: CdkFooterRowDef, useExisting: MrdFooterRowDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterRowDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdFooterRowDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdFooterRowDef]',
                 providers: [{ provide: CdkFooterRowDef, useExisting: MrdFooterRowDefDirective }],
-                inputs: ['columns: mrdFooterRowDef', 'sticky: mrdFooterRowDefSticky'],
-                standalone: false
+                inputs: ['columns: mrdFooterRowDef', 'sticky: mrdFooterRowDefSticky']
             }]
     }], null, null); })();
 /** Datenzeile: `<tr mrd-row *mrdRowDef="let zeile; columns: spalten; when: istGruppe">` */
 class MrdRowDefDirective extends CdkRowDef {
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdRowDefDirective_BaseFactory; return function MrdRowDefDirective_Factory(__ngFactoryType__) { return (ɵMrdRowDefDirective_BaseFactory || (ɵMrdRowDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdRowDefDirective)))(__ngFactoryType__ || MrdRowDefDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdRowDefDirective, selectors: [["", "mrdRowDef", ""]], inputs: { columns: [0, "mrdRowDefColumns", "columns"], when: [0, "mrdRowDefWhen", "when"] }, standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkRowDef, useExisting: MrdRowDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdRowDefDirective_BaseFactory; return function MrdRowDefDirective_Factory(t) { return (ɵMrdRowDefDirective_BaseFactory || (ɵMrdRowDefDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdRowDefDirective)))(t || MrdRowDefDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdRowDefDirective, selectors: [["", "mrdRowDef", ""]], inputs: { columns: ["mrdRowDefColumns", "columns"], when: ["mrdRowDefWhen", "when"] }, features: [i0.ɵɵProvidersFeature([{ provide: CdkRowDef, useExisting: MrdRowDefDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRowDefDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdRowDefDirective, [{
         type: Directive,
         args: [{
                 selector: '[mrdRowDef]',
                 providers: [{ provide: CdkRowDef, useExisting: MrdRowDefDirective }],
-                inputs: ['columns: mrdRowDefColumns', 'when: mrdRowDefWhen'],
-                standalone: false
+                inputs: ['columns: mrdRowDefColumns', 'when: mrdRowDefWhen']
             }]
     }], null, null); })();
 /** Zeile, die erscheint, solange die Tabelle keine Daten hat: `<tr *mrdNoDataRow><td [attr.colspan]="n">Keine Einträge</td></tr>` */
 class MrdNoDataRowDirective extends CdkNoDataRow {
-    // Ersetzt die CDK-Klassen (cdk-no-data-row, cdk-row), damit nur die mrd-Styles der Leerzeile greifen
-    _contentClassNames = ['mrd-no-data-row'];
-    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ (() => { let ɵMrdNoDataRowDirective_BaseFactory; return function MrdNoDataRowDirective_Factory(__ngFactoryType__) { return (ɵMrdNoDataRowDirective_BaseFactory || (ɵMrdNoDataRowDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdNoDataRowDirective)))(__ngFactoryType__ || MrdNoDataRowDirective); }; })();
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdNoDataRowDirective, selectors: [["ng-template", "mrdNoDataRow", ""]], standalone: false, features: [i0.ɵɵProvidersFeature([{ provide: CdkNoDataRow, useExisting: MrdNoDataRowDirective }]), i0.ɵɵInheritDefinitionFeature] });
+    _contentClassName = 'mrd-no-data-row';
+    /** @nocollapse */ static ɵfac = /** @pureOrBreakMyCode */ function () { let ɵMrdNoDataRowDirective_BaseFactory; return function MrdNoDataRowDirective_Factory(t) { return (ɵMrdNoDataRowDirective_BaseFactory || (ɵMrdNoDataRowDirective_BaseFactory = i0.ɵɵgetInheritedFactory(MrdNoDataRowDirective)))(t || MrdNoDataRowDirective); }; }();
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdNoDataRowDirective, selectors: [["ng-template", "mrdNoDataRow", ""]], features: [i0.ɵɵProvidersFeature([{ provide: CdkNoDataRow, useExisting: MrdNoDataRowDirective }]), i0.ɵɵInheritDefinitionFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdNoDataRowDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdNoDataRowDirective, [{
         type: Directive,
         args: [{
                 selector: 'ng-template[mrdNoDataRow]',
-                providers: [{ provide: CdkNoDataRow, useExisting: MrdNoDataRowDirective }],
-                standalone: false
+                providers: [{ provide: CdkNoDataRow, useExisting: MrdNoDataRowDirective }]
             }]
     }], null, null); })();
 
@@ -15455,12 +15570,12 @@ class MrdTableVirtualScrollDirective {
         const zeile = this.elementRef.nativeElement.querySelector('.mrd-row, .mrd-header-row');
         return Math.max(1, zeile ? Array.from(zeile.children).reduce((summe, zelle) => summe + (zelle.colSpan || 1), 0) : 1);
     }
-    /** @nocollapse */ static ɵfac = function MrdTableVirtualScrollDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTableVirtualScrollDirective)(i0.ɵɵdirectiveInject(i1$4.CdkTable), i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.NgZone)); };
+    /** @nocollapse */ static ɵfac = function MrdTableVirtualScrollDirective_Factory(t) { return new (t || MrdTableVirtualScrollDirective)(i0.ɵɵdirectiveInject(i1$4.CdkTable), i0.ɵɵdirectiveInject(i0.ElementRef), i0.ɵɵdirectiveInject(i0.NgZone)); };
     /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdTableVirtualScrollDirective, selectors: [["table", "mrd-table", "", "mrdTableVirtualScroll", ""], ["mrd-table", "mrdTableVirtualScroll", ""]], hostAttrs: [1, "mrd-table-virtual"], hostVars: 2, hostBindings: function MrdTableVirtualScrollDirective_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵstyleProp("--mrd-table-zeilen-hoehe", ctx.zeilenHoehe, "px");
-        } }, inputs: { daten: [0, "mrdTableVirtualScroll", "daten"], zeilenHoehe: [2, "zeilenHoehe", "zeilenHoehe", numberAttribute], puffer: [2, "puffer", "puffer", numberAttribute] }, outputs: { bereichGeaendert: "bereichGeaendert" }, exportAs: ["mrdTableVirtualScroll"], standalone: false });
+        } }, inputs: { daten: ["mrdTableVirtualScroll", "daten"], zeilenHoehe: ["zeilenHoehe", "zeilenHoehe", numberAttribute], puffer: ["puffer", "puffer", numberAttribute] }, outputs: { bereichGeaendert: "bereichGeaendert" }, exportAs: ["mrdTableVirtualScroll"], features: [i0.ɵɵInputTransformsFeature] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTableVirtualScrollDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTableVirtualScrollDirective, [{
         type: Directive,
         args: [{
                 selector: 'table[mrd-table][mrdTableVirtualScroll], mrd-table[mrdTableVirtualScroll]',
@@ -15468,10 +15583,9 @@ class MrdTableVirtualScrollDirective {
                 host: {
                     'class': 'mrd-table-virtual',
                     '[style.--mrd-table-zeilen-hoehe.px]': 'zeilenHoehe'
-                },
-                standalone: false
+                }
             }]
-    }], () => [{ type: i1$4.CdkTable }, { type: i0.ElementRef }, { type: i0.NgZone }], { daten: [{
+    }], function () { return [{ type: i1$4.CdkTable }, { type: i0.ElementRef }, { type: i0.NgZone }]; }, { daten: [{
             type: Input,
             args: [{ alias: 'mrdTableVirtualScroll', required: true }]
         }], zeilenHoehe: [{
@@ -15504,12 +15618,12 @@ const DEKLARATIONEN = [
 ];
 /** Tabelle auf Basis der CDK-Tabelle; sortiert wird mit dem MrdSortModule */
 class MrdTableModule {
-    /** @nocollapse */ static ɵfac = function MrdTableModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdTableModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdTableModule_Factory(t) { return new (t || MrdTableModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdTableModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             CdkTableModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTableModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdTableModule, [{
         type: NgModule,
         args: [{
                 declarations: DEKLARATIONEN,
@@ -15566,10 +15680,10 @@ function MrdUploadComponent_mrd_form_field_1_mrd_select_option_4_Template(rf, ct
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const eintrag_r2 = ctx.$implicit;
-    i0.ɵɵproperty("value", eintrag_r2.key);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(eintrag_r2.bezeichnung);
+    const eintrag_r6 = ctx.$implicit;
+    i0.ɵɵproperty("value", eintrag_r6.key);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(eintrag_r6.bezeichnung);
 } }
 function MrdUploadComponent_mrd_form_field_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "mrd-form-field", 10)(1, "mrd-label");
@@ -15579,42 +15693,42 @@ function MrdUploadComponent_mrd_form_field_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵtemplate(4, MrdUploadComponent_mrd_form_field_1_mrd_select_option_4_Template, 2, 2, "mrd-select-option", 12);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext();
+    const ctx_r0 = i0.ɵɵnextContext();
     i0.ɵɵadvance(2);
-    i0.ɵɵtextInterpolate(ctx_r2.formatLabel);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("mrdFormControl", ctx_r2.formatControl);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r2.formatListe);
+    i0.ɵɵtextInterpolate(ctx_r0.formatLabel);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("mrdFormControl", ctx_r0.formatControl);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r0.formatListe);
 } }
 function MrdUploadComponent_mrd_s_button_3_Template(rf, ctx) { if (rf & 1) {
-    const _r5 = i0.ɵɵgetCurrentView();
+    const _r8 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-s-button", 14);
-    i0.ɵɵlistener("click", function MrdUploadComponent_mrd_s_button_3_Template_mrd_s_button_click_0_listener($event) { i0.ɵɵrestoreView(_r5); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.zuruecksetzen($event)); });
+    i0.ɵɵlistener("click", function MrdUploadComponent_mrd_s_button_3_Template_mrd_s_button_click_0_listener($event) { i0.ɵɵrestoreView(_r8); const ctx_r7 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r7.zuruecksetzen($event)); });
     i0.ɵɵelement(1, "mrd-icon", 15);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("mrdToolTip", ctx_r2.zuruecksetzenText);
-    i0.ɵɵattribute("aria-label", ctx_r2.zuruecksetzenText);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("color", ctx_r2.zuruecksetzenIconFarbe);
+    const ctx_r1 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("mrdToolTip", ctx_r1.zuruecksetzenText);
+    i0.ɵɵattribute("aria-label", ctx_r1.zuruecksetzenText);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("color", ctx_r1.zuruecksetzenIconFarbe);
 } }
 function MrdUploadComponent_ng_container_5_mrd_icon_3_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelement(0, "mrd-icon", 19);
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext(2);
-    i0.ɵɵproperty("color", ctx_r2.infoFarbe)("mrdToolTip", ctx_r2.format == null ? null : ctx_r2.format.infoIconText);
+    const ctx_r9 = i0.ɵɵnextContext(2);
+    i0.ɵɵproperty("color", ctx_r9.infoFarbe)("mrdToolTip", ctx_r9.format == null ? null : ctx_r9.format.infoIconText);
 } }
 function MrdUploadComponent_ng_container_5_Template(rf, ctx) { if (rf & 1) {
-    const _r6 = i0.ɵɵgetCurrentView();
+    const _r11 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵelementStart(1, "span", 16);
     i0.ɵɵtext(2);
     i0.ɵɵtemplate(3, MrdUploadComponent_ng_container_5_mrd_icon_3_Template, 1, 2, "mrd-icon", 17);
     i0.ɵɵelementEnd();
     i0.ɵɵelementStart(4, "mrd-s-button", 18);
-    i0.ɵɵlistener("click", function MrdUploadComponent_ng_container_5_Template_mrd_s_button_click_4_listener() { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); const dateiEingabe_r4 = i0.ɵɵreference(10); return i0.ɵɵresetView(ctx_r2.dateiAuswaehlen(dateiEingabe_r4)); });
+    i0.ɵɵlistener("click", function MrdUploadComponent_ng_container_5_Template_mrd_s_button_click_4_listener() { i0.ɵɵrestoreView(_r11); const ctx_r10 = i0.ɵɵnextContext(); const _r4 = i0.ɵɵreference(10); return i0.ɵɵresetView(ctx_r10.dateiAuswaehlen(_r4)); });
     i0.ɵɵtext(5);
     i0.ɵɵelementEnd();
     i0.ɵɵelementContainerEnd();
@@ -15622,11 +15736,11 @@ function MrdUploadComponent_ng_container_5_Template(rf, ctx) { if (rf & 1) {
     const ctx_r2 = i0.ɵɵnextContext();
     i0.ɵɵadvance(2);
     i0.ɵɵtextInterpolate1(" ", ctx_r2.format ? ctx_r2.hinweisText : ctx_r2.formatFehltText, " ");
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("ngIf", ctx_r2.format == null ? null : ctx_r2.format.infoIconText);
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("disabled", !ctx_r2.format);
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵtextInterpolate(ctx_r2.buttonText);
 } }
 function MrdUploadComponent_span_8_Template(rf, ctx) { if (rf & 1) {
@@ -15634,9 +15748,9 @@ function MrdUploadComponent_span_8_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r2 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(ctx_r2.fehler);
+    const ctx_r3 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(ctx_r3.fehler);
 } }
 /**
  * Dateiauswahl per Klick oder Drag & Drop, optional mit vorgeschalteter Formatauswahl.
@@ -15787,48 +15901,49 @@ class MrdUploadComponent extends BaseObject {
             return mime === typ;
         });
     }
-    /** @nocollapse */ static ɵfac = function MrdUploadComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdUploadComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdUploadComponent, selectors: [["mrd-upload"]], inputs: { formate: "formate", alleDateitypen: [2, "alleDateitypen", "alleDateitypen", booleanAttribute], mehrfach: [2, "mehrfach", "mehrfach", booleanAttribute], iconGroesse: [2, "iconGroesse", "iconGroesse", sizeAttribute], formatLabel: "formatLabel", hinweisText: "hinweisText", formatFehltText: "formatFehltText", buttonText: "buttonText", keineDateiText: "keineDateiText", ungueltigText: "ungueltigText", zuruecksetzenText: "zuruecksetzenText" }, outputs: { dateienChange: "dateienChange", formatChange: "formatChange", ungueltigeDateien: "ungueltigeDateien" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature], decls: 11, vars: 15, consts: [["dateiEingabe", ""], [1, "mrd-upload"], ["fill", "", "class", "mrd-upload-format", 4, "ngIf"], ["role", "button", 1, "mrd-upload-bereich", 3, "click", "dragover", "dragleave", "drop"], ["size", "fullIcon", "class", "mrd-upload-zuruecksetzen", 3, "mrdToolTip", "click", 4, "ngIf"], ["icon", "upload", 1, "mrd-upload-icon", 3, "size"], [4, "ngIf"], [1, "mrd-upload-dateiname"], ["class", "mrd-upload-fehler", "role", "alert", 4, "ngIf"], ["type", "file", "hidden", "", 3, "change", "multiple", "accept"], ["fill", "", 1, "mrd-upload-format"], [3, "mrdFormControl"], [3, "value", 4, "ngFor", "ngForOf"], [3, "value"], ["size", "fullIcon", 1, "mrd-upload-zuruecksetzen", 3, "click", "mrdToolTip"], ["icon", "schliessen", "size", "32", 3, "color"], [1, "mrd-upload-hinweis"], ["class", "mrd-upload-info", "icon", "info", "full", "", "size", "18", 3, "color", "mrdToolTip", 4, "ngIf"], ["theme", "primary", "size", "small", 3, "click", "disabled"], ["icon", "info", "full", "", "size", "18", 1, "mrd-upload-info", 3, "color", "mrdToolTip"], ["role", "alert", 1, "mrd-upload-fehler"]], template: function MrdUploadComponent_Template(rf, ctx) { if (rf & 1) {
-            const _r1 = i0.ɵɵgetCurrentView();
-            i0.ɵɵelementStart(0, "div", 1);
-            i0.ɵɵtemplate(1, MrdUploadComponent_mrd_form_field_1_Template, 5, 3, "mrd-form-field", 2);
-            i0.ɵɵelementStart(2, "div", 3);
-            i0.ɵɵlistener("click", function MrdUploadComponent_Template_div_click_2_listener() { i0.ɵɵrestoreView(_r1); const dateiEingabe_r4 = i0.ɵɵreference(10); return i0.ɵɵresetView(ctx.dateiAuswaehlen(dateiEingabe_r4)); })("dragover", function MrdUploadComponent_Template_div_dragover_2_listener($event) { return ctx.ueberBereich($event); })("dragleave", function MrdUploadComponent_Template_div_dragleave_2_listener() { return ctx.ziehen = false; })("drop", function MrdUploadComponent_Template_div_drop_2_listener($event) { return ctx.ablegen($event); });
-            i0.ɵɵtemplate(3, MrdUploadComponent_mrd_s_button_3_Template, 2, 3, "mrd-s-button", 4);
-            i0.ɵɵelement(4, "mrd-icon", 5);
-            i0.ɵɵtemplate(5, MrdUploadComponent_ng_container_5_Template, 6, 4, "ng-container", 6);
-            i0.ɵɵelementStart(6, "span", 7);
+    /** @nocollapse */ static ɵfac = function MrdUploadComponent_Factory(t) { return new (t || MrdUploadComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdUploadComponent, selectors: [["mrd-upload"]], inputs: { formate: "formate", alleDateitypen: ["alleDateitypen", "alleDateitypen", booleanAttribute], mehrfach: ["mehrfach", "mehrfach", booleanAttribute], iconGroesse: ["iconGroesse", "iconGroesse", sizeAttribute], formatLabel: "formatLabel", hinweisText: "hinweisText", formatFehltText: "formatFehltText", buttonText: "buttonText", keineDateiText: "keineDateiText", ungueltigText: "ungueltigText", zuruecksetzenText: "zuruecksetzenText" }, outputs: { dateienChange: "dateienChange", formatChange: "formatChange", ungueltigeDateien: "ungueltigeDateien" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature], decls: 11, vars: 15, consts: [[1, "mrd-upload"], ["fill", "", "class", "mrd-upload-format", 4, "ngIf"], ["role", "button", 1, "mrd-upload-bereich", 3, "click", "dragover", "dragleave", "drop"], ["size", "fullIcon", "class", "mrd-upload-zuruecksetzen", 3, "mrdToolTip", "click", 4, "ngIf"], ["icon", "upload", 1, "mrd-upload-icon", 3, "size"], [4, "ngIf"], [1, "mrd-upload-dateiname"], ["class", "mrd-upload-fehler", "role", "alert", 4, "ngIf"], ["type", "file", "hidden", "", 3, "multiple", "accept", "change"], ["dateiEingabe", ""], ["fill", "", 1, "mrd-upload-format"], [3, "mrdFormControl"], [3, "value", 4, "ngFor", "ngForOf"], [3, "value"], ["size", "fullIcon", 1, "mrd-upload-zuruecksetzen", 3, "mrdToolTip", "click"], ["icon", "schliessen", "size", "32", 3, "color"], [1, "mrd-upload-hinweis"], ["class", "mrd-upload-info", "icon", "info", "full", "", "size", "18", 3, "color", "mrdToolTip", 4, "ngIf"], ["theme", "primary", "size", "small", 3, "disabled", "click"], ["icon", "info", "full", "", "size", "18", 1, "mrd-upload-info", 3, "color", "mrdToolTip"], ["role", "alert", 1, "mrd-upload-fehler"]], template: function MrdUploadComponent_Template(rf, ctx) { if (rf & 1) {
+            const _r12 = i0.ɵɵgetCurrentView();
+            i0.ɵɵelementStart(0, "div", 0);
+            i0.ɵɵtemplate(1, MrdUploadComponent_mrd_form_field_1_Template, 5, 3, "mrd-form-field", 1);
+            i0.ɵɵelementStart(2, "div", 2);
+            i0.ɵɵlistener("click", function MrdUploadComponent_Template_div_click_2_listener() { i0.ɵɵrestoreView(_r12); const _r4 = i0.ɵɵreference(10); return i0.ɵɵresetView(ctx.dateiAuswaehlen(_r4)); })("dragover", function MrdUploadComponent_Template_div_dragover_2_listener($event) { return ctx.ueberBereich($event); })("dragleave", function MrdUploadComponent_Template_div_dragleave_2_listener() { return ctx.ziehen = false; })("drop", function MrdUploadComponent_Template_div_drop_2_listener($event) { return ctx.ablegen($event); });
+            i0.ɵɵtemplate(3, MrdUploadComponent_mrd_s_button_3_Template, 2, 3, "mrd-s-button", 3);
+            i0.ɵɵelement(4, "mrd-icon", 4);
+            i0.ɵɵtemplate(5, MrdUploadComponent_ng_container_5_Template, 6, 4, "ng-container", 5);
+            i0.ɵɵelementStart(6, "span", 6);
             i0.ɵɵtext(7);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(8, MrdUploadComponent_span_8_Template, 2, 1, "span", 8);
+            i0.ɵɵtemplate(8, MrdUploadComponent_span_8_Template, 2, 1, "span", 7);
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(9, "input", 9, 0);
+            i0.ɵɵelementStart(9, "input", 8, 9);
             i0.ɵɵlistener("change", function MrdUploadComponent_Template_input_change_9_listener($event) { return ctx.dateiGewaehlt($event); });
             i0.ɵɵelementEnd()();
         } if (rf & 2) {
-            i0.ɵɵadvance();
+            let tmp_11_0;
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.formatListe.length > 1);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵclassProp("mrd-upload-gesperrt", !ctx.format)("mrd-upload-ziehen", ctx.ziehen)("mrd-upload-mit-dateien", ctx.dateien.length > 0);
             i0.ɵɵattribute("aria-disabled", !ctx.format);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.dateien.length > 0);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("size", ctx.iconGroesse);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.dateien.length === 0);
             i0.ɵɵadvance(2);
             i0.ɵɵtextInterpolate(ctx.dateinamen);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.fehler);
-            i0.ɵɵadvance();
-            i0.ɵɵproperty("multiple", ctx.mehrfach)("accept", (ctx.format == null ? null : ctx.format.acceptedDataTypes) ?? "");
+            i0.ɵɵadvance(1);
+            i0.ɵɵproperty("multiple", ctx.mehrfach)("accept", (tmp_11_0 = ctx.format == null ? null : ctx.format.acceptedDataTypes) !== null && tmp_11_0 !== undefined ? tmp_11_0 : "");
         } }, dependencies: [i1$1.NgForOf, i1$1.NgIf, MrdFormFieldComponent, MrdSelectComponent, MrdSelectOptionComponent, MrdLabelComponent, MrdIconComponent, ToolTipRendererDirective, MrdSButtonComponent], styles: ["[_nghost-%COMP%]{display:block}.mrd-upload[_ngcontent-%COMP%]{display:flex;flex-direction:column;align-items:center;gap:16px}.mrd-upload-format[_ngcontent-%COMP%]{width:260px}.mrd-upload-bereich[_ngcontent-%COMP%]{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:420px;padding:24px;border:2px dashed #949EA7;border-radius:10px;background-color:#ebeff3;color:#293d4f;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}.mrd-upload-bereich[_ngcontent-%COMP%]:hover:not(.mrd-upload-gesperrt):not(.mrd-upload-mit-dateien){background-color:#d8dfe8}.mrd-upload-bereich.mrd-upload-ziehen[_ngcontent-%COMP%]{border-color:#65b32e;background-color:#e0f0d4}.mrd-upload-bereich.mrd-upload-gesperrt[_ngcontent-%COMP%]{cursor:default;opacity:.6}.mrd-upload-bereich.mrd-upload-mit-dateien[_ngcontent-%COMP%]{cursor:default}.mrd-upload-icon[_ngcontent-%COMP%]{color:#65b32e}.mrd-upload-hinweis[_ngcontent-%COMP%]{display:inline-flex;align-items:center;gap:4px;text-align:center}.mrd-upload-info[_ngcontent-%COMP%]{cursor:help}.mrd-upload-dateiname[_ngcontent-%COMP%]{font-size:.875em;text-align:center;word-break:break-word}.mrd-upload-fehler[_ngcontent-%COMP%]{font-size:.875em;color:#da0000;text-align:center}.mrd-upload-zuruecksetzen[_ngcontent-%COMP%]{position:absolute;top:8px;right:8px;display:inline-flex;padding:0;border:none;background:transparent;color:#da0000;cursor:pointer}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdUploadComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdUploadComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-upload', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-upload\">\r\n  <mrd-form-field fill *ngIf=\"formatListe.length > 1\" class=\"mrd-upload-format\">\r\n    <mrd-label>{{formatLabel}}</mrd-label>\r\n    <mrd-select [mrdFormControl]=\"formatControl\">\r\n      <mrd-select-option *ngFor=\"let eintrag of formatListe\" [value]=\"eintrag.key\">{{eintrag.bezeichnung}}</mrd-select-option>\r\n    </mrd-select>\r\n  </mrd-form-field>\r\n\r\n  <div class=\"mrd-upload-bereich\" role=\"button\"\r\n    [class.mrd-upload-gesperrt]=\"!format\"\r\n    [class.mrd-upload-ziehen]=\"ziehen\"\r\n    [class.mrd-upload-mit-dateien]=\"dateien.length > 0\"\r\n    [attr.aria-disabled]=\"!format\"\r\n    (click)=\"dateiAuswaehlen(dateiEingabe)\"\r\n    (dragover)=\"ueberBereich($event)\"\r\n    (dragleave)=\"ziehen = false\"\r\n    (drop)=\"ablegen($event)\">\r\n    <mrd-s-button size=\"fullIcon\" class=\"mrd-upload-zuruecksetzen\" *ngIf=\"dateien.length > 0\"\r\n      [mrdToolTip]=\"zuruecksetzenText\" [attr.aria-label]=\"zuruecksetzenText\" (click)=\"zuruecksetzen($event)\">\r\n      <mrd-icon icon=\"schliessen\" [color]=\"zuruecksetzenIconFarbe\" size=\"32\"></mrd-icon>\r\n    </mrd-s-button>\r\n\r\n    <mrd-icon class=\"mrd-upload-icon\" icon=\"upload\" [size]=\"iconGroesse\"></mrd-icon>\r\n\r\n    <ng-container *ngIf=\"dateien.length === 0\">\r\n      <span class=\"mrd-upload-hinweis\">\r\n        {{format ? hinweisText : formatFehltText}}\r\n        <mrd-icon *ngIf=\"format?.infoIconText\" class=\"mrd-upload-info\" icon=\"info\" full [color]=\"infoFarbe\" size=\"18\" [mrdToolTip]=\"format?.infoIconText\"></mrd-icon>\r\n      </span>\r\n      <mrd-s-button theme=\"primary\" size=\"small\" [disabled]=\"!format\" (click)=\"dateiAuswaehlen(dateiEingabe)\">{{buttonText}}</mrd-s-button>\r\n    </ng-container>\r\n\r\n    <span class=\"mrd-upload-dateiname\">{{dateinamen}}</span>\r\n    <span class=\"mrd-upload-fehler\" *ngIf=\"fehler\" role=\"alert\">{{fehler}}</span>\r\n  </div>\r\n\r\n  <!-- Ausserhalb des Bereichs, sonst loest dessen Klick-Handler beim programmatischen click() erneut aus -->\r\n  <input #dateiEingabe type=\"file\" hidden [multiple]=\"mehrfach\" [accept]=\"format?.acceptedDataTypes ?? ''\" (change)=\"dateiGewaehlt($event)\">\r\n</div>\r\n", styles: [":host{display:block}.mrd-upload{display:flex;flex-direction:column;align-items:center;gap:16px}.mrd-upload-format{width:260px}.mrd-upload-bereich{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:420px;padding:24px;border:2px dashed #949EA7;border-radius:10px;background-color:#ebeff3;color:#293d4f;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}.mrd-upload-bereich:hover:not(.mrd-upload-gesperrt):not(.mrd-upload-mit-dateien){background-color:#d8dfe8}.mrd-upload-bereich.mrd-upload-ziehen{border-color:#65b32e;background-color:#e0f0d4}.mrd-upload-bereich.mrd-upload-gesperrt{cursor:default;opacity:.6}.mrd-upload-bereich.mrd-upload-mit-dateien{cursor:default}.mrd-upload-icon{color:#65b32e}.mrd-upload-hinweis{display:inline-flex;align-items:center;gap:4px;text-align:center}.mrd-upload-info{cursor:help}.mrd-upload-dateiname{font-size:.875em;text-align:center;word-break:break-word}.mrd-upload-fehler{font-size:.875em;color:#da0000;text-align:center}.mrd-upload-zuruecksetzen{position:absolute;top:8px;right:8px;display:inline-flex;padding:0;border:none;background:transparent;color:#da0000;cursor:pointer}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { formate: [{
+        args: [{ selector: 'mrd-upload', changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-upload\">\r\n  <mrd-form-field fill *ngIf=\"formatListe.length > 1\" class=\"mrd-upload-format\">\r\n    <mrd-label>{{formatLabel}}</mrd-label>\r\n    <mrd-select [mrdFormControl]=\"formatControl\">\r\n      <mrd-select-option *ngFor=\"let eintrag of formatListe\" [value]=\"eintrag.key\">{{eintrag.bezeichnung}}</mrd-select-option>\r\n    </mrd-select>\r\n  </mrd-form-field>\r\n\r\n  <div class=\"mrd-upload-bereich\" role=\"button\"\r\n    [class.mrd-upload-gesperrt]=\"!format\"\r\n    [class.mrd-upload-ziehen]=\"ziehen\"\r\n    [class.mrd-upload-mit-dateien]=\"dateien.length > 0\"\r\n    [attr.aria-disabled]=\"!format\"\r\n    (click)=\"dateiAuswaehlen(dateiEingabe)\"\r\n    (dragover)=\"ueberBereich($event)\"\r\n    (dragleave)=\"ziehen = false\"\r\n    (drop)=\"ablegen($event)\">\r\n    <mrd-s-button size=\"fullIcon\" class=\"mrd-upload-zuruecksetzen\" *ngIf=\"dateien.length > 0\"\r\n      [mrdToolTip]=\"zuruecksetzenText\" [attr.aria-label]=\"zuruecksetzenText\" (click)=\"zuruecksetzen($event)\">\r\n      <mrd-icon icon=\"schliessen\" [color]=\"zuruecksetzenIconFarbe\" size=\"32\"></mrd-icon>\r\n    </mrd-s-button>\r\n\r\n    <mrd-icon class=\"mrd-upload-icon\" icon=\"upload\" [size]=\"iconGroesse\"></mrd-icon>\r\n\r\n    <ng-container *ngIf=\"dateien.length === 0\">\r\n      <span class=\"mrd-upload-hinweis\">\r\n        {{format ? hinweisText : formatFehltText}}\r\n        <mrd-icon *ngIf=\"format?.infoIconText\" class=\"mrd-upload-info\" icon=\"info\" full [color]=\"infoFarbe\" size=\"18\" [mrdToolTip]=\"format?.infoIconText\"></mrd-icon>\r\n      </span>\r\n      <mrd-s-button theme=\"primary\" size=\"small\" [disabled]=\"!format\" (click)=\"dateiAuswaehlen(dateiEingabe)\">{{buttonText}}</mrd-s-button>\r\n    </ng-container>\r\n\r\n    <span class=\"mrd-upload-dateiname\">{{dateinamen}}</span>\r\n    <span class=\"mrd-upload-fehler\" *ngIf=\"fehler\" role=\"alert\">{{fehler}}</span>\r\n  </div>\r\n\r\n  <!-- Ausserhalb des Bereichs, sonst loest dessen Klick-Handler beim programmatischen click() erneut aus -->\r\n  <input #dateiEingabe type=\"file\" hidden [multiple]=\"mehrfach\" [accept]=\"format?.acceptedDataTypes ?? ''\" (change)=\"dateiGewaehlt($event)\">\r\n</div>\r\n", styles: [":host{display:block}.mrd-upload{display:flex;flex-direction:column;align-items:center;gap:16px}.mrd-upload-format{width:260px}.mrd-upload-bereich{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:420px;padding:24px;border:2px dashed #949EA7;border-radius:10px;background-color:#ebeff3;color:#293d4f;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}.mrd-upload-bereich:hover:not(.mrd-upload-gesperrt):not(.mrd-upload-mit-dateien){background-color:#d8dfe8}.mrd-upload-bereich.mrd-upload-ziehen{border-color:#65b32e;background-color:#e0f0d4}.mrd-upload-bereich.mrd-upload-gesperrt{cursor:default;opacity:.6}.mrd-upload-bereich.mrd-upload-mit-dateien{cursor:default}.mrd-upload-icon{color:#65b32e}.mrd-upload-hinweis{display:inline-flex;align-items:center;gap:4px;text-align:center}.mrd-upload-info{cursor:help}.mrd-upload-dateiname{font-size:.875em;text-align:center;word-break:break-word}.mrd-upload-fehler{font-size:.875em;color:#da0000;text-align:center}.mrd-upload-zuruecksetzen{position:absolute;top:8px;right:8px;display:inline-flex;padding:0;border:none;background:transparent;color:#da0000;cursor:pointer}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { formate: [{
             type: Input
         }], alleDateitypen: [{
             type: Input,
@@ -15860,10 +15975,9 @@ class MrdUploadComponent extends BaseObject {
         }], ungueltigeDateien: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdUploadComponent, { className: "MrdUploadComponent", filePath: "lib/modules/mrd-upload/components/mrd-upload/mrd-upload.component.ts", lineNumber: 20 }); })();
 
 class MrdUploadModule {
-    /** @nocollapse */ static ɵfac = function MrdUploadModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdUploadModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdUploadModule_Factory(t) { return new (t || MrdUploadModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdUploadModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdFormFieldModule,
@@ -15871,7 +15985,7 @@ class MrdUploadModule {
             MrdTooltipModule,
             MrdSButtonModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdUploadModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdUploadModule, [{
         type: NgModule,
         args: [{
                 declarations: [MrdUploadComponent],
@@ -16052,10 +16166,10 @@ class MrdSvgArrowService {
         const faktor = (laenge - abstand) / laenge;
         return { x: start.x + dx * faktor, y: start.y + dy * faktor };
     }
-    /** @nocollapse */ static ɵfac = function MrdSvgArrowService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdSvgArrowService)(); };
+    /** @nocollapse */ static ɵfac = function MrdSvgArrowService_Factory(t) { return new (t || MrdSvgArrowService)(); };
     /** @nocollapse */ static ɵprov = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjectable({ token: MrdSvgArrowService, factory: MrdSvgArrowService.ɵfac, providedIn: 'root' });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSvgArrowService, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdSvgArrowService, [{
         type: Injectable,
         args: [{
                 providedIn: 'root'
@@ -16076,16 +16190,15 @@ class MrdDatenListeZelleDirective {
     static ngTemplateContextGuard(dir, ctx) {
         return true;
     }
-    /** @nocollapse */ static ɵfac = function MrdDatenListeZelleDirective_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDatenListeZelleDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
-    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdDatenListeZelleDirective, selectors: [["ng-template", "mrdDatenListeZelle", ""]], inputs: { schluessel: [0, "mrdDatenListeZelle", "schluessel"] }, standalone: false });
+    /** @nocollapse */ static ɵfac = function MrdDatenListeZelleDirective_Factory(t) { return new (t || MrdDatenListeZelleDirective)(i0.ɵɵdirectiveInject(i0.TemplateRef)); };
+    /** @nocollapse */ static ɵdir = /** @pureOrBreakMyCode */ i0.ɵɵdefineDirective({ type: MrdDatenListeZelleDirective, selectors: [["ng-template", "mrdDatenListeZelle", ""]], inputs: { schluessel: ["mrdDatenListeZelle", "schluessel"] } });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeZelleDirective, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeZelleDirective, [{
         type: Directive,
         args: [{
-                selector: 'ng-template[mrdDatenListeZelle]',
-                standalone: false
+                selector: 'ng-template[mrdDatenListeZelle]'
             }]
-    }], () => [{ type: i0.TemplateRef }], { schluessel: [{
+    }], function () { return [{ type: i0.TemplateRef }]; }, { schluessel: [{
             type: Input,
             args: [{ alias: 'mrdDatenListeZelle', required: true }]
         }] }); })();
@@ -16146,223 +16259,226 @@ class MrdDatenListeUtil {
     }
 }
 
-const _c0 = [[["", "mrdDatenListeFilter", ""]], [["", "mrdDatenListeAktionen", ""]]];
-const _c1 = ["[mrdDatenListeFilter]", "[mrdDatenListeAktionen]"];
-const _c2 = (a0, a1) => ({ $implicit: a0, ausgewaehlt: a1 });
 function MrdDatenListeComponent_mrd_form_field_1_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "mrd-form-field", 9)(1, "mrd-label", 10);
+    const _r7 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "mrd-form-field", 7)(1, "mrd-label", 8);
     i0.ɵɵtext(2);
     i0.ɵɵelementEnd();
-    i0.ɵɵelementStart(3, "mrd-input", 11);
-    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_mrd_form_field_1_Template_mrd_input_valueChange_3_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.suchtextGeaendert($event)); });
+    i0.ɵɵelementStart(3, "mrd-input", 9);
+    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_mrd_form_field_1_Template_mrd_input_valueChange_3_listener($event) { i0.ɵɵrestoreView(_r7); const ctx_r6 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r6.suchtextGeaendert($event)); });
     i0.ɵɵelementEnd();
     i0.ɵɵelementStart(4, "mrd-suffix");
-    i0.ɵɵelement(5, "mrd-icon", 12);
+    i0.ɵɵelement(5, "mrd-icon", 10);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
+    const ctx_r0 = i0.ɵɵnextContext();
     i0.ɵɵadvance(2);
-    i0.ɵɵtextInterpolate(ctx_r1.suchPlatzhalter);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("value", ctx_r1.suchtext);
+    i0.ɵɵtextInterpolate(ctx_r0.suchPlatzhalter);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("value", ctx_r0.suchtext);
 } }
 function MrdDatenListeComponent_div_2_mrd_form_field_1_mrd_select_option_6_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "mrd-select-option", 19);
+    i0.ɵɵelementStart(0, "mrd-select-option", 17);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const betrieb_r4 = ctx.$implicit;
-    i0.ɵɵproperty("value", betrieb_r4.id);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(betrieb_r4.name);
+    const betrieb_r11 = ctx.$implicit;
+    i0.ɵɵproperty("value", betrieb_r11.id);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(betrieb_r11.name);
 } }
 function MrdDatenListeComponent_div_2_mrd_form_field_1_Template(rf, ctx) { if (rf & 1) {
-    const _r3 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "mrd-form-field", 16)(1, "mrd-label", 17);
+    const _r13 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "mrd-form-field", 14)(1, "mrd-label", 15);
     i0.ɵɵtext(2, "Betriebe");
     i0.ɵɵelementEnd();
-    i0.ɵɵelementStart(3, "mrd-select", 18);
-    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_div_2_mrd_form_field_1_Template_mrd_select_valueChange_3_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.betriebFilterGeaendert($event)); });
-    i0.ɵɵelementStart(4, "mrd-select-option", 19);
+    i0.ɵɵelementStart(3, "mrd-select", 16);
+    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_div_2_mrd_form_field_1_Template_mrd_select_valueChange_3_listener($event) { i0.ɵɵrestoreView(_r13); const ctx_r12 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r12.betriebFilterGeaendert($event)); });
+    i0.ɵɵelementStart(4, "mrd-select-option", 17);
     i0.ɵɵtext(5, "Alle");
     i0.ɵɵelementEnd();
-    i0.ɵɵtemplate(6, MrdDatenListeComponent_div_2_mrd_form_field_1_mrd_select_option_6_Template, 2, 2, "mrd-select-option", 20);
+    i0.ɵɵtemplate(6, MrdDatenListeComponent_div_2_mrd_form_field_1_mrd_select_option_6_Template, 2, 2, "mrd-select-option", 18);
     i0.ɵɵelementEnd()();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
+    const ctx_r8 = i0.ɵɵnextContext(2);
     i0.ɵɵadvance(3);
-    i0.ɵɵproperty("value", ctx_r1.betriebAuswahl);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("value", ctx_r1.ALLE_BETRIEBE);
+    i0.ɵɵproperty("value", ctx_r8.betriebAuswahl);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("value", ctx_r8.ALLE_BETRIEBE);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("ngForOf", ctx_r1.betriebe);
+    i0.ɵɵproperty("ngForOf", ctx_r8.betriebe);
 } }
 function MrdDatenListeComponent_div_2_ng_container_2_mrd_select_option_5_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "mrd-select-option", 29);
+    i0.ɵɵelementStart(0, "mrd-select-option", 27);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const option_r6 = ctx.$implicit;
-    i0.ɵɵproperty("value", option_r6.schluessel);
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(option_r6.bezeichnung);
+    const option_r15 = ctx.$implicit;
+    i0.ɵɵproperty("value", option_r15.schluessel);
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(option_r15.bezeichnung);
 } }
 function MrdDatenListeComponent_div_2_ng_container_2_Template(rf, ctx) { if (rf & 1) {
-    const _r5 = i0.ɵɵgetCurrentView();
+    const _r17 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵelementStart(1, "mrd-form-field", 21)(2, "mrd-label", 17);
+    i0.ɵɵelementStart(1, "mrd-form-field", 19)(2, "mrd-label", 15);
     i0.ɵɵtext(3, "Sortierung");
     i0.ɵɵelementEnd();
-    i0.ɵɵelementStart(4, "mrd-select", 11);
-    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_div_2_ng_container_2_Template_mrd_select_valueChange_4_listener($event) { i0.ɵɵrestoreView(_r5); const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.sortierSchluesselGeaendert($event)); });
-    i0.ɵɵtemplate(5, MrdDatenListeComponent_div_2_ng_container_2_mrd_select_option_5_Template, 2, 2, "mrd-select-option", 22);
+    i0.ɵɵelementStart(4, "mrd-select", 9);
+    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_div_2_ng_container_2_Template_mrd_select_valueChange_4_listener($event) { i0.ɵɵrestoreView(_r17); const ctx_r16 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r16.sortierSchluesselGeaendert($event)); });
+    i0.ɵɵtemplate(5, MrdDatenListeComponent_div_2_ng_container_2_mrd_select_option_5_Template, 2, 2, "mrd-select-option", 20);
     i0.ɵɵelementEnd()();
-    i0.ɵɵelementStart(6, "div", 23)(7, "mrd-button-toggle-group", 24);
-    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_div_2_ng_container_2_Template_mrd_button_toggle_group_valueChange_7_listener($event) { i0.ɵɵrestoreView(_r5); const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.richtungGeaendert($event)); });
-    i0.ɵɵelementStart(8, "mrd-button", 25);
-    i0.ɵɵelement(9, "mrd-icon", 26);
+    i0.ɵɵelementStart(6, "div", 21)(7, "mrd-button-toggle-group", 22);
+    i0.ɵɵlistener("valueChange", function MrdDatenListeComponent_div_2_ng_container_2_Template_mrd_button_toggle_group_valueChange_7_listener($event) { i0.ɵɵrestoreView(_r17); const ctx_r18 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r18.richtungGeaendert($event)); });
+    i0.ɵɵelementStart(8, "mrd-button", 23);
+    i0.ɵɵelement(9, "mrd-icon", 24);
     i0.ɵɵelementEnd();
-    i0.ɵɵelementStart(10, "mrd-button", 27);
-    i0.ɵɵelement(11, "mrd-icon", 28);
+    i0.ɵɵelementStart(10, "mrd-button", 25);
+    i0.ɵɵelement(11, "mrd-icon", 26);
     i0.ɵɵelementEnd()()();
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext(2);
+    const ctx_r9 = i0.ɵɵnextContext(2);
     i0.ɵɵadvance(4);
-    i0.ɵɵproperty("value", ctx_r1.sortierSchluessel);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r1.sortierOptionen);
+    i0.ɵɵproperty("value", ctx_r9.sortierSchluessel);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r9.sortierOptionen);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("value", ctx_r1.richtung)("disabled", !ctx_r1.istSortiert);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("customToggleSelectedTextColor", ctx_r1.MrdColor.WEISS);
+    i0.ɵɵproperty("value", ctx_r9.richtung)("disabled", !ctx_r9.istSortiert);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("customToggleSelectedTextColor", ctx_r9.MrdColor.WEISS);
     i0.ɵɵadvance(2);
-    i0.ɵɵproperty("customToggleSelectedTextColor", ctx_r1.MrdColor.WEISS);
+    i0.ɵɵproperty("customToggleSelectedTextColor", ctx_r9.MrdColor.WEISS);
 } }
 function MrdDatenListeComponent_div_2_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 13);
-    i0.ɵɵtemplate(1, MrdDatenListeComponent_div_2_mrd_form_field_1_Template, 7, 3, "mrd-form-field", 14)(2, MrdDatenListeComponent_div_2_ng_container_2_Template, 12, 6, "ng-container", 15);
+    i0.ɵɵelementStart(0, "div", 11);
+    i0.ɵɵtemplate(1, MrdDatenListeComponent_div_2_mrd_form_field_1_Template, 7, 3, "mrd-form-field", 12);
+    i0.ɵɵtemplate(2, MrdDatenListeComponent_div_2_ng_container_2_Template, 12, 6, "ng-container", 13);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
     const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("ngIf", ctx_r1.betriebFilterSichtbar);
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵproperty("ngIf", ctx_r1.sortierAuswahl);
 } }
 function MrdDatenListeComponent_ng_container_5_div_1_Template(rf, ctx) { if (rf & 1) {
+    i0.ɵɵelementStart(0, "div", 30);
+    i0.ɵɵtext(1);
+    i0.ɵɵelementEnd();
+} if (rf & 2) {
+    const spalte_r19 = i0.ɵɵnextContext().$implicit;
+    i0.ɵɵstyleProp("width", spalte_r19.breite, "px");
+    i0.ɵɵclassProp("mrd-daten-liste-spalte-flex", spalte_r19.flex)("mrd-daten-liste-mitte", spalte_r19.ausrichtung === "mitte")("mrd-daten-liste-rechts", spalte_r19.ausrichtung === "rechts");
+    i0.ɵɵproperty("mrd-sort-header", spalte_r19.schluessel)("arrowPosition", spalte_r19.ausrichtung === "rechts" ? "before" : "after");
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", spalte_r19.titel, " ");
+} }
+function MrdDatenListeComponent_ng_container_5_ng_template_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "div", 31);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const spalte_r7 = i0.ɵɵnextContext().$implicit;
-    i0.ɵɵstyleProp("width", spalte_r7.breite, "px");
-    i0.ɵɵclassProp("mrd-daten-liste-spalte-flex", spalte_r7.flex)("mrd-daten-liste-mitte", spalte_r7.ausrichtung === "mitte")("mrd-daten-liste-rechts", spalte_r7.ausrichtung === "rechts");
-    i0.ɵɵproperty("mrd-sort-header", spalte_r7.schluessel)("arrowPosition", spalte_r7.ausrichtung === "rechts" ? "before" : "after");
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", spalte_r7.titel, " ");
-} }
-function MrdDatenListeComponent_ng_container_5_ng_template_2_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 32);
-    i0.ɵɵtext(1);
-    i0.ɵɵelementEnd();
-} if (rf & 2) {
-    const spalte_r7 = i0.ɵɵnextContext().$implicit;
-    i0.ɵɵstyleProp("width", spalte_r7.breite, "px");
-    i0.ɵɵclassProp("mrd-daten-liste-spalte-flex", spalte_r7.flex)("mrd-daten-liste-mitte", spalte_r7.ausrichtung === "mitte")("mrd-daten-liste-rechts", spalte_r7.ausrichtung === "rechts");
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate1(" ", spalte_r7.titel, " ");
+    const spalte_r19 = i0.ɵɵnextContext().$implicit;
+    i0.ɵɵstyleProp("width", spalte_r19.breite, "px");
+    i0.ɵɵclassProp("mrd-daten-liste-spalte-flex", spalte_r19.flex)("mrd-daten-liste-mitte", spalte_r19.ausrichtung === "mitte")("mrd-daten-liste-rechts", spalte_r19.ausrichtung === "rechts");
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate1(" ", spalte_r19.titel, " ");
 } }
 function MrdDatenListeComponent_ng_container_5_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
-    i0.ɵɵtemplate(1, MrdDatenListeComponent_ng_container_5_div_1_Template, 2, 11, "div", 30)(2, MrdDatenListeComponent_ng_container_5_ng_template_2_Template, 2, 9, "ng-template", null, 0, i0.ɵɵtemplateRefExtractor);
+    i0.ɵɵtemplate(1, MrdDatenListeComponent_ng_container_5_div_1_Template, 2, 11, "div", 28);
+    i0.ɵɵtemplate(2, MrdDatenListeComponent_ng_container_5_ng_template_2_Template, 2, 9, "ng-template", null, 29, i0.ɵɵtemplateRefExtractor);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const spalte_r7 = ctx.$implicit;
-    const ohneSortierung_r8 = i0.ɵɵreference(3);
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.kopfSortierung && spalte_r7.sortierbar)("ngIfElse", ohneSortierung_r8);
+    const spalte_r19 = ctx.$implicit;
+    const _r21 = i0.ɵɵreference(3);
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r2.kopfSortierung && spalte_r19.sortierbar)("ngIfElse", _r21);
 } }
 function MrdDatenListeComponent_div_6_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 33);
+    i0.ɵɵelementStart(0, "div", 32);
     i0.ɵɵelement(1, "mrd-progress-spinner");
     i0.ɵɵelementEnd();
 } }
 function MrdDatenListeComponent_div_7_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 33);
+    i0.ɵɵelementStart(0, "div", 32);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(ctx_r1.leerText);
+    const ctx_r4 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(ctx_r4.leerText);
 } }
 function MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_container_1_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainer(0);
 } }
+const _c0 = function (a0, a1) { return { $implicit: a0, ausgewaehlt: a1 }; };
 function MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
     i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_container_1_ng_container_1_Template, 1, 0, "ng-container", 39);
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
-    const template_r11 = ctx.ngIf;
-    const eintrag_r10 = i0.ɵɵnextContext(2).$implicit;
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngTemplateOutlet", template_r11)("ngTemplateOutletContext", i0.ɵɵpureFunction2(2, _c2, eintrag_r10, ctx_r1.istAusgewaehlt(eintrag_r10)));
+    const template_r32 = ctx.ngIf;
+    const eintrag_r26 = i0.ɵɵnextContext(2).$implicit;
+    const ctx_r29 = i0.ɵɵnextContext(2);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngTemplateOutlet", template_r32)("ngTemplateOutletContext", i0.ɵɵpureFunction2(2, _c0, eintrag_r26, ctx_r29.istAusgewaehlt(eintrag_r26)));
 } }
 function MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_template_2_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementStart(0, "span", 40);
     i0.ɵɵtext(1);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const spalte_r12 = i0.ɵɵnextContext().$implicit;
-    const eintrag_r10 = i0.ɵɵnextContext().$implicit;
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵproperty("line-clamp", 2)("mrdToolTip", ctx_r1.text(spalte_r12, eintrag_r10));
-    i0.ɵɵadvance();
-    i0.ɵɵtextInterpolate(ctx_r1.text(spalte_r12, eintrag_r10));
+    const spalte_r28 = i0.ɵɵnextContext().$implicit;
+    const eintrag_r26 = i0.ɵɵnextContext().$implicit;
+    const ctx_r31 = i0.ɵɵnextContext(2);
+    i0.ɵɵproperty("line-clamp", 2)("mrdToolTip", ctx_r31.text(spalte_r28, eintrag_r26));
+    i0.ɵɵadvance(1);
+    i0.ɵɵtextInterpolate(ctx_r31.text(spalte_r28, eintrag_r26));
 } }
 function MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "div", 32);
-    i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_container_1_Template, 2, 5, "ng-container", 38)(2, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_template_2_Template, 2, 3, "ng-template", null, 1, i0.ɵɵtemplateRefExtractor);
+    i0.ɵɵelementStart(0, "div", 31);
+    i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_container_1_Template, 2, 5, "ng-container", 37);
+    i0.ɵɵtemplate(2, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_ng_template_2_Template, 2, 3, "ng-template", null, 38, i0.ɵɵtemplateRefExtractor);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const spalte_r12 = ctx.$implicit;
-    const standardZelle_r13 = i0.ɵɵreference(3);
-    const ctx_r1 = i0.ɵɵnextContext(3);
-    i0.ɵɵstyleProp("width", spalte_r12.breite, "px");
-    i0.ɵɵclassProp("mrd-daten-liste-spalte-flex", spalte_r12.flex)("mrd-daten-liste-mitte", spalte_r12.ausrichtung === "mitte")("mrd-daten-liste-rechts", spalte_r12.ausrichtung === "rechts");
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", ctx_r1.zelle(spalte_r12.schluessel))("ngIfElse", standardZelle_r13);
+    const spalte_r28 = ctx.$implicit;
+    const _r30 = i0.ɵɵreference(3);
+    const ctx_r27 = i0.ɵɵnextContext(3);
+    i0.ɵɵstyleProp("width", spalte_r28.breite, "px");
+    i0.ɵɵclassProp("mrd-daten-liste-spalte-flex", spalte_r28.flex)("mrd-daten-liste-mitte", spalte_r28.ausrichtung === "mitte")("mrd-daten-liste-rechts", spalte_r28.ausrichtung === "rechts");
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", ctx_r27.zelle(spalte_r28.schluessel))("ngIfElse", _r30);
 } }
 function MrdDatenListeComponent_mrd_list_8_ng_template_1_Template(rf, ctx) { if (rf & 1) {
-    const _r9 = i0.ɵɵgetCurrentView();
-    i0.ɵɵelementStart(0, "mrd-list-item", 36);
-    i0.ɵɵlistener("click", function MrdDatenListeComponent_mrd_list_8_ng_template_1_Template_mrd_list_item_click_0_listener() { const eintrag_r10 = i0.ɵɵrestoreView(_r9).$implicit; const ctx_r1 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r1.auswahl.emit(eintrag_r10)); });
-    i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_Template, 4, 10, "div", 37);
+    const _r38 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "mrd-list-item", 35);
+    i0.ɵɵlistener("click", function MrdDatenListeComponent_mrd_list_8_ng_template_1_Template_mrd_list_item_click_0_listener() { const restoredCtx = i0.ɵɵrestoreView(_r38); const eintrag_r26 = restoredCtx.$implicit; const ctx_r37 = i0.ɵɵnextContext(2); return i0.ɵɵresetView(ctx_r37.auswahl.emit(eintrag_r26)); });
+    i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_div_1_Template, 4, 10, "div", 36);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const eintrag_r10 = ctx.$implicit;
-    const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵclassProp("mrd-daten-liste-inaktiv", ctx_r1.istInaktiv(eintrag_r10));
-    i0.ɵɵproperty("selected", ctx_r1.istAusgewaehlt(eintrag_r10));
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngForOf", ctx_r1.spalten);
+    const eintrag_r26 = ctx.$implicit;
+    const ctx_r25 = i0.ɵɵnextContext(2);
+    i0.ɵɵclassProp("mrd-daten-liste-inaktiv", ctx_r25.istInaktiv(eintrag_r26));
+    i0.ɵɵproperty("selected", ctx_r25.istAusgewaehlt(eintrag_r26));
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngForOf", ctx_r25.spalten);
 } }
 function MrdDatenListeComponent_mrd_list_8_Template(rf, ctx) { if (rf & 1) {
-    i0.ɵɵelementStart(0, "mrd-list", 34);
-    i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_Template, 2, 4, "ng-template", 35);
+    i0.ɵɵelementStart(0, "mrd-list", 33);
+    i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_list_8_ng_template_1_Template, 2, 4, "ng-template", 34);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵclassProp("mrd-daten-liste-leer", ctx_r1.angezeigt.length === 0);
-    i0.ɵɵproperty("items", ctx_r1.angezeigt)("itemSize", ctx_r1.zeilenhoehe)("trackBy", ctx_r1.trackBy)("angeheftet", ctx_r1.ausgewaehlt);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("mrdListItem", ctx_r1.angezeigt);
+    const ctx_r5 = i0.ɵɵnextContext();
+    i0.ɵɵclassProp("mrd-daten-liste-leer", ctx_r5.angezeigt.length === 0);
+    i0.ɵɵproperty("items", ctx_r5.angezeigt)("itemSize", ctx_r5.zeilenhoehe)("trackBy", ctx_r5.trackBy)("angeheftet", ctx_r5.ausgewaehlt);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("mrdListItem", ctx_r5.angezeigt);
 } }
+const _c1 = [[["", "mrdDatenListeFilter", ""]], [["", "mrdDatenListeAktionen", ""]]];
+const _c2 = ["[mrdDatenListeFilter]", "[mrdDatenListeAktionen]"];
 /**
  * Liste mit Spalten fuer Stammdaten-Seiten: oben Suche, Betriebs-Filter, Sortierung und eigene Filter (`[mrdDatenListeFilter]`),
  * in der Mitte Spaltenkoepfe und virtuelle Liste, unten eigene Aktionen (`[mrdDatenListeAktionen]`), dort auch der
@@ -16567,7 +16683,7 @@ class MrdDatenListeComponent extends BaseObject {
     idVon(eintrag) {
         return eintrag?.[this.identifier];
     }
-    /** @nocollapse */ static ɵfac = function MrdDatenListeComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDatenListeComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
+    /** @nocollapse */ static ɵfac = function MrdDatenListeComponent_Factory(t) { return new (t || MrdDatenListeComponent)(i0.ɵɵdirectiveInject(i0.ChangeDetectorRef)); };
     /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatenListeComponent, selectors: [["mrd-daten-liste"]], contentQueries: function MrdDatenListeComponent_ContentQueries(rf, ctx, dirIndex) { if (rf & 1) {
             i0.ɵɵcontentQuery(dirIndex, MrdDatenListeZelleDirective, 4);
         } if (rf & 2) {
@@ -16580,41 +16696,44 @@ class MrdDatenListeComponent extends BaseObject {
             i0.ɵɵqueryRefresh(_t = i0.ɵɵloadQuery()) && (ctx.liste = _t.first);
         } }, hostVars: 2, hostBindings: function MrdDatenListeComponent_HostBindings(rf, ctx) { if (rf & 2) {
             i0.ɵɵclassProp("mrd-daten-liste-volle-breite", ctx.volleBreite);
-        } }, inputs: { eintraege: "eintraege", spalten: "spalten", identifier: "identifier", ausgewaehlt: "ausgewaehlt", zeilenhoehe: [2, "zeilenhoehe", "zeilenhoehe", numberAttribute], suche: [2, "suche", "suche", booleanAttribute], suchPlatzhalter: "suchPlatzhalter", suchfelder: "suchfelder", suchMindestlaenge: [2, "suchMindestlaenge", "suchMindestlaenge", numberAttribute], suchVerzoegerung: [2, "suchVerzoegerung", "suchVerzoegerung", numberAttribute], kopfSortierung: [2, "kopfSortierung", "kopfSortierung", booleanAttribute], sortierAuswahl: [2, "sortierAuswahl", "sortierAuswahl", booleanAttribute], sortierung: "sortierung", inaktivPruefung: "inaktivPruefung", inaktiveAusblenden: [2, "inaktiveAusblenden", "inaktiveAusblenden", booleanAttribute], betriebe: "betriebe", betriebSchluessel: "betriebSchluessel", betriebFilter: "betriebFilter", laedt: [2, "laedt", "laedt", booleanAttribute], leerText: "leerText", volleBreite: [2, "volleBreite", "volleBreite", booleanAttribute] }, outputs: { auswahl: "auswahl", sortierungChange: "sortierungChange", inaktiveAusblendenChange: "inaktiveAusblendenChange", betriebFilterChange: "betriebFilterChange" }, standalone: false, features: [i0.ɵɵInheritDefinitionFeature, i0.ɵɵNgOnChangesFeature], ngContentSelectors: _c1, decls: 10, vars: 8, consts: [["ohneSortierung", ""], ["standardZelle", ""], [1, "mrd-daten-liste-kopfbereich"], ["newFill", "", "small", "", "class", "mrd-daten-liste-suche", 4, "ngIf"], ["class", "mrd-daten-liste-auswahlzeile", 4, "ngIf"], ["mrdSortClear", "", 1, "mrd-daten-liste-spaltenkoepfe", 3, "mrdSortChange", "mrdSort", "mrdSortDisabled"], [4, "ngFor", "ngForOf"], ["class", "mrd-daten-liste-hinweis", 4, "ngIf"], ["class", "mrd-daten-liste-liste", "divider", "", "selectable", "", "virtualScroll", "", 3, "mrd-daten-liste-leer", "items", "itemSize", "trackBy", "angeheftet", 4, "ngIf"], ["newFill", "", "small", "", 1, "mrd-daten-liste-suche"], ["float", "never"], [3, "valueChange", "value"], ["size", "32", "icon", "suche"], [1, "mrd-daten-liste-auswahlzeile"], ["newFill", "", "small", "", "class", "mrd-daten-liste-betriebe", 4, "ngIf"], [4, "ngIf"], ["newFill", "", "small", "", 1, "mrd-daten-liste-betriebe"], ["float", "always"], ["multiple", "", 3, "valueChange", "value"], [3, "value"], [3, "value", 4, "ngFor", "ngForOf"], ["newFill", "", "small", "", 1, "mrd-daten-liste-sortierung"], ["noCheckbox", "", 3, "value", 4, "ngFor", "ngForOf"], [1, "mrd-daten-liste-richtung"], ["simple", "", "primary", "", "borderRadius", "6", 3, "valueChange", "value", "disabled"], ["toggle-button", "", "iconSize", "1.5em", "value", "asc", "tooltip", "", "tooltipText", "Aufsteigend", 3, "customToggleSelectedTextColor"], ["svgIcon", "mrd:pfeil-up"], ["toggle-button", "", "iconSize", "1.5em", "value", "desc", "tooltip", "", "tooltipText", "Absteigend", 3, "customToggleSelectedTextColor"], ["svgIcon", "mrd:pfeil-down"], ["noCheckbox", "", 3, "value"], ["class", "mrd-daten-liste-spalte", 3, "mrd-sort-header", "arrowPosition", "mrd-daten-liste-spalte-flex", "width", "mrd-daten-liste-mitte", "mrd-daten-liste-rechts", 4, "ngIf", "ngIfElse"], [1, "mrd-daten-liste-spalte", 3, "mrd-sort-header", "arrowPosition"], [1, "mrd-daten-liste-spalte"], [1, "mrd-daten-liste-hinweis"], ["divider", "", "selectable", "", "virtualScroll", "", 1, "mrd-daten-liste-liste", 3, "items", "itemSize", "trackBy", "angeheftet"], [3, "mrdListItem"], [3, "click", "selected"], ["class", "mrd-daten-liste-spalte", 3, "mrd-daten-liste-spalte-flex", "width", "mrd-daten-liste-mitte", "mrd-daten-liste-rechts", 4, "ngFor", "ngForOf"], [4, "ngIf", "ngIfElse"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"], ["showIfTruncated", "", 1, "mrd-daten-liste-text", 3, "line-clamp", "mrdToolTip"]], template: function MrdDatenListeComponent_Template(rf, ctx) { if (rf & 1) {
-            i0.ɵɵprojectionDef(_c0);
-            i0.ɵɵelementStart(0, "div", 2);
-            i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_form_field_1_Template, 6, 2, "mrd-form-field", 3)(2, MrdDatenListeComponent_div_2_Template, 3, 2, "div", 4);
+        } }, inputs: { eintraege: "eintraege", spalten: "spalten", identifier: "identifier", ausgewaehlt: "ausgewaehlt", zeilenhoehe: ["zeilenhoehe", "zeilenhoehe", numberAttribute], suche: ["suche", "suche", booleanAttribute], suchPlatzhalter: "suchPlatzhalter", suchfelder: "suchfelder", suchMindestlaenge: ["suchMindestlaenge", "suchMindestlaenge", numberAttribute], suchVerzoegerung: ["suchVerzoegerung", "suchVerzoegerung", numberAttribute], kopfSortierung: ["kopfSortierung", "kopfSortierung", booleanAttribute], sortierAuswahl: ["sortierAuswahl", "sortierAuswahl", booleanAttribute], sortierung: "sortierung", inaktivPruefung: "inaktivPruefung", inaktiveAusblenden: ["inaktiveAusblenden", "inaktiveAusblenden", booleanAttribute], betriebe: "betriebe", betriebSchluessel: "betriebSchluessel", betriebFilter: "betriebFilter", laedt: ["laedt", "laedt", booleanAttribute], leerText: "leerText", volleBreite: ["volleBreite", "volleBreite", booleanAttribute] }, outputs: { auswahl: "auswahl", sortierungChange: "sortierungChange", inaktiveAusblendenChange: "inaktiveAusblendenChange", betriebFilterChange: "betriebFilterChange" }, features: [i0.ɵɵInputTransformsFeature, i0.ɵɵInheritDefinitionFeature, i0.ɵɵNgOnChangesFeature], ngContentSelectors: _c2, decls: 10, vars: 8, consts: [[1, "mrd-daten-liste-kopfbereich"], ["newFill", "", "small", "", "class", "mrd-daten-liste-suche", 4, "ngIf"], ["class", "mrd-daten-liste-auswahlzeile", 4, "ngIf"], ["mrdSortClear", "", 1, "mrd-daten-liste-spaltenkoepfe", 3, "mrdSort", "mrdSortDisabled", "mrdSortChange"], [4, "ngFor", "ngForOf"], ["class", "mrd-daten-liste-hinweis", 4, "ngIf"], ["class", "mrd-daten-liste-liste", "divider", "", "selectable", "", "virtualScroll", "", 3, "mrd-daten-liste-leer", "items", "itemSize", "trackBy", "angeheftet", 4, "ngIf"], ["newFill", "", "small", "", 1, "mrd-daten-liste-suche"], ["float", "never"], [3, "value", "valueChange"], ["size", "32", "icon", "suche"], [1, "mrd-daten-liste-auswahlzeile"], ["newFill", "", "small", "", "class", "mrd-daten-liste-betriebe", 4, "ngIf"], [4, "ngIf"], ["newFill", "", "small", "", 1, "mrd-daten-liste-betriebe"], ["float", "always"], ["multiple", "", 3, "value", "valueChange"], [3, "value"], [3, "value", 4, "ngFor", "ngForOf"], ["newFill", "", "small", "", 1, "mrd-daten-liste-sortierung"], ["noCheckbox", "", 3, "value", 4, "ngFor", "ngForOf"], [1, "mrd-daten-liste-richtung"], ["simple", "", "primary", "", "borderRadius", "6", 3, "value", "disabled", "valueChange"], ["toggle-button", "", "iconSize", "1.5em", "value", "asc", "tooltip", "", "tooltipText", "Aufsteigend", 3, "customToggleSelectedTextColor"], ["svgIcon", "mrd:pfeil-up"], ["toggle-button", "", "iconSize", "1.5em", "value", "desc", "tooltip", "", "tooltipText", "Absteigend", 3, "customToggleSelectedTextColor"], ["svgIcon", "mrd:pfeil-down"], ["noCheckbox", "", 3, "value"], ["class", "mrd-daten-liste-spalte", 3, "mrd-sort-header", "arrowPosition", "mrd-daten-liste-spalte-flex", "width", "mrd-daten-liste-mitte", "mrd-daten-liste-rechts", 4, "ngIf", "ngIfElse"], ["ohneSortierung", ""], [1, "mrd-daten-liste-spalte", 3, "mrd-sort-header", "arrowPosition"], [1, "mrd-daten-liste-spalte"], [1, "mrd-daten-liste-hinweis"], ["divider", "", "selectable", "", "virtualScroll", "", 1, "mrd-daten-liste-liste", 3, "items", "itemSize", "trackBy", "angeheftet"], [3, "mrdListItem"], [3, "selected", "click"], ["class", "mrd-daten-liste-spalte", 3, "mrd-daten-liste-spalte-flex", "width", "mrd-daten-liste-mitte", "mrd-daten-liste-rechts", 4, "ngFor", "ngForOf"], [4, "ngIf", "ngIfElse"], ["standardZelle", ""], [4, "ngTemplateOutlet", "ngTemplateOutletContext"], ["showIfTruncated", "", 1, "mrd-daten-liste-text", 3, "line-clamp", "mrdToolTip"]], template: function MrdDatenListeComponent_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵprojectionDef(_c1);
+            i0.ɵɵelementStart(0, "div", 0);
+            i0.ɵɵtemplate(1, MrdDatenListeComponent_mrd_form_field_1_Template, 6, 2, "mrd-form-field", 1);
+            i0.ɵɵtemplate(2, MrdDatenListeComponent_div_2_Template, 3, 2, "div", 2);
             i0.ɵɵprojection(3);
             i0.ɵɵelementEnd();
-            i0.ɵɵelementStart(4, "div", 5);
+            i0.ɵɵelementStart(4, "div", 3);
             i0.ɵɵlistener("mrdSortChange", function MrdDatenListeComponent_Template_div_mrdSortChange_4_listener($event) { return ctx.sortierungSetzen($event); });
-            i0.ɵɵtemplate(5, MrdDatenListeComponent_ng_container_5_Template, 4, 2, "ng-container", 6);
+            i0.ɵɵtemplate(5, MrdDatenListeComponent_ng_container_5_Template, 4, 2, "ng-container", 4);
             i0.ɵɵelementEnd();
-            i0.ɵɵtemplate(6, MrdDatenListeComponent_div_6_Template, 2, 0, "div", 7)(7, MrdDatenListeComponent_div_7_Template, 2, 1, "div", 7)(8, MrdDatenListeComponent_mrd_list_8_Template, 2, 7, "mrd-list", 8);
+            i0.ɵɵtemplate(6, MrdDatenListeComponent_div_6_Template, 2, 0, "div", 5);
+            i0.ɵɵtemplate(7, MrdDatenListeComponent_div_7_Template, 2, 1, "div", 5);
+            i0.ɵɵtemplate(8, MrdDatenListeComponent_mrd_list_8_Template, 2, 7, "mrd-list", 6);
             i0.ɵɵprojection(9, 1);
         } if (rf & 2) {
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.suche);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.betriebFilterSichtbar || ctx.sortierAuswahl);
             i0.ɵɵadvance(2);
             i0.ɵɵproperty("mrdSort", ctx.kopfSortierung ? ctx.sortierung : null)("mrdSortDisabled", !ctx.kopfSortierung);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngForOf", ctx.spalten);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", ctx.laedt);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.laedt && ctx.angezeigt.length === 0);
-            i0.ɵɵadvance();
+            i0.ɵɵadvance(1);
             i0.ɵɵproperty("ngIf", !ctx.laedt);
-        } }, dependencies: [i1$1.NgForOf, i1$1.NgIf, i1$1.NgTemplateOutlet, MrdButtonComponent, MrdButtonToggleGroupComponent, MrdFormFieldComponent, MrdInputComponent, MrdSelectComponent, MrdSelectOptionComponent, MrdLabelComponent, MrdSuffixComponent, MrdIconComponent, MrdListComponent, MrdListItemComponent, MrdListItemTemplateDirective, MrdProgressSpinnerComponent, MrdSortDirective, MrdSortHeaderComponent, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:0;width:max-content;max-width:100%}.mrd-daten-liste-volle-breite[_nghost-%COMP%], .mrd-sidenav-mobile[_nghost-%COMP%], .mrd-sidenav-mobile   [_nghost-%COMP%]{width:100%}.mrd-daten-liste-kopfbereich[_ngcontent-%COMP%], .mrd-daten-liste-liste[_ngcontent-%COMP%], .mrd-daten-liste-hinweis[_ngcontent-%COMP%], [_nghost-%COMP%]     [mrdDatenListeFilter]{box-sizing:border-box;width:0;min-width:100%}[_nghost-%COMP%]     [mrdDatenListeAktionen]{box-sizing:border-box;min-width:100%}.mrd-daten-liste-kopfbereich[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:8px;padding:8px 16px}.mrd-daten-liste-kopfbereich[_ngcontent-%COMP%]:empty{display:none}.mrd-daten-liste-suche[_ngcontent-%COMP%]{width:100%}.mrd-daten-liste-auswahlzeile[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:8px}.mrd-daten-liste-betriebe[_ngcontent-%COMP%], .mrd-daten-liste-sortierung[_ngcontent-%COMP%]{flex:1 1 0;min-width:0}.mrd-daten-liste-richtung[_ngcontent-%COMP%]{flex:0 0 80px;width:80px}.mrd-daten-liste-richtung[_ngcontent-%COMP%]     mrd-button .mrd-button-container mrd-icon{margin-right:0}.mrd-daten-liste-spaltenkoepfe[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;flex:0 0 auto;box-sizing:border-box;height:40px;padding:0 16px;overflow:hidden;scrollbar-gutter:stable;background-color:#65b32e;color:#fff;border-bottom:1px solid #FFFFFF;font-size:16px}.mrd-daten-liste-spalte[_ngcontent-%COMP%]{display:flex;align-items:center;flex:0 0 auto;box-sizing:border-box;min-width:0;padding-right:8px;overflow:hidden}.mrd-daten-liste-spalte.mrd-daten-liste-spalte-flex[_ngcontent-%COMP%]{flex:1 0 auto}.mrd-daten-liste-spalte.mrd-daten-liste-mitte[_ngcontent-%COMP%]{justify-content:center}.mrd-daten-liste-spalte.mrd-daten-liste-rechts[_ngcontent-%COMP%]{justify-content:flex-end}.mrd-daten-liste-spalte[_ngcontent-%COMP%]:last-child{padding-right:0}.mrd-daten-liste-text[_ngcontent-%COMP%]{overflow-wrap:anywhere}.mrd-daten-liste-liste[_ngcontent-%COMP%]{flex:1 1 auto;min-height:0}.mrd-daten-liste-liste.mrd-daten-liste-leer[_ngcontent-%COMP%]{display:none}[_nghost-%COMP%]   .mrd-daten-liste-liste[_ngcontent-%COMP%]     .mrd-list-virtual-scroll{scrollbar-gutter:stable}.mrd-daten-liste-inaktiv[_ngcontent-%COMP%]:not(.mrd-list-item-selected){background-color:#ebeff3;color:#949ea7}.mrd-daten-liste-hinweis[_ngcontent-%COMP%]{display:flex;flex:1 1 auto;align-items:center;justify-content:center;padding:16px;color:#949ea7}"], changeDetection: 0 });
+        } }, dependencies: [i1$1.NgForOf, i1$1.NgIf, i1$1.NgTemplateOutlet, MrdButtonComponent, MrdButtonToggleGroupComponent, MrdFormFieldComponent, MrdInputComponent, MrdSelectComponent, MrdSelectOptionComponent, MrdLabelComponent, MrdSuffixComponent, MrdIconComponent, MrdListComponent, MrdListItemComponent, MrdListItemTemplateDirective, MrdProgressSpinnerComponent, MrdSortDirective, MrdSortHeaderComponent, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:0;width:-moz-max-content;width:max-content;max-width:100%}.mrd-daten-liste-volle-breite[_nghost-%COMP%], .mrd-sidenav-mobile[_nghost-%COMP%], .mrd-sidenav-mobile   [_nghost-%COMP%]{width:100%}.mrd-daten-liste-kopfbereich[_ngcontent-%COMP%], .mrd-daten-liste-liste[_ngcontent-%COMP%], .mrd-daten-liste-hinweis[_ngcontent-%COMP%], [_nghost-%COMP%]     [mrdDatenListeFilter]{box-sizing:border-box;width:0;min-width:100%}[_nghost-%COMP%]     [mrdDatenListeAktionen]{box-sizing:border-box;min-width:100%}.mrd-daten-liste-kopfbereich[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:8px;padding:8px 16px}.mrd-daten-liste-kopfbereich[_ngcontent-%COMP%]:empty{display:none}.mrd-daten-liste-suche[_ngcontent-%COMP%]{width:100%}.mrd-daten-liste-auswahlzeile[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;gap:8px}.mrd-daten-liste-betriebe[_ngcontent-%COMP%], .mrd-daten-liste-sortierung[_ngcontent-%COMP%]{flex:1 1 0;min-width:0}.mrd-daten-liste-richtung[_ngcontent-%COMP%]{flex:0 0 80px;width:80px}.mrd-daten-liste-richtung[_ngcontent-%COMP%]     mrd-button .mrd-button-container mrd-icon{margin-right:0}.mrd-daten-liste-spaltenkoepfe[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:center;flex:0 0 auto;box-sizing:border-box;height:40px;padding:0 16px;overflow:hidden;scrollbar-gutter:stable;background-color:#65b32e;color:#fff;border-bottom:1px solid #FFFFFF;font-size:16px}.mrd-daten-liste-spalte[_ngcontent-%COMP%]{display:flex;align-items:center;flex:0 0 auto;box-sizing:border-box;min-width:0;padding-right:8px;overflow:hidden}.mrd-daten-liste-spalte.mrd-daten-liste-spalte-flex[_ngcontent-%COMP%]{flex:1 0 auto}.mrd-daten-liste-spalte.mrd-daten-liste-mitte[_ngcontent-%COMP%]{justify-content:center}.mrd-daten-liste-spalte.mrd-daten-liste-rechts[_ngcontent-%COMP%]{justify-content:flex-end}.mrd-daten-liste-spalte[_ngcontent-%COMP%]:last-child{padding-right:0}.mrd-daten-liste-text[_ngcontent-%COMP%]{overflow-wrap:anywhere}.mrd-daten-liste-liste[_ngcontent-%COMP%]{flex:1 1 auto;min-height:0}.mrd-daten-liste-liste.mrd-daten-liste-leer[_ngcontent-%COMP%]{display:none}[_nghost-%COMP%]   .mrd-daten-liste-liste[_ngcontent-%COMP%]     .mrd-list-virtual-scroll{scrollbar-gutter:stable}.mrd-daten-liste-inaktiv[_ngcontent-%COMP%]:not(.mrd-list-item-selected){background-color:#ebeff3;color:#949ea7}.mrd-daten-liste-hinweis[_ngcontent-%COMP%]{display:flex;flex:1 1 auto;align-items:center;justify-content:center;padding:16px;color:#949ea7}"], changeDetection: 0 });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeComponent, [{
         type: Component,
         args: [{ selector: 'mrd-daten-liste', host: {
                     '[class.mrd-daten-liste-volle-breite]': 'volleBreite'
-                }, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false, template: "<div class=\"mrd-daten-liste-kopfbereich\">\r\n  <mrd-form-field newFill small *ngIf=\"suche\" class=\"mrd-daten-liste-suche\">\r\n    <mrd-label float=\"never\">{{suchPlatzhalter}}</mrd-label>\r\n    <mrd-input [value]=\"suchtext\" (valueChange)=\"suchtextGeaendert($event)\"></mrd-input>\r\n    <mrd-suffix><mrd-icon size=\"32\" icon=\"suche\"></mrd-icon></mrd-suffix>\r\n  </mrd-form-field>\r\n\r\n  <div *ngIf=\"betriebFilterSichtbar || sortierAuswahl\" class=\"mrd-daten-liste-auswahlzeile\">\r\n    <mrd-form-field newFill small *ngIf=\"betriebFilterSichtbar\" class=\"mrd-daten-liste-betriebe\">\r\n      <mrd-label float=\"always\">Betriebe</mrd-label>\r\n      <mrd-select multiple [value]=\"betriebAuswahl\" (valueChange)=\"betriebFilterGeaendert($event)\">\r\n        <mrd-select-option [value]=\"ALLE_BETRIEBE\">Alle</mrd-select-option>\r\n        <mrd-select-option *ngFor=\"let betrieb of betriebe\" [value]=\"betrieb.id\">{{betrieb.name}}</mrd-select-option>\r\n      </mrd-select>\r\n    </mrd-form-field>\r\n    <ng-container *ngIf=\"sortierAuswahl\">\r\n      <mrd-form-field newFill small class=\"mrd-daten-liste-sortierung\">\r\n        <mrd-label float=\"always\">Sortierung</mrd-label>\r\n        <mrd-select [value]=\"sortierSchluessel\" (valueChange)=\"sortierSchluesselGeaendert($event)\">\r\n          <mrd-select-option *ngFor=\"let option of sortierOptionen\" [value]=\"option.schluessel\" noCheckbox>{{option.bezeichnung}}</mrd-select-option>\r\n        </mrd-select>\r\n      </mrd-form-field>\r\n      <!-- Wie in der Schlagliste; in der Standardsortierung gibt es keine Richtung -->\r\n      <div class=\"mrd-daten-liste-richtung\">\r\n        <mrd-button-toggle-group simple primary borderRadius=\"6\"\r\n                                 [value]=\"richtung\" [disabled]=\"!istSortiert\" (valueChange)=\"richtungGeaendert($event)\">\r\n          <mrd-button toggle-button iconSize=\"1.5em\" [customToggleSelectedTextColor]=\"MrdColor.WEISS\" value=\"asc\" tooltip tooltipText=\"Aufsteigend\">\r\n            <mrd-icon svgIcon=\"mrd:pfeil-up\"></mrd-icon>\r\n          </mrd-button>\r\n          <mrd-button toggle-button iconSize=\"1.5em\" [customToggleSelectedTextColor]=\"MrdColor.WEISS\" value=\"desc\" tooltip tooltipText=\"Absteigend\">\r\n            <mrd-icon svgIcon=\"mrd:pfeil-down\"></mrd-icon>\r\n          </mrd-button>\r\n        </mrd-button-toggle-group>\r\n      </div>\r\n    </ng-container>\r\n  </div>\r\n\r\n  <ng-content select=\"[mrdDatenListeFilter]\"></ng-content>\r\n</div>\r\n\r\n<div class=\"mrd-daten-liste-spaltenkoepfe\" [mrdSort]=\"kopfSortierung ? sortierung : null\" mrdSortClear [mrdSortDisabled]=\"!kopfSortierung\"\r\n     (mrdSortChange)=\"sortierungSetzen($event)\">\r\n  <ng-container *ngFor=\"let spalte of spalten\">\r\n    <div *ngIf=\"kopfSortierung && spalte.sortierbar; else ohneSortierung\"\r\n         class=\"mrd-daten-liste-spalte\" [mrd-sort-header]=\"spalte.schluessel\"\r\n         [arrowPosition]=\"spalte.ausrichtung === 'rechts' ? 'before' : 'after'\"\r\n         [class.mrd-daten-liste-spalte-flex]=\"spalte.flex\" [style.width.px]=\"spalte.breite\"\r\n         [class.mrd-daten-liste-mitte]=\"spalte.ausrichtung === 'mitte'\" [class.mrd-daten-liste-rechts]=\"spalte.ausrichtung === 'rechts'\">\r\n      {{spalte.titel}}\r\n    </div>\r\n    <ng-template #ohneSortierung>\r\n      <div class=\"mrd-daten-liste-spalte\" [class.mrd-daten-liste-spalte-flex]=\"spalte.flex\" [style.width.px]=\"spalte.breite\"\r\n           [class.mrd-daten-liste-mitte]=\"spalte.ausrichtung === 'mitte'\" [class.mrd-daten-liste-rechts]=\"spalte.ausrichtung === 'rechts'\">\r\n        {{spalte.titel}}\r\n      </div>\r\n    </ng-template>\r\n  </ng-container>\r\n</div>\r\n\r\n<div *ngIf=\"laedt\" class=\"mrd-daten-liste-hinweis\">\r\n  <mrd-progress-spinner></mrd-progress-spinner>\r\n</div>\r\n<div *ngIf=\"!laedt && angezeigt.length === 0\" class=\"mrd-daten-liste-hinweis\">{{leerText}}</div>\r\n\r\n<mrd-list *ngIf=\"!laedt\" [class.mrd-daten-liste-leer]=\"angezeigt.length === 0\" class=\"mrd-daten-liste-liste\" divider selectable virtualScroll\r\n          [items]=\"angezeigt\" [itemSize]=\"zeilenhoehe\" [trackBy]=\"trackBy\" [angeheftet]=\"ausgewaehlt\">\r\n  <ng-template [mrdListItem]=\"angezeigt\" let-eintrag>\r\n    <mrd-list-item [selected]=\"istAusgewaehlt(eintrag)\" [class.mrd-daten-liste-inaktiv]=\"istInaktiv(eintrag)\" (click)=\"auswahl.emit(eintrag)\">\r\n      <div *ngFor=\"let spalte of spalten\" class=\"mrd-daten-liste-spalte\" [class.mrd-daten-liste-spalte-flex]=\"spalte.flex\" [style.width.px]=\"spalte.breite\"\r\n           [class.mrd-daten-liste-mitte]=\"spalte.ausrichtung === 'mitte'\" [class.mrd-daten-liste-rechts]=\"spalte.ausrichtung === 'rechts'\">\r\n        <ng-container *ngIf=\"zelle(spalte.schluessel) as template; else standardZelle\">\r\n          <ng-container *ngTemplateOutlet=\"template; context: {$implicit: eintrag, ausgewaehlt: istAusgewaehlt(eintrag)}\"></ng-container>\r\n        </ng-container>\r\n        <ng-template #standardZelle>\r\n          <span class=\"mrd-daten-liste-text\" [line-clamp]=\"2\" [mrdToolTip]=\"text(spalte, eintrag)\" showIfTruncated>{{text(spalte, eintrag)}}</span>\r\n        </ng-template>\r\n      </div>\r\n    </mrd-list-item>\r\n  </ng-template>\r\n</mrd-list>\r\n\r\n<ng-content select=\"[mrdDatenListeAktionen]\"></ng-content>\r\n", styles: [":host{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:0;width:max-content;max-width:100%}:host(.mrd-daten-liste-volle-breite),:host-context(.mrd-sidenav-mobile){width:100%}.mrd-daten-liste-kopfbereich,.mrd-daten-liste-liste,.mrd-daten-liste-hinweis,:host ::ng-deep [mrdDatenListeFilter]{box-sizing:border-box;width:0;min-width:100%}:host ::ng-deep [mrdDatenListeAktionen]{box-sizing:border-box;min-width:100%}.mrd-daten-liste-kopfbereich{display:flex;flex-direction:column;gap:8px;padding:8px 16px}.mrd-daten-liste-kopfbereich:empty{display:none}.mrd-daten-liste-suche{width:100%}.mrd-daten-liste-auswahlzeile{display:flex;flex-direction:row;align-items:center;gap:8px}.mrd-daten-liste-betriebe,.mrd-daten-liste-sortierung{flex:1 1 0;min-width:0}.mrd-daten-liste-richtung{flex:0 0 80px;width:80px}.mrd-daten-liste-richtung ::ng-deep mrd-button .mrd-button-container mrd-icon{margin-right:0}.mrd-daten-liste-spaltenkoepfe{display:flex;flex-direction:row;align-items:center;flex:0 0 auto;box-sizing:border-box;height:40px;padding:0 16px;overflow:hidden;scrollbar-gutter:stable;background-color:#65b32e;color:#fff;border-bottom:1px solid #FFFFFF;font-size:16px}.mrd-daten-liste-spalte{display:flex;align-items:center;flex:0 0 auto;box-sizing:border-box;min-width:0;padding-right:8px;overflow:hidden}.mrd-daten-liste-spalte.mrd-daten-liste-spalte-flex{flex:1 0 auto}.mrd-daten-liste-spalte.mrd-daten-liste-mitte{justify-content:center}.mrd-daten-liste-spalte.mrd-daten-liste-rechts{justify-content:flex-end}.mrd-daten-liste-spalte:last-child{padding-right:0}.mrd-daten-liste-text{overflow-wrap:anywhere}.mrd-daten-liste-liste{flex:1 1 auto;min-height:0}.mrd-daten-liste-liste.mrd-daten-liste-leer{display:none}:host .mrd-daten-liste-liste ::ng-deep .mrd-list-virtual-scroll{scrollbar-gutter:stable}.mrd-daten-liste-inaktiv:not(.mrd-list-item-selected){background-color:#ebeff3;color:#949ea7}.mrd-daten-liste-hinweis{display:flex;flex:1 1 auto;align-items:center;justify-content:center;padding:16px;color:#949ea7}\n"] }]
-    }], () => [{ type: i0.ChangeDetectorRef }], { zellen: [{
+                }, changeDetection: ChangeDetectionStrategy.OnPush, template: "<div class=\"mrd-daten-liste-kopfbereich\">\r\n  <mrd-form-field newFill small *ngIf=\"suche\" class=\"mrd-daten-liste-suche\">\r\n    <mrd-label float=\"never\">{{suchPlatzhalter}}</mrd-label>\r\n    <mrd-input [value]=\"suchtext\" (valueChange)=\"suchtextGeaendert($event)\"></mrd-input>\r\n    <mrd-suffix><mrd-icon size=\"32\" icon=\"suche\"></mrd-icon></mrd-suffix>\r\n  </mrd-form-field>\r\n\r\n  <div *ngIf=\"betriebFilterSichtbar || sortierAuswahl\" class=\"mrd-daten-liste-auswahlzeile\">\r\n    <mrd-form-field newFill small *ngIf=\"betriebFilterSichtbar\" class=\"mrd-daten-liste-betriebe\">\r\n      <mrd-label float=\"always\">Betriebe</mrd-label>\r\n      <mrd-select multiple [value]=\"betriebAuswahl\" (valueChange)=\"betriebFilterGeaendert($event)\">\r\n        <mrd-select-option [value]=\"ALLE_BETRIEBE\">Alle</mrd-select-option>\r\n        <mrd-select-option *ngFor=\"let betrieb of betriebe\" [value]=\"betrieb.id\">{{betrieb.name}}</mrd-select-option>\r\n      </mrd-select>\r\n    </mrd-form-field>\r\n    <ng-container *ngIf=\"sortierAuswahl\">\r\n      <mrd-form-field newFill small class=\"mrd-daten-liste-sortierung\">\r\n        <mrd-label float=\"always\">Sortierung</mrd-label>\r\n        <mrd-select [value]=\"sortierSchluessel\" (valueChange)=\"sortierSchluesselGeaendert($event)\">\r\n          <mrd-select-option *ngFor=\"let option of sortierOptionen\" [value]=\"option.schluessel\" noCheckbox>{{option.bezeichnung}}</mrd-select-option>\r\n        </mrd-select>\r\n      </mrd-form-field>\r\n      <!-- Wie in der Schlagliste; in der Standardsortierung gibt es keine Richtung -->\r\n      <div class=\"mrd-daten-liste-richtung\">\r\n        <mrd-button-toggle-group simple primary borderRadius=\"6\"\r\n                                 [value]=\"richtung\" [disabled]=\"!istSortiert\" (valueChange)=\"richtungGeaendert($event)\">\r\n          <mrd-button toggle-button iconSize=\"1.5em\" [customToggleSelectedTextColor]=\"MrdColor.WEISS\" value=\"asc\" tooltip tooltipText=\"Aufsteigend\">\r\n            <mrd-icon svgIcon=\"mrd:pfeil-up\"></mrd-icon>\r\n          </mrd-button>\r\n          <mrd-button toggle-button iconSize=\"1.5em\" [customToggleSelectedTextColor]=\"MrdColor.WEISS\" value=\"desc\" tooltip tooltipText=\"Absteigend\">\r\n            <mrd-icon svgIcon=\"mrd:pfeil-down\"></mrd-icon>\r\n          </mrd-button>\r\n        </mrd-button-toggle-group>\r\n      </div>\r\n    </ng-container>\r\n  </div>\r\n\r\n  <ng-content select=\"[mrdDatenListeFilter]\"></ng-content>\r\n</div>\r\n\r\n<div class=\"mrd-daten-liste-spaltenkoepfe\" [mrdSort]=\"kopfSortierung ? sortierung : null\" mrdSortClear [mrdSortDisabled]=\"!kopfSortierung\"\r\n     (mrdSortChange)=\"sortierungSetzen($event)\">\r\n  <ng-container *ngFor=\"let spalte of spalten\">\r\n    <div *ngIf=\"kopfSortierung && spalte.sortierbar; else ohneSortierung\"\r\n         class=\"mrd-daten-liste-spalte\" [mrd-sort-header]=\"spalte.schluessel\"\r\n         [arrowPosition]=\"spalte.ausrichtung === 'rechts' ? 'before' : 'after'\"\r\n         [class.mrd-daten-liste-spalte-flex]=\"spalte.flex\" [style.width.px]=\"spalte.breite\"\r\n         [class.mrd-daten-liste-mitte]=\"spalte.ausrichtung === 'mitte'\" [class.mrd-daten-liste-rechts]=\"spalte.ausrichtung === 'rechts'\">\r\n      {{spalte.titel}}\r\n    </div>\r\n    <ng-template #ohneSortierung>\r\n      <div class=\"mrd-daten-liste-spalte\" [class.mrd-daten-liste-spalte-flex]=\"spalte.flex\" [style.width.px]=\"spalte.breite\"\r\n           [class.mrd-daten-liste-mitte]=\"spalte.ausrichtung === 'mitte'\" [class.mrd-daten-liste-rechts]=\"spalte.ausrichtung === 'rechts'\">\r\n        {{spalte.titel}}\r\n      </div>\r\n    </ng-template>\r\n  </ng-container>\r\n</div>\r\n\r\n<div *ngIf=\"laedt\" class=\"mrd-daten-liste-hinweis\">\r\n  <mrd-progress-spinner></mrd-progress-spinner>\r\n</div>\r\n<div *ngIf=\"!laedt && angezeigt.length === 0\" class=\"mrd-daten-liste-hinweis\">{{leerText}}</div>\r\n\r\n<mrd-list *ngIf=\"!laedt\" [class.mrd-daten-liste-leer]=\"angezeigt.length === 0\" class=\"mrd-daten-liste-liste\" divider selectable virtualScroll\r\n          [items]=\"angezeigt\" [itemSize]=\"zeilenhoehe\" [trackBy]=\"trackBy\" [angeheftet]=\"ausgewaehlt\">\r\n  <ng-template [mrdListItem]=\"angezeigt\" let-eintrag>\r\n    <mrd-list-item [selected]=\"istAusgewaehlt(eintrag)\" [class.mrd-daten-liste-inaktiv]=\"istInaktiv(eintrag)\" (click)=\"auswahl.emit(eintrag)\">\r\n      <div *ngFor=\"let spalte of spalten\" class=\"mrd-daten-liste-spalte\" [class.mrd-daten-liste-spalte-flex]=\"spalte.flex\" [style.width.px]=\"spalte.breite\"\r\n           [class.mrd-daten-liste-mitte]=\"spalte.ausrichtung === 'mitte'\" [class.mrd-daten-liste-rechts]=\"spalte.ausrichtung === 'rechts'\">\r\n        <ng-container *ngIf=\"zelle(spalte.schluessel) as template; else standardZelle\">\r\n          <ng-container *ngTemplateOutlet=\"template; context: {$implicit: eintrag, ausgewaehlt: istAusgewaehlt(eintrag)}\"></ng-container>\r\n        </ng-container>\r\n        <ng-template #standardZelle>\r\n          <span class=\"mrd-daten-liste-text\" [line-clamp]=\"2\" [mrdToolTip]=\"text(spalte, eintrag)\" showIfTruncated>{{text(spalte, eintrag)}}</span>\r\n        </ng-template>\r\n      </div>\r\n    </mrd-list-item>\r\n  </ng-template>\r\n</mrd-list>\r\n\r\n<ng-content select=\"[mrdDatenListeAktionen]\"></ng-content>\r\n", styles: [":host{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:0;width:-moz-max-content;width:max-content;max-width:100%}:host(.mrd-daten-liste-volle-breite),:host-context(.mrd-sidenav-mobile){width:100%}.mrd-daten-liste-kopfbereich,.mrd-daten-liste-liste,.mrd-daten-liste-hinweis,:host ::ng-deep [mrdDatenListeFilter]{box-sizing:border-box;width:0;min-width:100%}:host ::ng-deep [mrdDatenListeAktionen]{box-sizing:border-box;min-width:100%}.mrd-daten-liste-kopfbereich{display:flex;flex-direction:column;gap:8px;padding:8px 16px}.mrd-daten-liste-kopfbereich:empty{display:none}.mrd-daten-liste-suche{width:100%}.mrd-daten-liste-auswahlzeile{display:flex;flex-direction:row;align-items:center;gap:8px}.mrd-daten-liste-betriebe,.mrd-daten-liste-sortierung{flex:1 1 0;min-width:0}.mrd-daten-liste-richtung{flex:0 0 80px;width:80px}.mrd-daten-liste-richtung ::ng-deep mrd-button .mrd-button-container mrd-icon{margin-right:0}.mrd-daten-liste-spaltenkoepfe{display:flex;flex-direction:row;align-items:center;flex:0 0 auto;box-sizing:border-box;height:40px;padding:0 16px;overflow:hidden;scrollbar-gutter:stable;background-color:#65b32e;color:#fff;border-bottom:1px solid #FFFFFF;font-size:16px}.mrd-daten-liste-spalte{display:flex;align-items:center;flex:0 0 auto;box-sizing:border-box;min-width:0;padding-right:8px;overflow:hidden}.mrd-daten-liste-spalte.mrd-daten-liste-spalte-flex{flex:1 0 auto}.mrd-daten-liste-spalte.mrd-daten-liste-mitte{justify-content:center}.mrd-daten-liste-spalte.mrd-daten-liste-rechts{justify-content:flex-end}.mrd-daten-liste-spalte:last-child{padding-right:0}.mrd-daten-liste-text{overflow-wrap:anywhere}.mrd-daten-liste-liste{flex:1 1 auto;min-height:0}.mrd-daten-liste-liste.mrd-daten-liste-leer{display:none}:host .mrd-daten-liste-liste ::ng-deep .mrd-list-virtual-scroll{scrollbar-gutter:stable}.mrd-daten-liste-inaktiv:not(.mrd-list-item-selected){background-color:#ebeff3;color:#949ea7}.mrd-daten-liste-hinweis{display:flex;flex:1 1 auto;align-items:center;justify-content:center;padding:16px;color:#949ea7}\n"] }]
+    }], function () { return [{ type: i0.ChangeDetectorRef }]; }, { zellen: [{
             type: ContentChildren,
             args: [MrdDatenListeZelleDirective]
         }], liste: [{
@@ -16680,7 +16799,6 @@ class MrdDatenListeComponent extends BaseObject {
         }], betriebFilterChange: [{
             type: Output
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdDatenListeComponent, { className: "MrdDatenListeComponent", filePath: "lib/modules/mrd-daten-liste/components/mrd-daten-liste/mrd-daten-liste.component.ts", lineNumber: 29 }); })();
 
 function MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_ng_container_1_Template(rf, ctx) { if (rf & 1) {
     i0.ɵɵelementContainerStart(0);
@@ -16688,20 +16806,20 @@ function MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_ng_container_
     i0.ɵɵelementContainerEnd();
 } if (rf & 2) {
     const ctx_r1 = i0.ɵɵnextContext(2);
-    i0.ɵɵadvance();
+    i0.ɵɵadvance(1);
     i0.ɵɵtextInterpolate(ctx_r1.TEXT);
 } }
 function MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_Template(rf, ctx) { if (rf & 1) {
-    const _r1 = i0.ɵɵgetCurrentView();
+    const _r3 = i0.ɵɵgetCurrentView();
     i0.ɵɵelementStart(0, "mrd-toggle-switch", 1);
-    i0.ɵɵlistener("checkedChange", function MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_Template_mrd_toggle_switch_checkedChange_0_listener($event) { i0.ɵɵrestoreView(_r1); const ctx_r1 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r1.liste.inaktiveAusblendenGeaendert($event)); });
+    i0.ɵɵlistener("checkedChange", function MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_Template_mrd_toggle_switch_checkedChange_0_listener($event) { i0.ɵɵrestoreView(_r3); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.liste.inaktiveAusblendenGeaendert($event)); });
     i0.ɵɵtemplate(1, MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_ng_container_1_Template, 2, 1, "ng-container", 2);
     i0.ɵɵelementEnd();
 } if (rf & 2) {
-    const ctx_r1 = i0.ɵɵnextContext();
-    i0.ɵɵproperty("mrdToolTip", ctx_r1.kompakt ? ctx_r1.TEXT : null)("checked", ctx_r1.liste.inaktiveAusblenden);
-    i0.ɵɵadvance();
-    i0.ɵɵproperty("ngIf", !ctx_r1.kompakt);
+    const ctx_r0 = i0.ɵɵnextContext();
+    i0.ɵɵproperty("mrdToolTip", ctx_r0.kompakt ? ctx_r0.TEXT : null)("checked", ctx_r0.liste.inaktiveAusblenden);
+    i0.ɵɵadvance(1);
+    i0.ɵɵproperty("ngIf", !ctx_r0.kompakt);
 } }
 /**
  * Schalter "Inaktive ausblenden" fuer die Aktionen einer `mrd-daten-liste` (z. B. in `<mrd-toolbar mrdDatenListeAktionen>`);
@@ -16716,24 +16834,23 @@ class MrdDatenListeInaktivSchalterComponent {
     constructor(liste) {
         this.liste = liste;
     }
-    /** @nocollapse */ static ɵfac = function MrdDatenListeInaktivSchalterComponent_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDatenListeInaktivSchalterComponent)(i0.ɵɵdirectiveInject(MrdDatenListeComponent)); };
-    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatenListeInaktivSchalterComponent, selectors: [["mrd-daten-liste-inaktiv-schalter"]], inputs: { kompakt: [2, "kompakt", "kompakt", booleanAttribute] }, standalone: false, decls: 1, vars: 1, consts: [["slim", "", 3, "mrdToolTip", "checked", "checkedChange", 4, "ngIf"], ["slim", "", 3, "checkedChange", "mrdToolTip", "checked"], [4, "ngIf"]], template: function MrdDatenListeInaktivSchalterComponent_Template(rf, ctx) { if (rf & 1) {
+    /** @nocollapse */ static ɵfac = function MrdDatenListeInaktivSchalterComponent_Factory(t) { return new (t || MrdDatenListeInaktivSchalterComponent)(i0.ɵɵdirectiveInject(MrdDatenListeComponent)); };
+    /** @nocollapse */ static ɵcmp = /** @pureOrBreakMyCode */ i0.ɵɵdefineComponent({ type: MrdDatenListeInaktivSchalterComponent, selectors: [["mrd-daten-liste-inaktiv-schalter"]], inputs: { kompakt: ["kompakt", "kompakt", booleanAttribute] }, features: [i0.ɵɵInputTransformsFeature], decls: 1, vars: 1, consts: [["slim", "", 3, "mrdToolTip", "checked", "checkedChange", 4, "ngIf"], ["slim", "", 3, "mrdToolTip", "checked", "checkedChange"], [4, "ngIf"]], template: function MrdDatenListeInaktivSchalterComponent_Template(rf, ctx) { if (rf & 1) {
             i0.ɵɵtemplate(0, MrdDatenListeInaktivSchalterComponent_mrd_toggle_switch_0_Template, 2, 3, "mrd-toggle-switch", 0);
         } if (rf & 2) {
             i0.ɵɵproperty("ngIf", ctx.liste.inaktivPruefung);
         } }, dependencies: [i1$1.NgIf, MrdToggleSwitchComponent, ToolTipRendererDirective], styles: ["[_nghost-%COMP%]{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;font-size:14px}"] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeInaktivSchalterComponent, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeInaktivSchalterComponent, [{
         type: Component,
-        args: [{ selector: 'mrd-daten-liste-inaktiv-schalter', standalone: false, template: "<mrd-toggle-switch *ngIf=\"liste.inaktivPruefung\" slim [mrdToolTip]=\"kompakt ? TEXT : null\"\r\n                   [checked]=\"liste.inaktiveAusblenden\" (checkedChange)=\"liste.inaktiveAusblendenGeaendert($event)\">\r\n  <ng-container *ngIf=\"!kompakt\">{{TEXT}}</ng-container>\r\n</mrd-toggle-switch>\r\n", styles: [":host{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;font-size:14px}\n"] }]
-    }], () => [{ type: MrdDatenListeComponent }], { kompakt: [{
+        args: [{ selector: 'mrd-daten-liste-inaktiv-schalter', template: "<mrd-toggle-switch *ngIf=\"liste.inaktivPruefung\" slim [mrdToolTip]=\"kompakt ? TEXT : null\"\r\n                   [checked]=\"liste.inaktiveAusblenden\" (checkedChange)=\"liste.inaktiveAusblendenGeaendert($event)\">\r\n  <ng-container *ngIf=\"!kompakt\">{{TEXT}}</ng-container>\r\n</mrd-toggle-switch>\r\n", styles: [":host{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;font-size:14px}\n"] }]
+    }], function () { return [{ type: MrdDatenListeComponent }]; }, { kompakt: [{
             type: Input,
             args: [{ transform: booleanAttribute }]
         }] }); })();
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(MrdDatenListeInaktivSchalterComponent, { className: "MrdDatenListeInaktivSchalterComponent", filePath: "lib/modules/mrd-daten-liste/components/mrd-daten-liste-inaktiv-schalter/mrd-daten-liste-inaktiv-schalter.component.ts", lineNumber: 15 }); })();
 
 class MrdDatenListeModule {
-    /** @nocollapse */ static ɵfac = function MrdDatenListeModule_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || MrdDatenListeModule)(); };
+    /** @nocollapse */ static ɵfac = function MrdDatenListeModule_Factory(t) { return new (t || MrdDatenListeModule)(); };
     /** @nocollapse */ static ɵmod = /** @pureOrBreakMyCode */ i0.ɵɵdefineNgModule({ type: MrdDatenListeModule });
     /** @nocollapse */ static ɵinj = /** @pureOrBreakMyCode */ i0.ɵɵdefineInjector({ imports: [CommonModule,
             MrdButtonModule,
@@ -16746,7 +16863,7 @@ class MrdDatenListeModule {
             MrdToggleSwitchModule,
             MrdTooltipModule] });
 }
-(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeModule, [{
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(MrdDatenListeModule, [{
         type: NgModule,
         args: [{
                 declarations: [
